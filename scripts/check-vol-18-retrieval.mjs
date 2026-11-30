@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
-import { playerTeams, retrieve, sourceFor } from '../worker/retrieve.mjs';
+import { buildWorkerData } from './build-worker-data.mjs';
 import players from '../src/data/knowledge/player-records.json' with { type: 'json' };
+
+await buildWorkerData();
+const { playerTeams, retrieve, sourceFor } = await import('../worker/retrieve.mjs');
 
 assert.ok(Array.isArray(players), 'player-records.json must contain an array');
 for (const record of players) {

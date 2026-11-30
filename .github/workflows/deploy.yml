@@ -82,6 +82,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Prepare Worker data
+        run: node scripts/check-vol-18-retrieval.mjs
       - name: Deploy Cloudflare Worker
         id: worker
         uses: cloudflare/wrangler-action@v4

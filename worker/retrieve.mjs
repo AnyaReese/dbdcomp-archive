@@ -1,8 +1,7 @@
 import knowledge from '../src/data/knowledge/vol-18.json' with { type: 'json' };
-import issues from '../src/data/issues.json' with { type: 'json' };
+import issue from './issue.generated.json' with { type: 'json' };
 import players from '../src/data/knowledge/player-records.json' with { type: 'json' };
 
-const issue = issues.find(({ id }) => id === knowledge.issueId);
 const normalize = (text) => text.normalize('NFKC').toLowerCase()
   .replace(/(?<=\p{Script=Han})(?=[a-z\d])|(?<=[a-z\d])(?=\p{Script=Han})/gu, ' ')
   .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
@@ -38,8 +37,7 @@ export function playerTeams(question) {
 export function retrieve(question) {
   const query = normalize(question);
   const requested = concepts.filter((aliases) => aliases.some((alias) => matches(query, alias)));
-  return issue.blocks.flatMap((block, index) => {
-    const text = block.nodes?.map(({ text }) => text).join('') ?? '';
+  return issue.paragraphs.flatMap((text, index) => {
     const normalized = normalize(text);
     const score = requested.filter((aliases) => aliases.some((alias) => matches(normalized, alias))).length;
     return score ? [{ index, text, score }] : [];
