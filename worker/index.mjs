@@ -58,6 +58,7 @@ export default {
     const { success } = await env.ASK_LIMITER.limit({ key });
     if (!success) return json({ error: 'Too many requests. Try again in a minute.' }, 429);
 
+    const sources = [sourceFor(evidence.index)];
     try {
       const result = await env.AI.run(model, {
         messages: [
@@ -67,13 +68,15 @@ export default {
           },
           { role: 'user', content: JSON.stringify({ question, excerpt: evidence.text }) },
         ],
-        max_completion_tokens: 350,
+        chat_template_kwargs: { enable_thinking: false },
+        max_completion_tokens: 1024,
+        temperature: 0.1,
       });
       const answer = result.choices?.[0]?.message?.content ?? result.response;
-      if (typeof answer !== 'string' || !answer.trim()) return json({ error: 'No answer was generated.' }, 502);
-      return json({ answer: answer.trim(), sources: [sourceFor(evidence.index)] });
+      if (typeof answer !== 'string' || !answer.trim()) return json({ error: 'No answer was generated.', sources }, 502);
+      return json({ answer: answer.trim(), sources });
     } catch {
-      return json({ error: 'Workers AI is temporarily unavailable.' }, 503);
+      return json({ error: 'Workers AI is temporarily unavailable.', sources }, 503);
     }
   },
 };
