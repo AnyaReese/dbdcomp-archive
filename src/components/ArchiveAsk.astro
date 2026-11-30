@@ -1,0 +1,180 @@
+---
+const { english = false } = Astro.props;
+const copy = english ? {
+  title: 'Ask AI',
+  description: 'Ask about Vol. 18 or look up a player’s recorded team. Each result includes its source. Roster coverage is limited while records are being compiled.',
+  label: 'Your question',
+  placeholder: 'Which team did Noah join?',
+  submit: 'Ask',
+  examples: ['Which team did Noah join?', 'Which teams did Boletar represent?', 'Why did Note miss the match against Serein?'],
+  loading: 'Looking up the archive…',
+  empty: 'The archive has no matching evidence for this question.',
+  error: 'The answer service is unavailable. Try again in a moment.',
+  limited: 'Too many questions. Try again in a minute.',
+  heading: 'Answer',
+  roster: 'Recorded affiliations',
+  rosterHelp: 'These records apply to the listed event or report date. They do not establish the player’s current team.',
+  guest: 'Guest player',
+  national: 'National team',
+  sources: 'Sources',
+} : {
+  title: 'AI 问答',
+  description: '可以问 Vol. 18 的赛事内容，也可以查已录入的选手队伍记录。结果会附出处，阵容资料仍在整理。',
+  label: '你的问题',
+  placeholder: 'Noah 在哪个队？',
+  submit: '提问',
+  examples: ['Noah 在哪个队？', 'Boletar 代表过哪些队伍？', 'Note 为什么没参加对 Serein 的比赛？'],
+  loading: '正在查找简报资料…',
+  empty: '档案里暂时没有能回答这个问题的资料。',
+  error: '问答服务暂时不可用，请稍后重试。',
+  limited: '提问太频繁，请一分钟后再试。',
+  heading: '回答',
+  roster: '已收录的队伍记录',
+  rosterHelp: '记录只适用于标注的赛事或报道日期，选手当前队伍有待核实。',
+  guest: '外援',
+  national: '国家队',
+  sources: '出处',
+};
+---
+<archive-ask data-copy={JSON.stringify(copy)}>
+  <header>
+    <h1>{copy.title}</h1>
+    <p>{copy.description}</p>
+  </header>
+  <form>
+    <label for="archive-question">{copy.label}</label>
+    <textarea id="archive-question" name="question" rows="3" maxlength="320" placeholder={copy.placeholder} required></textarea>
+    <button class="button primary" type="submit">{copy.submit}</button>
+  </form>
+  <div class="examples">
+    {copy.examples.map((example) => <button type="button" data-example={example}>{example}</button>)}
+  </div>
+  <p class="ask-status" role="status" aria-live="polite"></p>
+  <section class="ask-result" hidden tabindex="-1"></section>
+</archive-ask>
+
+<script>
+  type Source = { title: string; section?: string; url: string };
+  type Roster = {
+    handle: string; team: string; event: string; match?: string; date?: string;
+    role?: 'guest' | 'national'; source: Source;
+  };
+
+  const endpoint = 'https://dbdcomp-archive-api.anyalin.workers.dev/api/ask';
+
+  class ArchiveAsk extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const questionField = form.querySelector('textarea')!;
+      const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const status = this.querySelector<HTMLElement>('.ask-status')!;
+      const result = this.querySelector<HTMLElement>('.ask-result')!;
+      const copy = JSON.parse(this.dataset.copy!);
+
+      this.querySelectorAll<HTMLButtonElement>('button[data-example]').forEach((button) => {
+        button.addEventListener('click', () => {
+          questionField.value = button.dataset.example!;
+          questionField.focus();
+        });
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const question = questionField.value.trim();
+        if (!question || submit.disabled) return;
+        submit.disabled = true;
+        result.hidden = true;
+        result.replaceChildren();
+        status.textContent = copy.loading;
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question }),
+            signal: AbortSignal.timeout(25000),
+          });
+          if (response.status === 429) {
+            status.textContent = copy.limited;
+            return;
+          }
+          const { answer, sources = [], rosters = [] } = await response.json() as {
+            answer?: string; sources?: Source[]; rosters?: Roster[];
+          };
+          if (!response.ok && !sources.length) throw new Error('Request failed');
+          if (rosters.length) {
+            result.append(this.text('h2', copy.roster), this.text('p', copy.rosterHelp));
+            const list = document.createElement('ul');
+            for (const record of rosters) {
+              const item = document.createElement('li');
+              const role = record.role ? copy[record.role] : '';
+              item.append(this.text('strong', `${record.handle} · ${record.team}`));
+              item.append(this.text('div', [record.event, record.match, record.date, role].filter(Boolean).join(' · ')));
+              const link = this.sourceLink(record.source);
+              if (link) item.append(link);
+              list.append(item);
+            }
+            result.append(list);
+          } else {
+            result.append(this.text('h2', copy.heading));
+            result.append(this.text('p', response.ok ? (answer ?? copy.empty) : copy.error));
+            if (sources.length) {
+              result.append(this.text('h3', copy.sources));
+              for (const source of sources) {
+                const link = this.sourceLink(source);
+                if (link) result.append(link);
+              }
+            }
+          }
+          status.textContent = '';
+          result.hidden = false;
+          result.focus();
+        } catch {
+          status.textContent = copy.error;
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    }
+
+    text(tag: string, value: string) {
+      const element = document.createElement(tag);
+      element.textContent = value;
+      return element;
+    }
+
+    sourceLink(source: Source) {
+      const url = URL.parse(source.url);
+      if (url?.protocol !== 'https:') return;
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.textContent = source.section ? `${source.title} · ${source.section}` : source.title;
+      return link;
+    }
+  }
+
+  customElements.define('archive-ask', ArchiveAsk);
+</script>
+
+<style>
+  archive-ask { display: block; width: min(100% - 40px, 720px); margin: clamp(36px, 7vw, 76px) auto 80px; }
+  header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.035em; }
+  header p, .ask-status { color: var(--muted); line-height: 1.65; }
+  form { display: grid; gap: 12px; margin: 24px 0 14px; }
+  label { font-weight: 700; }
+  textarea { width: 100%; resize: vertical; padding: 13px 15px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; line-height: 1.55; }
+  button { font: inherit; cursor: pointer; }
+  form button { justify-self: start; }
+  form button:disabled { opacity: .65; cursor: progress; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
+  .examples button { padding: 7px 11px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 13px; }
+  .examples button:hover { color: var(--red); border-color: var(--red); }
+  .ask-status:empty { display: none; }
+  .ask-result { margin-top: 25px; padding: 20px 24px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.7; }
+  .ask-result :global(h2) { margin: 0 0 10px; font-size: 22px; }
+  .ask-result :global(h3) { margin: 16px 0 4px; font-size: 14px; }
+  .ask-result :global(ul) { padding-inline-start: 20px; }
+  .ask-result :global(li + li) { margin-top: 12px; }
+  .ask-result :global(a) { color: var(--red); text-underline-offset: 3px; overflow-wrap: anywhere; }
+</style>

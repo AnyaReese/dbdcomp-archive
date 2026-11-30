@@ -351,6 +351,7 @@
       "handle": "Boletar",
       "team": "Jinx",
       "event": "Midnight Trials #3",
+      "role": "guest",
       "match": "X9 vs Jinx",
       "note": "外援。正文与回放标题记载的轮次不同，待核对",
       "section": "other"
@@ -359,6 +360,7 @@
       "handle": "Wispy",
       "team": "United States",
       "event": "Entity’s Chosen 小世界杯",
+      "role": "national",
       "match": "美国队 vs 沙特阿拉伯",
       "note": "据简报领队",
       "section": "other"
@@ -367,6 +369,7 @@
       "handle": "Boletar",
       "team": "Saudi Arabia",
       "event": "Entity’s Chosen 小世界杯",
+      "role": "national",
       "match": "美国队 vs 沙特阿拉伯",
       "note": "据简报领队",
       "section": "other"
