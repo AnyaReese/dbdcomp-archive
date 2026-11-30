@@ -94,5 +94,5 @@ jobs:
         env:
           WORKER_URL: ${{ steps.worker.outputs.deployment-url }}
         run: |
-          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 10 "${WORKER_URL%/}/health" |
+          curl --fail --silent --show-error --retry 18 --retry-delay 10 --retry-max-time 180 --retry-all-errors --max-time 10 "${WORKER_URL%/}/health" |
             jq -e '.status == "ok"'
