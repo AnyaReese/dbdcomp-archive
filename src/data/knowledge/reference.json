@@ -1,0 +1,40 @@
+{
+  "teamDirectory": "https://dbdcomp.com/teams",
+  "teamSources": {
+    "Serein": "https://dbdcomp.com/teams/serein",
+    "Sinners": "https://dbdcomp.com/teams/sinners",
+    "Nord": "https://dbdcomp.com/teams/serein",
+    "Virtus": "https://dbdcomp.com/teams/sinners"
+  },
+  "additionalTeams": [
+    {"name":"Tamashi","aliases":[],"source":"https://www.bilibili.com/read/cv53577928/"},
+    {"name":"Nord","aliases":[],"source":"https://dbdcomp.com/teams/serein"},
+    {"name":"Virtus","aliases":[],"source":"https://dbdcomp.com/teams/sinners"}
+  ],
+  "killerRoster": "https://deadbydaylight.com/game/characters/",
+  "killers": [
+    {"name":"The Hillbilly","aliases":["电锯","瘸子","瘸瘸"],"source":"https://www.youtube.com/watch?v=RbxF7aAuvoE&t=39s","context":"Vol. 17 决赛第二轮的「电锯」可由赛事方回放确认。缺少上下文时需区分其他使用电锯的角色。"},
+    {"name":"The Cannibal","aliases":["巴布","布巴","皮脸","食人魔"],"source":"https://deadbydaylight.com/game/characters/the-cannibal/"},
+    {"name":"The Doctor","aliases":["老杨","杨教授","医生"],"source":"https://steamcommunity.com/sharedfiles/filedetails/?id=1753292420"},
+    {"name":"The Wraith","aliases":["叮当","小叮当","幽灵"],"source":"https://steamcommunity.com/sharedfiles/filedetails/?id=2818694241"},
+    {"name":"The Pig","aliases":["猪妹","门徒"],"source":"https://steamcommunity.com/sharedfiles/filedetails/?id=2818694241"},
+    {"name":"The Nightmare","aliases":["弗莱迪","梦魇","Freddy"],"source":"https://deadbydaylight.com/game/characters/the-nightmare/"},
+    {"name":"The Dark Lord","aliases":["德古拉","Dracula"]},
+    {"name":"The Ghoul","aliases":["金木","金木研","Ken Kaneki"]},
+    {"name":"The Cenobite","aliases":["钉子头","Pinhead"]},
+    {"name":"The Mastermind","aliases":["威斯克","Wesker"]},
+    {"name":"The Blight","aliases":["枯萎"]},
+    {"name":"The Shape","aliases":["迈尔斯","迈叔","Michael Myers"]},
+    {"name":"The Spirit","aliases":["凛妹"]},
+    {"name":"The Oni","aliases":["鬼武士"]},
+    {"name":"The Lich","aliases":["巫妖"]},
+    {"name":"The Twins","aliases":["连体婴"]},
+    {"name":"The Unknown","aliases":["未知恶物","恶物"]},
+    {"name":"The Singularity","aliases":["奇点"]},
+    {"name":"The Ghost Face","aliases":["鬼面"]},
+    {"name":"The Deathslinger","aliases":["枪手"]},
+    {"name":"The Huntress","aliases":["兔妈"]},
+    {"name":"The Artist","aliases":["鸟姐"]},
+    {"name":"The Houndmaster","aliases":["训犬师"]}
+  ]
+}

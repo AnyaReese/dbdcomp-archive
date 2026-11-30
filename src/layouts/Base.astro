@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
+import ArchiveCredits from '../components/ArchiveCredits.astro';
 import issues from '../data/issues.json';
-import englishEditions from '../data/english-editions.json';
+import { englishReports } from '../data/english-catalog';
 const latest = issues[0];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { lang = 'zh-CN', alternatePath } = Astro.props;
@@ -9,7 +10,7 @@ const english = lang === 'en';
 const { title = english ? 'DBDCOMP Competitive Archive' : 'DBDCOMP 赛事简报档案',
   description = english ? 'English editions of the DBDCOMP competitive reports.' : '非官方赛事简报整理站' } = Astro.props;
 const home = english ? `${base}en/` : base;
-const latestEnglish = issues.find((issue) => englishEditions.some(({ slug }) => slug === issue.slug));
+const latestEnglish = englishReports[0]?.issue;
 const featured = english ? latestEnglish : latest;
 const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
 ---
@@ -34,7 +35,7 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
           {english ? 'Latest' : '最新简报'} <strong>{featured.volume ? `Vol. ${featured.volume}` : english ? 'Special Report' : '特别报道'}</strong>
         </a>}
         <a href={`${home}#issues`}>{english ? 'Reports' : '全部简报'}</a>
-        <a class="author-link" href="https://space.bilibili.com/3546631626558260/dynamic" target="_blank" rel="noreferrer">{english ? 'Creator ↗' : '作者主页 ↗'}</a>
+        <ArchiveCredits lang={lang} />
         <a href={switchUrl} lang={english ? 'zh-CN' : 'en'} hreflang={english ? 'zh-CN' : 'en'}>{english ? '中文' : 'English'}</a>
       </nav>
     </header>
@@ -42,13 +43,14 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
     <footer>
       <p>{english ? 'Archived with the creator’s permission. Rights remain with the original creator.' : '经创作者联系授权整理 · 内容版权归原作者所有'}</p>
       <p>{english ? 'Unofficial archive. Each report links to the Bilibili original.' : '本站为非官方资料档案，每篇均保留 B 站原文链接。'}</p>
-      <p>{english ? 'Site maintained by ' : '网站整理与维护 · '}<a href="https://anyareese.me/">Anya Reese ↗</a></p>
+      <p>{english ? 'Site maintained by ' : '网站整理与维护 · '}<a href="https://anyareese.me/">Anya Lin ↗</a></p>
     </footer>
   </body>
 </html>
 
 <style>
   .site-header nav .latest-link { display: inline-block; white-space: nowrap; }
+  .site-header nav { align-items: center; }
   .latest-link strong { margin-inline-start: .35em; color: #f38c79; }
   @media (max-width: 800px) {
     .site-header nav a[href$="#issues"] { display: none; }
@@ -58,6 +60,5 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
   @media (max-width: 380px) {
     .site-header { padding-inline: 12px; }
     .site-header nav { column-gap: 8px; }
-    .site-header nav .author-link { display: none; }
   }
 </style>

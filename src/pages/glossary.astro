@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import reference from '../data/knowledge/reference.json';
+import issueKnowledge from '../data/knowledge/vol-18.json';
+
+const teamSources: Record<string, string> = reference.teamSources;
+const teams = [
+  ...issueKnowledge.teams.map((team) => ({
+    ...team, source: teamSources[team.name] ?? issueKnowledge.sourceUrl,
+  })),
+  ...reference.additionalTeams,
+].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+<Base title="术语对照 · DBDCOMP">
+  <article class="article-shell">
+    <header class="article-header"><h1>术语对照</h1></header>
+    <section>
+      <h2>队伍名与简称</h2>
+      <p>收录简报中已核对的拼写，以及目录和赛程中可以确认的队名。<a href={reference.teamDirectory}>DBD Comp 队伍目录 ↗</a></p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">队名</th><th scope="col">简称或别称</th><th scope="col">出处</th></tr></thead>
+          <tbody>{teams.map((team) => <tr>
+            <th scope="row">{team.name}</th><td>{team.aliases.join('、') || '—'}</td>
+            <td><a href={team.source}>{team.source.includes('dbdcomp.com') ? 'DBD Comp ↗' : '简报原文 ↗'}</a></td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2>杀手外号与官方英文名</h2>
+      <p>「电锯」按回放和对局确认。<a href={reference.killerRoster}>游戏官方角色列表 ↗</a></p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">官方英文名</th><th scope="col">简报或社区写法</th><th scope="col">核对来源</th></tr></thead>
+          <tbody>{reference.killers.map((killer) => <tr>
+            <th scope="row">{killer.name}</th><td>{killer.aliases.join('、')}</td>
+            <td><a href={killer.source ?? reference.killerRoster}>{killer.context ? '赛事回放 ↗' : '参考 ↗'}</a>
+              {killer.context && <small>{killer.context}</small>}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  section { margin-block: 28px; }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead { background: #edf2f4; }
+  small { display: block; max-width: 24ch; margin-top: 4px; color: var(--muted); }
+</style>

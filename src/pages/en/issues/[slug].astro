@@ -1,0 +1,133 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TeamTypography from '../../../components/TeamTypography.astro';
+import ScheduleCards from '../../../components/ScheduleCards.astro';
+import { englishReports } from '../../../data/english-catalog';
+import { scheduleGroups } from '../../../data/report-schedule.js';
+
+export function getStaticPaths() {
+  return englishReports.filter(({ draft }) => draft).map((report) => ({
+    params: { slug: report.slug },
+    props: { report },
+  }));
+}
+
+const { report } = Astro.props;
+const { issue, draft } = report;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
+const subtitle = issue.volume ? report.title.split(' — ')[1] : undefined;
+const introNotice = issue.blocks[0]?.nodes?.some(({ text }) => text.trim().startsWith('阅前须知'));
+const sourceText = (index: number) => issue.blocks[index].nodes?.map(({ text }) => text).join('').trim() ?? '';
+const translatedText = (index: number) => {
+  const block = draft[index];
+  return Array.isArray(block) ? block.join(' ').trim().replace(/ +([.,!?])/g, '$1') : block;
+};
+const sections = [{ id: 'intro', title: 'Introduction', indexes: [] as number[], schedule: false }];
+for (const [index, block] of issue.blocks.entries()) {
+  const text = sourceText(index);
+  if (block.type === 'heading') {
+    const schedule = text.includes('预告') || text.includes('赛程');
+    const id = schedule && !sections.some((section) => section.id === 'schedule') ? 'schedule' : `section-${index}`;
+    sections.push({ id, title: translatedText(index), indexes: [], schedule });
+  } else if (block.type === 'image' || (text && !/^[—–-]+$/.test(text))) {
+    sections.at(-1).indexes.push(index);
+  }
+}
+const visibleSections = sections.filter(({ indexes }) => indexes.length);
+function getSchedule(indexes: number[]) {
+  const boundary = indexes.findIndex((index) => issue.blocks[index].type === 'image'
+    || issue.blocks[index].nodes?.some(({ type }) => type === 'link'));
+  const plain = boundary === -1 ? indexes : indexes.slice(0, boundary);
+  const parsed = scheduleGroups(plain, sourceText, translatedText);
+  if (!parsed.groups.some(({ events }) => events.some(({ time }) => time))) return null;
+  return { ...parsed, remaining: boundary === -1 ? [] : indexes.slice(boundary) };
+}
+---
+<Base lang="en" alternatePath={`issues/${issue.slug}/`} title={`DBDCOMP ${report.title}`}>
+  <article class="article-shell">
+    <TeamTypography />
+    <header class="article-header">
+      <div class="article-meta-strip">
+        <a class="back-link" href={`${base}/en/`}>← Back to archive</a>
+        <div class="article-meta">
+          <p class="eyebrow">{issue.volume ? `Issue ${issue.volume} · ` : ''}<time datetime={issue.publishedAt}>{date.format(new Date(issue.publishedAt))}</time></p>
+          <span>By {issue.author}</span>
+        </div>
+      </div>
+      <h1>{issue.volume ? `DBDCOMP Report Vol. ${issue.volume}` : report.title}
+        {subtitle && <span class="report-subtitle">{subtitle}</span>}
+      </h1>
+      {report.status === 'Machine translation' && <p class="translation-note">Machine translation. Consult the Chinese original for competition terminology and results.</p>}
+    </header>
+    <div class="reading-layout">
+      <aside class="toc" aria-label="Table of contents">
+        <p>Contents</p>
+        <ol>{visibleSections.map(({ id, title }, index) => <li><a href={`#${id}`}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>{title}</a></li>)}</ol>
+        <a class="toc-source" href={issue.sourceUrl}>Bilibili original ↗</a>
+      </aside>
+      <div class="article-content">
+        {visibleSections.map(({ id, title, indexes, schedule }, sectionIndex) => {
+          const cards = schedule ? getSchedule(indexes) : null;
+          return <section class="content-section" id={id}>
+          <div class="section-kicker"><span>{String(sectionIndex + 1).padStart(2, '0')}</span><i></i></div>
+          <h2>{title}</h2>
+          {cards && <>
+            <div class="schedule-intro">{cards.intro.map((index) => <p>{translatedText(index)}</p>)}</div>
+            <ScheduleCards groups={cards.groups} english />
+          </>}
+          <div>
+            {(cards?.remaining ?? indexes).map((index) => {
+              const block = issue.blocks[index];
+              if (block.type === 'image') return <figure>
+                <a href={`${base}${block.src}`}><img src={`${base}${block.src}`} alt={draft[index]} loading="lazy" /></a>
+                <figcaption>{draft[index]}</figcaption>
+              </figure>;
+              return <p class:list={{
+                'reading-label': introNotice && index === 0,
+                'reading-callout': introNotice && (index === 1 || index === 2),
+              }}>{block.nodes.flatMap((node, i) => {
+                const text = draft[index][i];
+                if (!text) return [];
+                const content = node.type === 'link' ? <a href={node.href}>{text}</a> : node.bold ? <strong>{text}</strong> : text;
+                return i && !/^[.,;:!?]/.test(text) ? [' ', content] : [content];
+              })}</p>;
+            })}
+          </div>
+        </section>;
+        })}
+        <p><a href={issue.sourceUrl}>Original report on Bilibili ↗</a></p>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article-shell { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .article-header h1, .article-content :is(h2, h3) { font-family: inherit; }
+  .article-header h1 { font-size: clamp(32px, 4.8vw, 58px); letter-spacing: -.045em; }
+  .report-subtitle { display: block; margin-top: 8px; font-size: .58em; letter-spacing: -.025em; }
+  .article-content .content-section > h2 { font-size: clamp(24px, 3.25vw, 42px); letter-spacing: -.025em; }
+  .article-content p.reading-label {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 5px 10px;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+  }
+  .article-content p.reading-callout {
+    margin-bottom: 12px;
+    padding: 18px 22px;
+    border-inline-start: 2px solid var(--red);
+    background: #edf2f4;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .translation-note { color: var(--muted); }
+  .article-content :global(.schedule-group h3),
+  .article-content :global(.event-card h4) { font-family: inherit; }
+  .schedule-groups + div { margin-top: 18px; }
+</style>

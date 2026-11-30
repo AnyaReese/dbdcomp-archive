@@ -1,6 +1,7 @@
 ---
 import knowledge from '../data/knowledge/vol-18.json';
-const names = knowledge.teams.flatMap(({ name, aliases }) => [name, ...aliases]);
+import reference from '../data/knowledge/reference.json';
+const names = [...knowledge.teams, ...reference.additionalTeams].flatMap(({ name, aliases }) => [name, ...aliases]);
 ---
 <span hidden data-team-names={JSON.stringify(names)}></span>
 
@@ -16,7 +17,7 @@ const names = knowledge.teams.flatMap(({ name, aliases }) => [name, ...aliases])
     const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (node instanceof Text && !node.parentElement?.closest('script, style, figcaption')) nodes.push(node);
+      if (node instanceof Text && !node.parentElement?.closest('script, style, figcaption, .team-name, .match-divider')) nodes.push(node);
     }
 
     for (const node of nodes) {

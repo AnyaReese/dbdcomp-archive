@@ -1,0 +1,31 @@
+---
+const { groups, english = false } = Astro.props;
+---
+<div class="schedule-groups">
+  {groups.map((group) => <section class="schedule-group">
+    <header><span>{english ? 'Tournament' : '赛事'}</span><h3>{group.title}</h3></header>
+    <div class="event-list">
+      {group.events.map((item) => {
+        const matchup = item.match?.trim().match(/^(.+?)\s+(vs|🆚)\s+(.+)$/i);
+        return <article class="event-card">
+        <time>{item.time || (english ? 'Time TBD' : '时间待定')}</time>
+        <h4>{matchup
+          ? <><span class="team-name">{matchup[1]}</span>{' '}<span class="match-divider">{matchup[2]}</span>{' '}<span class="team-name">{matchup[3]}</span></>
+          : item.match || (english ? 'Match / round details' : '对阵 / 轮次信息')}</h4>
+        {item.details.map((detail) => <p>{detail}</p>)}
+        </article>;
+      })}
+    </div>
+    {group.notes.map((note) => <p class="schedule-note">{note}</p>)}
+  </section>)}
+</div>
+
+<style>
+  .event-card h4 .team-name {
+    font: 650 1em/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .match-divider {
+    color: var(--muted);
+    font: 600 .8em/1.35 system-ui, sans-serif;
+  }
+</style>

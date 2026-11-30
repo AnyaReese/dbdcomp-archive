@@ -1,0 +1,66 @@
+---
+const { lang = 'zh-CN' } = Astro.props;
+const english = lang === 'en';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const reporters = [
+  { name: '冬不拉和狗', url: 'https://space.bilibili.com/8746295' },
+  { name: 'kakanon-o', url: 'https://space.bilibili.com/3493119649647095' },
+  { name: '深海藻球', url: 'https://space.bilibili.com/18794056' },
+];
+---
+<details class="credits-menu">
+  <summary><span aria-hidden="true">☰</span> {english ? 'Credits' : '关于本站'}</summary>
+  <div class="credits-panel">
+    <p>{english ? 'Original publisher' : '简报发布账号'}</p>
+    <a href="https://space.bilibili.com/3546631626558260/dynamic" lang="zh-CN">奥奥猫与拖把狗 ↗</a>
+    <p>{english ? 'Reporting · Vol. 18' : 'Vol. 18 记者署名'}</p>
+    <ul>{reporters.map(({ name, url }) => <li><a href={url}>{name} ↗</a></li>)}</ul>
+    <p>{english ? 'Site maintenance' : '网站整理与维护'}</p>
+    <a href="https://anyareese.me/">Anya Lin ↗</a>
+    <a class="glossary-link" href={`${base}/glossary/`} hreflang="zh-CN">{english ? 'Glossary (中文)' : '术语对照'}</a>
+  </div>
+</details>
+
+<script>
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('.credits-menu')) {
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .credits-menu { position: relative; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    white-space: nowrap;
+    font-size: 14px;
+    padding-block: 8px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, [open] > summary { color: var(--ember); }
+  .credits-panel {
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto auto;
+    z-index: 10;
+    width: max-content;
+    min-width: 205px;
+    border: 1px solid #3c464a;
+    background: var(--ink);
+    color: var(--bone);
+    padding: 14px 18px;
+    box-shadow: 0 10px 24px #0003;
+  }
+  .credits-panel p { margin: 12px 0 4px; font-size: 12px; color: #adb9bd; }
+  .credits-panel p:first-child { margin-top: 0; }
+  .credits-panel ul { margin: 0; padding: 0; list-style: none; }
+  .credits-panel a { display: block; padding: 5px 0; }
+  .credits-panel .glossary-link { margin-top: 8px; padding-top: 11px; border-top: 1px solid #3c464a; }
+  @media (max-width: 800px) { summary { font-size: 12px; } }
+</style>
