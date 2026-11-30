@@ -5,7 +5,7 @@ const copy = english ? {
   title: 'Ask AI',
   description: 'Ask about Vol. 18 or check available roster records.',
   label: 'Your question',
-  placeholder: 'Which team did Noah join?',
+  placeholder: 'Ask about a player, team or match',
   submit: 'Ask',
   examples: ['Which team did Noah join?', 'Which teams did Boletar represent?', 'Why did Note miss the match against Serein?'],
   loading: 'Looking up the archive…',
@@ -22,7 +22,7 @@ const copy = english ? {
   title: 'AI 问答',
   description: '问 Vol. 18 的赛事内容，或查已收录的队伍记录。',
   label: '你的问题',
-  placeholder: 'Noah 在哪个队？',
+  placeholder: '输入选手、队伍或赛事…',
   submit: '提问',
   examples: ['Noah 在哪个队？', 'Boletar 代表过哪些队伍？', 'Note 为什么没参加对 Serein 的比赛？'],
   loading: '正在查找简报资料…',
@@ -60,13 +60,18 @@ const copy = english ? {
 </archive-ask>
 
 <script>
+  import { playerTeams } from '../data/knowledge/player-teams.mjs';
+
   type Source = { title: string; section?: string; url: string };
   type Roster = {
     handle: string; team: string; event: string; match?: string; date?: string;
     role?: 'guest' | 'national'; source: Source;
   };
 
-  const endpoint = 'https://dbdcomp-archive-api.anyalin.workers.dev/api/ask';
+  const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const endpoint = localPreview
+    ? `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}__preview/ask`
+    : 'https://dbdcomp-archive-api.anyalin.workers.dev/api/ask';
 
   class ArchiveAsk extends HTMLElement {
     connectedCallback() {
@@ -94,7 +99,8 @@ const copy = english ? {
         status.textContent = copy.loading;
 
         try {
-          const response = await fetch(endpoint, {
+          const records = playerTeams(question);
+          const response = records?.length ? Response.json({ rosters: records }) : await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question }),
@@ -165,36 +171,48 @@ const copy = english ? {
 <style>
   archive-ask {
     display: grid;
-    grid-template-columns: clamp(72px, 10vw, 120px) minmax(0, 1fr);
+    grid-template-columns: clamp(66px, 7.4vw, 94px) minmax(0, 1fr);
     gap: clamp(14px, 2.3vw, 30px);
     align-items: start;
-    margin: 20px clamp(22px, 7vw, 110px) 12px;
+    margin: 18px clamp(22px, 7vw, 110px) 12px;
     padding: 16px clamp(14px, 2vw, 24px);
-    border: 1px solid var(--line);
-    background: var(--bone);
+    border-radius: 17px;
+    background: linear-gradient(110deg, #e8eff0, #edf2f3 55%, #f0f4f5);
     scroll-margin-top: 16px;
   }
   .ask-avatar {
     display: grid;
     place-items: center;
     aspect-ratio: 1 / 1;
-    background: radial-gradient(ellipse at 30% 24%, #35454a, #131a1d 76%);
-    border: 1px solid #344046;
+    background: radial-gradient(ellipse at 31% 22%, #63777d, #29383d 82%);
+    border-radius: 17px;
     overflow: hidden;
   }
   .ask-avatar img { display: block; width: 58%; height: auto; }
   header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; }
   h2 { margin: 0; font-size: clamp(19px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.025em; }
-  header p, .ask-status { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
-  form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 9px 0 7px; }
+  header p, .ask-status { margin: 0; color: #52646b; font-size: 13px; line-height: 1.5; }
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px;
+    margin: 8px 0 6px;
+    padding: 3px;
+    border: 1px solid #cdd9dc;
+    border-radius: 11px;
+    background: var(--bone);
+  }
+  form:focus-within { border-color: var(--red); box-shadow: 0 0 0 2px #b53b3226; }
   .question-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  input { width: 100%; min-width: 0; padding: 8px 11px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; }
+  input { width: 100%; min-width: 0; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; outline: none; }
   button { font: inherit; cursor: pointer; }
-  form button { padding: 8px 14px; min-height: 40px; white-space: nowrap; }
+  form button { padding: 6px 12px; min-height: 34px; border-radius: 8px; background: #28373c; color: var(--bone); white-space: nowrap; }
+  form button:hover { background: #35494f; }
   form button:disabled { opacity: .65; cursor: progress; }
-  .examples { display: flex; flex-wrap: wrap; gap: 1px 14px; }
-  .examples button { padding: 3px 0; border: 0; background: transparent; color: var(--muted); text-align: start; font-size: 12px; }
-  .examples button:hover { color: var(--red); text-decoration: underline; }
+  .examples { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .examples button { padding: 4px 9px; border: 0; border-radius: 999px; background: #ffffff9c; color: #495d65; text-align: start; font-size: 12px; }
+  .examples button:hover { background: var(--bone); color: var(--red); }
   .ask-status { margin-top: 8px; }
   .ask-status:empty { display: none; }
   .ask-result { margin-top: 12px; padding: 12px 16px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.6; }
@@ -207,6 +225,8 @@ const copy = english ? {
   @media (max-width: 560px) {
     archive-ask { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 12px; }
     header p { font-size: 12px; }
-    .examples { gap: 1px 10px; }
+    .ask-avatar { border-radius: 10px; }
+    .examples { gap: 4px; }
+    .examples button { padding: 3px 7px; }
   }
 </style>
