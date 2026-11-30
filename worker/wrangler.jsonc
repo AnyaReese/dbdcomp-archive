@@ -1,0 +1,14 @@
+{
+  "name": "dbdcomp-archive-api",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "ASK_LIMITER",
+      "namespace_id": "1801",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ]
+}
