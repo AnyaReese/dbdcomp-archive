@@ -9,6 +9,7 @@ const copy = english ? {
   submit: 'Ask',
   examples: ['What is comp DBD?', 'Which team did Noah join?', 'Why did Note miss the match against Serein?'],
   loading: 'Looking up the archive…',
+  ready: 'Answer ready.',
   empty: 'The archive has no matching evidence for this question.',
   error: 'The answer service is unavailable. Try again in a moment.',
   limited: 'Too many questions. Try again in a minute.',
@@ -27,6 +28,7 @@ const copy = english ? {
   submit: '提问',
   examples: ['什么是竞技黎明杀机？', 'Noah 在哪个队？', 'Note 为什么没参加对 Serein 的比赛？'],
   loading: '正在查找简报资料…',
+  ready: '回答已显示。',
   empty: '档案里暂时没有能回答这个问题的资料。',
   error: '问答服务暂时不可用，请稍后重试。',
   limited: '提问太频繁，请一分钟后再试。',
@@ -57,7 +59,7 @@ const copy = english ? {
       {copy.examples.map((example) => <button type="button" data-example={example}>{example}</button>)}
     </div>
     <p class="ask-status" role="status" aria-live="polite"></p>
-    <section class="ask-result" hidden tabindex="-1"></section>
+    <section class="ask-result" aria-labelledby="archive-answer-title" hidden></section>
   </div>
 </archive-ask>
 
@@ -70,6 +72,44 @@ const copy = english ? {
     handle: string; team: string; event: string; match?: string; date?: string;
     role?: 'guest' | 'national'; source: Source;
   };
+  type AnswerNode = { type: string; children?: AnswerNode[]; value?: string; ordered?: boolean; start?: number | null; alt?: string | null };
+
+  const answerTags: Partial<Record<string, string>> = {
+    paragraph: 'p', heading: 'h4', strong: 'strong', emphasis: 'em',
+    blockquote: 'blockquote', listItem: 'li', inlineCode: 'code', thematicBreak: 'hr', break: 'br',
+  };
+
+  function renderAnswerNode(node: AnswerNode): Node {
+    if (node.type === 'text' || node.type === 'html') return document.createTextNode(node.value ?? '');
+    if (node.type === 'image' || node.type === 'imageReference') return document.createTextNode(node.alt ?? '');
+    const tag = node.type === 'list' ? (node.ordered ? 'ol' : 'ul') : answerTags[node.type];
+    const target = tag ? document.createElement(tag) : document.createDocumentFragment();
+    if (target instanceof HTMLOListElement && node.start != null) target.start = node.start;
+    if (node.type === 'code') {
+      const pre = document.createElement('pre');
+      const code = document.createElement('code');
+      code.textContent = node.value ?? '';
+      pre.append(code);
+      return pre;
+    }
+    if (node.value !== undefined) target.append(document.createTextNode(node.value));
+    for (const child of node.children ?? []) target.append(renderAnswerNode(child));
+    return target;
+  }
+
+  async function formatAnswer(answer: string) {
+    const body = document.createElement('div');
+    body.className = 'answer-body';
+    try {
+      const { fromMarkdown } = await import('mdast-util-from-markdown');
+      body.append(renderAnswerNode(fromMarkdown(answer)));
+    } catch {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = answer;
+      body.append(paragraph);
+    }
+    return body;
+  }
 
   const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname);
   const endpoint = localPreview
@@ -99,6 +139,7 @@ const copy = english ? {
         submit.disabled = true;
         result.hidden = true;
         result.replaceChildren();
+        delete status.dataset.state;
         status.textContent = copy.loading;
 
         try {
@@ -118,8 +159,11 @@ const copy = english ? {
             answer?: string; kind?: 'general' | 'archive'; sources?: Source[]; rosters?: Roster[];
           };
           if (!response.ok && !sources.length) throw new Error('Request failed');
+          const title = this.text('h3', rosters.length ? copy.roster : kind === 'general' ? copy.general : copy.heading);
+          title.id = 'archive-answer-title';
+          result.append(title);
           if (rosters.length) {
-            result.append(this.text('h3', copy.roster), this.text('p', copy.rosterHelp));
+            result.append(this.text('p', copy.rosterHelp));
             const list = document.createElement('ul');
             for (const record of rosters) {
               const item = document.createElement('li');
@@ -132,19 +176,24 @@ const copy = english ? {
             }
             result.append(list);
           } else {
-            result.append(this.text('h3', kind === 'general' ? copy.general : copy.heading));
-            result.append(this.text('p', response.ok ? (answer ?? copy.empty) : copy.error));
+            result.append(response.ok && answer ? await formatAnswer(answer) : this.text('p', response.ok ? copy.empty : copy.error));
             if (sources.length) {
               result.append(this.text('h4', copy.sources));
+              const list = document.createElement('ul');
+              list.className = 'answer-sources';
               for (const source of sources) {
                 const link = this.sourceLink(source);
-                if (link) result.append(link);
+                if (!link) continue;
+                const item = document.createElement('li');
+                item.append(link);
+                list.append(item);
               }
+              result.append(list);
             }
           }
-          status.textContent = '';
           result.hidden = false;
-          result.focus();
+          status.dataset.state = 'ready';
+          status.textContent = copy.ready;
         } catch {
           status.textContent = copy.error;
         } finally {
@@ -208,7 +257,7 @@ const copy = english ? {
     background: var(--bone);
   }
   form:focus-within { border-color: var(--red); box-shadow: 0 0 0 2px #b53b3226; }
-  .question-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .question-label, .ask-status[data-state="ready"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   input { width: 100%; min-width: 0; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; outline: none; }
   button { font: inherit; cursor: pointer; }
   form button { padding: 6px 12px; min-height: 34px; border-radius: 8px; background: #28373c; color: var(--bone); white-space: nowrap; }
@@ -219,13 +268,18 @@ const copy = english ? {
   .examples button:hover { background: var(--bone); color: var(--red); }
   .ask-status { margin-top: 8px; }
   .ask-status:empty { display: none; }
-  .ask-result { margin-top: 12px; padding: 12px 16px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.6; }
-  .ask-result:focus { outline: 1px solid var(--line); outline-offset: 2px; }
-  .ask-result :global(h3) { margin: 0 0 6px; font-size: 18px; }
-  .ask-result :global(h4) { margin: 10px 0 3px; font-size: 14px; }
-  .ask-result :global(p) { margin: 0 0 8px; white-space: pre-line; }
+  .ask-result { margin-top: 14px; padding: 14px clamp(12px, 2vw, 22px); border: 1px solid #d5e0e2; border-radius: 12px; background: #fbfdfe; line-height: 1.65; overflow-wrap: anywhere; }
+  .ask-result :global(h3) { margin: 0 0 8px; color: #52646b; font-size: 13px; font-weight: 700; }
+  .ask-result :global(h4) { margin: 12px 0 4px; font-size: 14px; }
+  .ask-result :global(.answer-body) { max-inline-size: 76ch; }
+  .ask-result :global(p) { margin: 0 0 9px; white-space: pre-line; }
+  .ask-result :global(p:last-child) { margin-bottom: 0; }
+  .ask-result :global(ol),
   .ask-result :global(ul) { margin: 8px 0 0; padding-inline-start: 20px; }
   .ask-result :global(li + li) { margin-top: 8px; }
+  .ask-result :global(blockquote) { margin: 10px 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); color: var(--muted); }
+  .ask-result :global(pre) { overflow-x: auto; padding: 8px; background: var(--paper); }
+  .ask-result :global(.answer-sources) { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; }
   .ask-result :global(a) { color: var(--red); text-underline-offset: 3px; overflow-wrap: anywhere; }
   @media (max-width: 560px) {
     archive-ask { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 12px; }
