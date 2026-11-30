@@ -44,3 +44,27 @@ assert.deepEqual(boletar.map(({ team, role }) => [team, role]), [['Jinx', 'guest
 assert.deepEqual(playerTeams('UnknownHandle 在哪个队？'), []);
 assert.equal(playerTeams('Note 为什么没参加对 Serein 的比赛？'), null);
 console.log('中英文队伍查询返回同一组带出处的历史记录');
+
+const { default: worker } = await import('../worker/index.mjs');
+const ask = (question, env = {}) => worker.fetch(new Request('https://example.test/api/ask', {
+  method: 'POST',
+  body: JSON.stringify({ question }),
+}), env);
+const basics = await (await ask('what is comp dbd')).json();
+assert.equal(basics.kind, 'general');
+assert.match(basics.answer, /competitive Dead by Daylight/);
+assert.equal(basics.sources.length, 1);
+assert.match((await (await ask('什么是竞技黎明杀机？')).json()).answer, /竞技比赛/);
+const general = await (await ask('What does looping mean in DBD?', {
+  ASK_LIMITER: { limit: async () => ({ success: true }) },
+  AI: { run: async (_model, { messages }) => {
+    assert.match(messages[0].content, /general game knowledge/);
+    assert.deepEqual(JSON.parse(messages[1].content), { question: 'What does looping mean in DBD?' });
+    return { choices: [{ message: { content: 'Looping means using obstacles to extend a chase.' } }] };
+  } },
+})).json();
+assert.equal(general.kind, 'general');
+assert.deepEqual(general.sources, []);
+assert.match(general.answer, /extend a chase/);
+assert.deepEqual(await (await ask('Which team is UnlistedPlayer on?')).json(), { answer: null, sources: [] });
+console.log('通用 DBD 问题可直接解释，未知阵容保留无记录状态');

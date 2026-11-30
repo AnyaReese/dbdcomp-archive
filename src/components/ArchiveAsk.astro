@@ -3,16 +3,17 @@ const { english = false } = Astro.props;
 const avatar = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}dbd-mark.png`;
 const copy = english ? {
   title: 'Ask AI',
-  description: 'Ask about Vol. 18 or check available roster records.',
+  description: 'Ask about competitive DBD, Vol. 18 or recorded rosters.',
   label: 'Your question',
   placeholder: 'Ask about a player, team or match',
   submit: 'Ask',
-  examples: ['Which team did Noah join?', 'Which teams did Boletar represent?', 'Why did Note miss the match against Serein?'],
+  examples: ['What is comp DBD?', 'Which team did Noah join?', 'Why did Note miss the match against Serein?'],
   loading: 'Looking up the archive…',
   empty: 'The archive has no matching evidence for this question.',
   error: 'The answer service is unavailable. Try again in a moment.',
   limited: 'Too many questions. Try again in a minute.',
   heading: 'Answer',
+  general: 'General DBD explanation',
   roster: 'Recorded affiliations',
   rosterHelp: 'These records apply to the listed event or report date. They do not establish the player’s current team.',
   guest: 'Guest player',
@@ -20,16 +21,17 @@ const copy = english ? {
   sources: 'Sources',
 } : {
   title: 'AI 问答',
-  description: '问 Vol. 18 的赛事内容，或查已收录的队伍记录。',
+  description: '了解竞技黎明杀机、问 Vol. 18，或查已收录阵容。',
   label: '你的问题',
   placeholder: '输入选手、队伍或赛事…',
   submit: '提问',
-  examples: ['Noah 在哪个队？', 'Boletar 代表过哪些队伍？', 'Note 为什么没参加对 Serein 的比赛？'],
+  examples: ['什么是竞技黎明杀机？', 'Noah 在哪个队？', 'Note 为什么没参加对 Serein 的比赛？'],
   loading: '正在查找简报资料…',
   empty: '档案里暂时没有能回答这个问题的资料。',
   error: '问答服务暂时不可用，请稍后重试。',
   limited: '提问太频繁，请一分钟后再试。',
   heading: '回答',
+  general: 'DBD 通用解答',
   roster: '已收录的队伍记录',
   rosterHelp: '记录只适用于标注的赛事或报道日期，选手当前队伍有待核实。',
   guest: '外援',
@@ -60,6 +62,7 @@ const copy = english ? {
 </archive-ask>
 
 <script>
+  import { basicDbdAnswer } from '../data/knowledge/dbd-basics.mjs';
   import { playerTeams } from '../data/knowledge/player-teams.mjs';
 
   type Source = { title: string; section?: string; url: string };
@@ -100,7 +103,8 @@ const copy = english ? {
 
         try {
           const records = playerTeams(question);
-          const response = records?.length ? Response.json({ rosters: records }) : await fetch(endpoint, {
+          const knownAnswer = records?.length ? { rosters: records } : basicDbdAnswer(question);
+          const response = knownAnswer ? Response.json(knownAnswer) : await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question }),
@@ -110,8 +114,8 @@ const copy = english ? {
             status.textContent = copy.limited;
             return;
           }
-          const { answer, sources = [], rosters = [] } = await response.json() as {
-            answer?: string; sources?: Source[]; rosters?: Roster[];
+          const { answer, kind, sources = [], rosters = [] } = await response.json() as {
+            answer?: string; kind?: 'general' | 'archive'; sources?: Source[]; rosters?: Roster[];
           };
           if (!response.ok && !sources.length) throw new Error('Request failed');
           if (rosters.length) {
@@ -128,7 +132,7 @@ const copy = english ? {
             }
             result.append(list);
           } else {
-            result.append(this.text('h3', copy.heading));
+            result.append(this.text('h3', kind === 'general' ? copy.general : copy.heading));
             result.append(this.text('p', response.ok ? (answer ?? copy.empty) : copy.error));
             if (sources.length) {
               result.append(this.text('h4', copy.sources));
@@ -216,6 +220,7 @@ const copy = english ? {
   .ask-status { margin-top: 8px; }
   .ask-status:empty { display: none; }
   .ask-result { margin-top: 12px; padding: 12px 16px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.6; }
+  .ask-result:focus { outline: 1px solid var(--line); outline-offset: 2px; }
   .ask-result :global(h3) { margin: 0 0 6px; font-size: 18px; }
   .ask-result :global(h4) { margin: 10px 0 3px; font-size: 14px; }
   .ask-result :global(p) { margin: 0 0 8px; }
