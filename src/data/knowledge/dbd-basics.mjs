@@ -19,10 +19,13 @@ export function basicDbdAnswer(question) {
   };
 }
 
+export function needsArchiveEvidence(question) {
+  return /\b(?:vol|rosters?|lineups?|schedule|standings|transfer(?:red|s)?|\d{4})\b|\b(?:who won|what was the score|when (?:is|was) the match|(?:which|what) team (?:is|was|did|does))\b|第\s*\d+\s*期|阵容|赛程|比分|战绩|谁赢|冠军是谁|转会|在哪(?:个|支)?(?:战)?队/u.test(normalize(question));
+}
+
 export function isGeneralDbdQuestion(question) {
   const query = normalize(question);
-  const archiveFact = /\b(?:vol|roster|lineup|schedule|standings|transfer(?:red|s)?|\d{4})\b|\b(?:who won|what was the score|when (?:is|was) the match|which team (?:is|was|did|does))\b|第\s*\d+\s*期|阵容|赛程|比分|战绩|谁赢|冠军是谁|转会|在哪(?:个|支)?(?:战)?队/u;
-  const explanation = /\b(?:what (?:is|are|does|do)|how (?:does|do|to)|explain|define|meaning|difference|why (?:do|does)|beginner|tips)\b|什么是|是啥|什么意思|是什么|怎么|如何|为什么|区别|入门/u;
+  const explanation = /\b(?:what (?:is|s|are|does|do)|how (?:does|do|to)|explain|define|meaning|difference|why (?:do|does)|beginner|tips)\b|什么是|是啥|什么意思|是什么|怎么|如何|为什么|区别|入门/u;
   const dbdTopic = /\b(?:dbd|dead by daylight|killer|survivors?|perks?|add ons?|hooks?|hook stages?|gens?|generators?|pallets?|looping|tunneling|tunnelling|slugging|camping|picks and bans|bo[357])\b|黎明杀机|屠夫|逃生者|人皇|板窗|修机|挂钩|放血|守尸|隧道|翻窗|杀机|排位/u;
-  return !archiveFact.test(query) && explanation.test(query) && dbdTopic.test(query);
+  return explanation.test(query) && dbdTopic.test(query);
 }
