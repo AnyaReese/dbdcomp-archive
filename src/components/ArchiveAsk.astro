@@ -1,8 +1,9 @@
 ---
 const { english = false } = Astro.props;
+const avatar = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}dbd-mark.png`;
 const copy = english ? {
   title: 'Ask AI',
-  description: 'Ask about Vol. 18 or look up a player’s recorded team. Each result includes its source. Roster coverage is limited while records are being compiled.',
+  description: 'Ask about Vol. 18 or check available roster records.',
   label: 'Your question',
   placeholder: 'Which team did Noah join?',
   submit: 'Ask',
@@ -19,7 +20,7 @@ const copy = english ? {
   sources: 'Sources',
 } : {
   title: 'AI 问答',
-  description: '可以问 Vol. 18 的赛事内容，也可以查已录入的选手队伍记录。结果会附出处，阵容资料仍在整理。',
+  description: '问 Vol. 18 的赛事内容，或查已收录的队伍记录。',
   label: '你的问题',
   placeholder: 'Noah 在哪个队？',
   submit: '提问',
@@ -36,21 +37,26 @@ const copy = english ? {
   sources: '出处',
 };
 ---
-<archive-ask data-copy={JSON.stringify(copy)}>
-  <header>
-    <h1>{copy.title}</h1>
-    <p>{copy.description}</p>
-  </header>
-  <form>
-    <label for="archive-question">{copy.label}</label>
-    <textarea id="archive-question" name="question" rows="3" maxlength="320" placeholder={copy.placeholder} required></textarea>
-    <button class="button primary" type="submit">{copy.submit}</button>
-  </form>
-  <div class="examples">
-    {copy.examples.map((example) => <button type="button" data-example={example}>{example}</button>)}
+<archive-ask id="ask" role="region" aria-labelledby="archive-ask-title" data-copy={JSON.stringify(copy)}>
+  <div class="ask-avatar" aria-hidden="true">
+    <img src={avatar} alt="" width="68" height="68" />
   </div>
-  <p class="ask-status" role="status" aria-live="polite"></p>
-  <section class="ask-result" hidden tabindex="-1"></section>
+  <div class="ask-body">
+    <header>
+      <h2 id="archive-ask-title">{copy.title}</h2>
+      <p>{copy.description}</p>
+    </header>
+    <form>
+      <label class="question-label" for="archive-question">{copy.label}</label>
+      <input type="text" id="archive-question" name="question" maxlength="320" placeholder={copy.placeholder} aria-describedby="archive-ask-title" required />
+      <button class="button primary" type="submit">{copy.submit}</button>
+    </form>
+    <div class="examples">
+      {copy.examples.map((example) => <button type="button" data-example={example}>{example}</button>)}
+    </div>
+    <p class="ask-status" role="status" aria-live="polite"></p>
+    <section class="ask-result" hidden tabindex="-1"></section>
+  </div>
 </archive-ask>
 
 <script>
@@ -65,7 +71,7 @@ const copy = english ? {
   class ArchiveAsk extends HTMLElement {
     connectedCallback() {
       const form = this.querySelector('form')!;
-      const questionField = form.querySelector('textarea')!;
+      const questionField = form.querySelector<HTMLInputElement>('#archive-question')!;
       const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
       const status = this.querySelector<HTMLElement>('.ask-status')!;
       const result = this.querySelector<HTMLElement>('.ask-result')!;
@@ -103,7 +109,7 @@ const copy = english ? {
           };
           if (!response.ok && !sources.length) throw new Error('Request failed');
           if (rosters.length) {
-            result.append(this.text('h2', copy.roster), this.text('p', copy.rosterHelp));
+            result.append(this.text('h3', copy.roster), this.text('p', copy.rosterHelp));
             const list = document.createElement('ul');
             for (const record of rosters) {
               const item = document.createElement('li');
@@ -116,10 +122,10 @@ const copy = english ? {
             }
             result.append(list);
           } else {
-            result.append(this.text('h2', copy.heading));
+            result.append(this.text('h3', copy.heading));
             result.append(this.text('p', response.ok ? (answer ?? copy.empty) : copy.error));
             if (sources.length) {
-              result.append(this.text('h3', copy.sources));
+              result.append(this.text('h4', copy.sources));
               for (const source of sources) {
                 const link = this.sourceLink(source);
                 if (link) result.append(link);
@@ -144,8 +150,8 @@ const copy = english ? {
     }
 
     sourceLink(source: Source) {
-      const url = URL.parse(source.url);
-      if (url?.protocol !== 'https:') return;
+      const url = new URL(source.url);
+      if (url.protocol !== 'https:') return;
       const link = document.createElement('a');
       link.href = url.href;
       link.textContent = source.section ? `${source.title} · ${source.section}` : source.title;
@@ -157,24 +163,50 @@ const copy = english ? {
 </script>
 
 <style>
-  archive-ask { display: block; width: min(100% - 40px, 720px); margin: clamp(36px, 7vw, 76px) auto 80px; }
-  header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); line-height: 1.1; letter-spacing: -.035em; }
-  header p, .ask-status { color: var(--muted); line-height: 1.65; }
-  form { display: grid; gap: 12px; margin: 24px 0 14px; }
-  label { font-weight: 700; }
-  textarea { width: 100%; resize: vertical; padding: 13px 15px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; line-height: 1.55; }
+  archive-ask {
+    display: grid;
+    grid-template-columns: clamp(72px, 10vw, 120px) minmax(0, 1fr);
+    gap: clamp(14px, 2.3vw, 30px);
+    align-items: start;
+    margin: 20px clamp(22px, 7vw, 110px) 12px;
+    padding: 16px clamp(14px, 2vw, 24px);
+    border: 1px solid var(--line);
+    background: var(--bone);
+    scroll-margin-top: 16px;
+  }
+  .ask-avatar {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    background: radial-gradient(ellipse at 30% 24%, #35454a, #131a1d 76%);
+    border: 1px solid #344046;
+    overflow: hidden;
+  }
+  .ask-avatar img { display: block; width: 58%; height: auto; }
+  header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; }
+  h2 { margin: 0; font-size: clamp(19px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.025em; }
+  header p, .ask-status { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 9px 0 7px; }
+  .question-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  input { width: 100%; min-width: 0; padding: 8px 11px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; }
   button { font: inherit; cursor: pointer; }
-  form button { justify-self: start; }
+  form button { padding: 8px 14px; min-height: 40px; white-space: nowrap; }
   form button:disabled { opacity: .65; cursor: progress; }
-  .examples { display: flex; flex-wrap: wrap; gap: 8px; }
-  .examples button { padding: 7px 11px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 13px; }
-  .examples button:hover { color: var(--red); border-color: var(--red); }
+  .examples { display: flex; flex-wrap: wrap; gap: 1px 14px; }
+  .examples button { padding: 3px 0; border: 0; background: transparent; color: var(--muted); text-align: start; font-size: 12px; }
+  .examples button:hover { color: var(--red); text-decoration: underline; }
+  .ask-status { margin-top: 8px; }
   .ask-status:empty { display: none; }
-  .ask-result { margin-top: 25px; padding: 20px 24px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.7; }
-  .ask-result :global(h2) { margin: 0 0 10px; font-size: 22px; }
-  .ask-result :global(h3) { margin: 16px 0 4px; font-size: 14px; }
-  .ask-result :global(ul) { padding-inline-start: 20px; }
-  .ask-result :global(li + li) { margin-top: 12px; }
+  .ask-result { margin-top: 12px; padding: 12px 16px; border-inline-start: 3px solid var(--red); background: #eaf0f2; line-height: 1.6; }
+  .ask-result :global(h3) { margin: 0 0 6px; font-size: 18px; }
+  .ask-result :global(h4) { margin: 10px 0 3px; font-size: 14px; }
+  .ask-result :global(p) { margin: 0 0 8px; }
+  .ask-result :global(ul) { margin: 8px 0 0; padding-inline-start: 20px; }
+  .ask-result :global(li + li) { margin-top: 8px; }
   .ask-result :global(a) { color: var(--red); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  @media (max-width: 560px) {
+    archive-ask { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 12px; }
+    header p { font-size: 12px; }
+    .examples { gap: 1px 10px; }
+  }
 </style>

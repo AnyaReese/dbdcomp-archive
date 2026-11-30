@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArchiveAsk from '../components/ArchiveAsk.astro';
 import IssueCard from '../components/IssueCard.astro';
 import issues from '../data/issues.json';
 ---
 <Base>
+  <ArchiveAsk />
   <section class="archive-intro" id="issues">
     <h1>近期简报</h1>
     <p>当前收录 {issues.length} 篇</p>

@@ -1,7 +1,4 @@
 ---
-import ArchiveAsk from '../components/ArchiveAsk.astro';
-import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+return Astro.redirect(`${base}#ask`);
 ---
-<Base title="AI 问答 · DBDCOMP 赛事简报档案" alternatePath="en/ask/">
-  <ArchiveAsk />
-</Base>
