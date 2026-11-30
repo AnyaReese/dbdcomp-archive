@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TeamTypography from '../../components/TeamTypography.astro';
 import issues from '../../data/issues.json';
 
 export function getStaticPaths() {
@@ -76,8 +77,9 @@ function scheduleGroups(blocks) {
 }
 
 ---
-<Base title={`${issue.title} · DBDCOMP赛事简报档案`} description={issue.summary}>
+<Base title={`${issue.title} · DBDCOMP赛事简报档案`} description={issue.summary} alternatePath={issue.slug === 'vol-18' ? 'en/issues/vol-18/' : undefined}>
   <article class="article-shell">
+    {issue.slug === 'vol-18' && <TeamTypography />}
     <header class="article-header">
       <div class="article-meta-strip">
         <a class="back-link" href={`${base}/`}>← 返回档案</a>

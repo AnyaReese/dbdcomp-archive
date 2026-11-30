@@ -1,0 +1,48 @@
+---
+import knowledge from '../data/knowledge/vol-18.json';
+const names = knowledge.teams.flatMap(({ name, aliases }) => [name, ...aliases]);
+---
+<span hidden data-team-names={JSON.stringify(names)}></span>
+
+<script>
+  for (const marker of document.querySelectorAll<HTMLElement>('[data-team-names]')) {
+    const content = marker.closest('article')?.querySelector('.article-content');
+    if (!content || !marker.dataset.teamNames) continue;
+
+    const names: string[] = JSON.parse(marker.dataset.teamNames);
+    const alternatives = names.sort((a, b) => b.length - a.length)
+      .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const pattern = new RegExp(`(?<![a-zA-Z0-9])(?:${alternatives})(?![a-zA-Z0-9])`, 'g');
+    const walker = document.createTreeWalker(content, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node instanceof Text && !node.parentElement?.closest('script, style, figcaption')) nodes.push(node);
+    }
+
+    for (const node of nodes) {
+      const text = node.data;
+      const matches = [...text.matchAll(pattern)];
+      if (!matches.length) continue;
+      const fragment = document.createDocumentFragment();
+      let end = 0;
+      for (const match of matches) {
+        fragment.append(text.slice(end, match.index));
+        const label = document.createElement('span');
+        label.className = 'team-name';
+        label.textContent = match[0];
+        fragment.append(label);
+        end = match.index + match[0].length;
+      }
+      fragment.append(text.slice(end));
+      node.replaceWith(fragment);
+    }
+  }
+</script>
+
+<style is:global>
+  .team-name {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .91em;
+    font-weight: 650;
+  }
+</style>

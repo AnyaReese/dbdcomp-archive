@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import issues from '../../data/issues.json';
+import editions from '../../data/english-editions.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
+const reports = issues.flatMap((issue) => {
+  const edition = editions.find(({ slug }) => slug === issue.slug);
+  return edition ? [{ ...issue, ...edition }] : [];
+});
+---
+<Base lang="en">
+  <section class="archive-intro" id="issues">
+    <div>
+      <h1>Recent reports</h1>
+      <p>English editions of the DBDCOMP competitive Dead by Daylight reports.</p>
+    </div>
+  </section>
+  <div class="issue-grid">
+    {reports.map((report) => {
+      const url = `${base}en/issues/${report.slug}/`;
+      return <article class="issue-card">
+        <a class="issue-cover" href={url} aria-label={report.title}>
+          <img src={`${base.slice(0, -1)}${report.cover}`} alt="" />
+          <span>VOL.{report.volume}</span>
+        </a>
+        <div class="issue-meta">
+          <p>{date.format(new Date(report.publishedAt))} · {report.status}</p>
+          <h2><a href={url}>{report.title}</a></h2>
+          <p>{report.summary}</p>
+          <a class="read-more" href={url}>Read in English <span aria-hidden="true">→</span></a>
+        </div>
+      </article>;
+    })}
+  </div>
+</Base>
+
+<style>
+  .archive-intro { padding-block: 24px 8px; }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); }
+  .archive-intro p { color: var(--muted); margin: 8px 0 0; }
+  .issue-grid { padding-top: 12px; }
+  .read-more { margin-top: 16px; }
+</style>

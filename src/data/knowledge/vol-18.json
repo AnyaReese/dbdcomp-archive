@@ -1,0 +1,382 @@
+{
+  "issueId": 54006625,
+  "slug": "vol-18",
+  "publishedAt": "2026-11-20T09:23:55.000Z",
+  "sourceUrl": "https://www.bilibili.com/read/cv54006625/",
+  "sections": [
+    {
+      "id": "intro",
+      "zh": "导读",
+      "en": "Introduction",
+      "blockRange": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": "ahl",
+      "zh": "万圣赛季",
+      "en": "DBDL All Hallows League",
+      "blockRange": [
+        5,
+        26
+      ]
+    },
+    {
+      "id": "cotf",
+      "zh": "COTF 第 14 赛季",
+      "en": "COTF Season 14",
+      "blockRange": [
+        26,
+        40
+      ]
+    },
+    {
+      "id": "revival",
+      "zh": "复苏杯",
+      "en": "Revival League",
+      "blockRange": [
+        40,
+        53
+      ]
+    },
+    {
+      "id": "haunted",
+      "zh": "DBDR Haunted Championship",
+      "en": "DBDR Haunted Championship",
+      "blockRange": [
+        53,
+        65
+      ]
+    },
+    {
+      "id": "other",
+      "zh": "其他比赛",
+      "en": "Other tournaments",
+      "blockRange": [
+        65,
+        76
+      ]
+    },
+    {
+      "id": "credits",
+      "zh": "署名与结语",
+      "en": "Credits",
+      "blockRange": [
+        76,
+        78
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "zh": "万圣赛季",
+      "en": "DBDL All Hallows League",
+      "section": "ahl",
+      "aliases": [
+        "AHL",
+        "DBDL AHL 2026"
+      ]
+    },
+    {
+      "zh": "COTF 第 14 赛季",
+      "en": "COTF Season 14",
+      "section": "cotf",
+      "aliases": [
+        "COTF S14",
+        "COTF #14"
+      ]
+    },
+    {
+      "zh": "复苏杯",
+      "en": "Revival League",
+      "section": "revival",
+      "aliases": [
+        "Revival"
+      ]
+    },
+    {
+      "zh": "胜者组",
+      "en": "upper bracket",
+      "section": "ahl",
+      "aliases": [
+        "winners’ bracket"
+      ]
+    },
+    {
+      "zh": "败者组",
+      "en": "lower bracket",
+      "section": "ahl",
+      "aliases": [
+        "losers’ bracket"
+      ]
+    },
+    {
+      "zh": "五局赛制",
+      "en": "best of five",
+      "section": "ahl",
+      "aliases": [
+        "BO5"
+      ]
+    },
+    {
+      "zh": "七局赛制",
+      "en": "best of seven",
+      "section": "cotf",
+      "aliases": [
+        "BO7"
+      ]
+    },
+    {
+      "zh": "四局赛制",
+      "en": "best of four",
+      "section": "revival",
+      "aliases": [
+        "BO4"
+      ]
+    },
+    {
+      "zh": "禁选",
+      "en": "bans and picks",
+      "section": "cotf",
+      "aliases": [
+        "BP"
+      ]
+    },
+    {
+      "zh": "换边",
+      "en": "switch sides",
+      "section": "cotf",
+      "aliases": [
+        "side swap"
+      ]
+    },
+    {
+      "zh": "轮空",
+      "en": "bye",
+      "section": "revival",
+      "aliases": []
+    },
+    {
+      "zh": "德古拉",
+      "en": "The Dark Lord",
+      "section": "ahl",
+      "aliases": [
+        "Dracula"
+      ]
+    },
+    {
+      "zh": "金木",
+      "en": "The Ghoul",
+      "section": "ahl",
+      "aliases": [
+        "Ken Kaneki"
+      ]
+    },
+    {
+      "zh": "钉子头",
+      "en": "The Cenobite",
+      "section": "ahl",
+      "aliases": [
+        "Pinhead"
+      ]
+    },
+    {
+      "zh": "威斯克",
+      "en": "The Mastermind",
+      "section": "ahl",
+      "aliases": [
+        "Wesker"
+      ]
+    },
+    {
+      "zh": "弗莱迪",
+      "en": "The Nightmare",
+      "section": "ahl",
+      "aliases": [
+        "梦魇",
+        "Freddy"
+      ]
+    },
+    {
+      "zh": "枯萎",
+      "en": "The Blight",
+      "section": "revival",
+      "aliases": []
+    },
+    {
+      "zh": "迈尔斯",
+      "en": "The Shape",
+      "section": "haunted",
+      "aliases": [
+        "Michael Myers"
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "name": "X9",
+      "section": "ahl",
+      "aliases": [
+        "X9 Clan"
+      ]
+    },
+    {
+      "name": "Invictus",
+      "section": "cotf",
+      "aliases": [
+        "INV"
+      ]
+    },
+    {
+      "name": "Praxis",
+      "section": "cotf",
+      "aliases": [
+        "PRX"
+      ]
+    },
+    {
+      "name": "Ascent",
+      "section": "cotf",
+      "aliases": [
+        "ASC"
+      ]
+    },
+    {
+      "name": "Elysium",
+      "section": "cotf",
+      "aliases": [
+        "ELY"
+      ]
+    },
+    {
+      "name": "Mercy",
+      "section": "revival",
+      "aliases": []
+    },
+    {
+      "name": "Serein",
+      "section": "ahl",
+      "aliases": []
+    },
+    {
+      "name": "Avalon",
+      "section": "ahl",
+      "aliases": []
+    },
+    {
+      "name": "Ariandel",
+      "section": "ahl",
+      "aliases": []
+    },
+    {
+      "name": "Sinners",
+      "section": "ahl",
+      "aliases": []
+    },
+    {
+      "name": "Petroleum",
+      "section": "revival",
+      "aliases": []
+    },
+    {
+      "name": "Onyx",
+      "section": "haunted",
+      "aliases": []
+    },
+    {
+      "name": "Jinx",
+      "section": "other",
+      "aliases": []
+    }
+  ],
+  "playerRecords": [
+    {
+      "handle": "Note",
+      "team": "X9",
+      "event": "DBDL AHL 2026",
+      "match": "X9 vs Serein · 胜者组第二轮",
+      "note": "据简报缺席",
+      "section": "ahl"
+    },
+    {
+      "handle": "Angelz",
+      "team": "Ascent",
+      "event": "COTF S14",
+      "match": "Ascent vs Elysium · 半决赛",
+      "note": "简报称担任 ASC 队长，并负责多数屠夫对局",
+      "section": "cotf"
+    },
+    {
+      "handle": "Xeno",
+      "team": "Elysium",
+      "event": "COTF S14",
+      "match": "Ascent vs Elysium · 半决赛",
+      "note": "前两局担任屠夫",
+      "section": "cotf"
+    },
+    {
+      "handle": "Kekso",
+      "team": "Praxis",
+      "event": "COTF S14 报道时段",
+      "match": null,
+      "note": "据简报于 ASC 对 ELY 当晚转入 Praxis",
+      "section": "cotf"
+    },
+    {
+      "handle": "Noah",
+      "team": "Elysium",
+      "event": "2026 年 11 月月报",
+      "match": null,
+      "note": "据简报从 Mercy 加入，曾在 LAN 临时效力 ELY",
+      "section": "cotf"
+    },
+    {
+      "handle": "Lexzzy",
+      "team": "Elysium",
+      "event": "2026 年 11 月月报",
+      "match": null,
+      "note": "据简报从 Jinx 加入，担任人类选手",
+      "section": "cotf"
+    },
+    {
+      "handle": "Ivan",
+      "team": "Elysium",
+      "event": "2026 年 11 月月报",
+      "match": null,
+      "note": "简报称为核心人队选手",
+      "section": "cotf"
+    },
+    {
+      "handle": "Boletar",
+      "team": "Jinx",
+      "event": "Midnight Trials #3",
+      "match": "X9 vs Jinx",
+      "note": "外援。正文与回放标题记载的轮次不同，待核对",
+      "section": "other"
+    },
+    {
+      "handle": "Wispy",
+      "team": "United States",
+      "event": "Entity’s Chosen 小世界杯",
+      "match": "美国队 vs 沙特阿拉伯",
+      "note": "据简报领队",
+      "section": "other"
+    },
+    {
+      "handle": "Boletar",
+      "team": "Saudi Arabia",
+      "event": "Entity’s Chosen 小世界杯",
+      "match": "美国队 vs 沙特阿拉伯",
+      "note": "据简报领队",
+      "section": "other"
+    }
+  ],
+  "notes": [
+    "blockRange 是 issues.json 中该期 blocks 的零基半开区间，保留原文、配图和链接。",
+    "选手记录限于报道对应的比赛或时段。完整首发尚待核实。",
+    "Ascent 与 X9 的联系仅限简报的 COTF S14 语境，分别建档。",
+    "BO 表示计划局数，胜负和计分以赛事规则为准。"
+  ],
+  "characterReferenceUrl": "https://deadbydaylight.com/game/characters/"
+}
