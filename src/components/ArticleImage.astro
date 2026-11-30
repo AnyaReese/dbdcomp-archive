@@ -1,0 +1,11 @@
+---
+const { src, alt = '', english = false, showCaption = true } = Astro.props;
+const label = english ? 'View larger image' : '查看大图';
+---
+<figure class="article-image">
+  <button class="image-open" type="button" data-image-src={src} data-image-alt={alt} aria-label={alt ? `${label}: ${alt}` : label} aria-haspopup="dialog">
+    <img src={src} alt={alt} loading="lazy" />
+    <span class="image-hint" aria-hidden="true">{label} <b>↗</b></span>
+  </button>
+  {alt && showCaption && <figcaption>{alt}</figcaption>}
+</figure>

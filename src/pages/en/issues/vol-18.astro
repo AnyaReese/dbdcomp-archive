@@ -1,16 +1,34 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TeamTypography from '../../../components/TeamTypography.astro';
+import ScheduleCards from '../../../components/ScheduleCards.astro';
+import ArticleImage from '../../../components/ArticleImage.astro';
+import ImageLightbox from '../../../components/ImageLightbox.astro';
 import knowledge from '../../../data/knowledge/vol-18.json';
 
 const translatedSections = knowledge.sections;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const matches = [
+const schedule = (rows: string[][]) => [{ events: rows.map(([time, match, detail]) => ({ time, match, details: [detail] })) }];
+const ahl = schedule([
   ['Nov 22, 1:00 a.m.', 'X9 vs Avalon', 'BO5 · The Dark Lord, The Pig, The Ghoul, The Cenobite, TBD'],
   ['Nov 22, 3:00 a.m.', 'Invictus vs Praxis', 'BO5 · The Mastermind, The Nightmare, The Lich, The Ghoul, The Cenobite'],
   ['Nov 23, 1:00 a.m.', 'Mercy vs Sinners', 'BO5 · Ghost Face, The Dark Lord, The Nightmare, The Mastermind, The Cenobite'],
   ['Nov 23, 3:00 a.m.', 'Elysium vs Serein', 'Bans and picks TBD'],
-];
+]);
+const cotf = schedule([
+  ['Nov 23, 4:00 a.m.', 'Invictus vs Ascent', 'BO7 · The Twins, The Krasue, Ghost Face, The Deathslinger, The Mastermind, The Knight, The Ghoul'],
+]);
+const revival = schedule([
+  ['Nov 22, 5:00 a.m.', 'Petroleum vs Sinners', 'BO4 · The Blight, The Deathslinger, The Doctor, Jason'],
+  ['Nov 24, 3:00 a.m.', 'Elysium vs Mercy', 'BO4 · The Artist, The Mastermind, The Ghoul, TBD'],
+]);
+const haunted = schedule([
+  ['Nov 21, 5:00 a.m.', 'Invictus vs X9', 'BO7 · The Krasue, The Oni, The Wraith, The Blight, The Unknown, The Dark Lord, The Spirit'],
+  ['Nov 23, 2:00 a.m.', 'Ariandel vs Praxis', 'BO5 · The Blight, The Wraith, The Shape, The Dark Lord, The Oni'],
+]);
+const midnight = schedule([
+  ['Nov 21, 3:00 a.m.', 'Mercy vs Jinx + Boletar', 'BO7 · The Dredge, Ghost Face, The Ghoul, The Nurse, The Cenobite, The Houndmaster, The Lich'],
+]);
 ---
 <Base lang="en" alternatePath="issues/vol-18/" title="DBDCOMP Report Vol. 18 — Monthly Roundup">
   <article class="article-shell" lang="en">
@@ -39,9 +57,9 @@ const matches = [
       <section class="content-section" id={translatedSections[0].id}>
         <div class="section-kicker"><span>01</span><i></i></div>
         <h2>{translatedSections[0].en}</h2>
-        <p>Before you read</p>
-        <p>This report looks at competitive play and gives background on the players. If you’re new to competitive Dead by Daylight, start with the <a href="https://www.bilibili.com/video/BV1cj5467E6F">league beginner’s guide</a>.</p>
-        <p>For the current All Hallows League season, see the <a href="https://www.bilibili.com/video/BV1EGJ96YEp6">schedule, rules, and team overview</a>.</p>
+        <p class="reading-label">Before you read</p>
+        <p class="reading-callout">This report looks at competitive play and gives background on the players. If you’re new to competitive Dead by Daylight, start with the <a href="https://www.bilibili.com/video/BV1cj5467E6F">league beginner’s guide</a>.</p>
+        <p class="reading-callout">For the current All Hallows League season, see the <a href="https://www.bilibili.com/video/BV1EGJ96YEp6">schedule, rules, and team overview</a>.</p>
         <p><strong>Good to see you again!</strong></p>
         <p>It’s been a month, and several tournaments are now in their later stages. This issue catches you up on where they stand, what’s worth watching next, and how the teams are doing.</p>
       </section>
@@ -51,9 +69,7 @@ const matches = [
         <p>What went wrong for X9? The short version, according to the report, is that Note was unavailable. <a href="https://www.bilibili.com/video/BV13Hxp6mEVT">Watch the X9 team perspective and official commentary.</a></p>
         <p>In the upper bracket, Serein face Elysium, who have reshuffled their roster again, while Invictus play familiar opponents Praxis. In the lower bracket, X9 face Avalon, an up-and-coming American team who just beat Ariandel. Mercy dropped after losing to Invictus and will play Sinners. The season’s unusual map and perk requirements are worth watching for the ways players adapt to them.</p>
         <h3>Schedule as published</h3>
-        <ul>
-          {matches.map(([time, match, picks]) => <li><strong>{match}</strong> · {time}<br />{picks}</li>)}
-        </ul>
+        <ScheduleCards groups={ahl} english />
         <p>Times are reproduced as listed in the original report.</p>
       </section>
       <section class="content-section" id="cotf">
@@ -62,21 +78,18 @@ const matches = [
         <p><a href="https://www.bilibili.com/video/BV1j8sS6AE1y">Replay: Invictus vs Praxis, COTF S14 semifinal.</a></p>
         <p>According to KL on stream, Invictus received a black card for missing Friday’s perk submission deadline for Sunday’s BO5. It was their second black card, so their opponent would make all bans and picks in the final. As a viewer, I struggle to see why the penalty carried over to the final instead of being applied in the semifinal, or why it was enforced in a way that put both teams under public pressure and made the final less compelling to watch.</p>
         <h3>Final schedule</h3>
-        <p><strong>Nov 23, 4:00 a.m. · Invictus vs Ascent</strong><br />BO7 · The Twins, The Krasue, Ghost Face, The Deathslinger, The Mastermind, The Knight, The Ghoul</p>
+        <ScheduleCards groups={cotf} english />
         <p>The other semifinal, Ascent versus Elysium, was just as strange. Why Ascent rather than X9? COTF had yet to lift Wispy’s permanent ban, so Angelz covered most Killer assignments and the team played under the ASC name with Angelz as captain. The Cenobite, Wraith, Dark Lord, Nightmare and Nurse picks looked reasonably favorable for Elysium, since Wispy ordinarily covered four of those Killers and could not play. But after Xeno posted 3s1f and 5s4f in the first two games, Elysium forfeited before switching sides, to the surprise of other players.</p>
         <p><a href="https://www.bilibili.com/video/BV1RPsc6dEmi">Replay: Ascent vs Elysium, from Ascent’s team perspective.</a></p>
         <p>Kekso moved to Praxis on the night of that COTF match. Praxis have a large roster, but fewer than half can play consistently, and sometimes the team struggles to field four. Kekso’s arrival should help stabilize results and make regular practice easier. Elysium picked up Noah from Mercy, who previously stood in for Elysium at LAN, and Lexzzy from Jinx, a dependable Saudi Survivor player. The team is reportedly looking to regroup. Ivan, a core member of their Survivor lineup, has been taking recent matches seriously, though players on several other teams remain skeptical.</p>
-        <figure><a href={`${base}/images/issues/vol-18/01.jpg`}><img src={`${base}/images/issues/vol-18/01.jpg`} alt="Original Vol. 18 monthly roundup illustration" loading="lazy" /></a></figure>
+        <ArticleImage src={`${base}/images/issues/vol-18/01.jpg`} alt="Original Vol. 18 monthly roundup illustration" showCaption={false} english />
       </section>
       <section class="content-section" id="revival">
         <h2>Revival League</h2>
         <p>The fourteen-week league is entering its final third. Invictus lead with eight wins, no losses and two draws. Praxis and Mercy follow at six wins, three losses and one draw each. Ariandel and Elysium are in the middle, while Sinners and Petroleum are fighting to stay off the bottom.</p>
         <p>The long season has had plenty of highs and lows: the thrilling three escapes against Dracula in Invictus vs Praxis, the memorable 4k4 in Invictus vs Sinners (also Dracula), Xeno’s puzzling 4k2 on Wesker in the match involving Elysium, and Mercy’s four kills against Praxis in both the Houndmaster and Oni sets. With five weeks left, four matches and a bye counted as a win, is the title still up for grabs? Can Mercy prove themselves?</p>
         <h3>Schedule as published</h3>
-        <ul>
-          <li><strong>Nov 22, 5:00 a.m. · Petroleum vs Sinners</strong><br />BO4 · The Blight, The Deathslinger, The Doctor, Jason</li>
-          <li><strong>Nov 24, 3:00 a.m. · Elysium vs Mercy</strong><br />BO4 · The Artist, The Mastermind, The Ghoul, TBD</li>
-        </ul>
+        <ScheduleCards groups={revival} english />
         <p>Invictus vs Praxis was originally scheduled for 1:00 a.m. and may have been rescheduled.</p>
       </section>
       <section class="content-section" id="haunted">
@@ -84,17 +97,14 @@ const matches = [
         <p>It feels like the DBDR Masters only just happened, yet the next tournament is already in its semifinals. Thanks to V1 and Note: players know what other players want from a tournament, and their work for the competitive scene deserves recognition. As expected, Invictus and X9 meet in the upper-bracket semifinal. Ariandel, Praxis, Mercy and Onyx remain in the lower bracket. The team that makes it through that group will face the loser of Invictus vs X9 in the lower-bracket final for a place in the grand final.</p>
         <p>Like DBDL, DBDR has introduced some unusual rules this time. In recent weeks we’ve seen a Krasue whose Ruin couldn’t be cleansed, an Unknown with an iridescent add-on, a Huntress with Wooden Fox, and the familiar No Quarter Oni. Here’s hoping the next matches bring more surprises.</p>
         <h3>Schedule as published</h3>
-        <ul>
-          <li><strong>Nov 21, 5:00 a.m. · Invictus vs X9</strong><br />BO7 · The Krasue, The Oni, The Wraith, The Blight, The Unknown, The Dark Lord, The Spirit</li>
-          <li><strong>Nov 23, 2:00 a.m. · Ariandel vs Praxis</strong><br />BO5 · The Blight, The Wraith, The Shape, The Dark Lord, The Oni</li>
-        </ul>
+        <ScheduleCards groups={haunted} english />
       </section>
       <section class="content-section" id="other">
         <h2>Other tournaments</h2>
         <p>The second Entity’s Campfire also holds its upper-bracket semifinals this week, and once again it’s Invictus versus X9. The bans and picks were still pending, and the match time could change.</p>
         <p>X9 have looked inconsistent over the past few weeks. They fell 2–3 to West Asian team Jinx, who brought in Boletar as a guest for Midnight Trials. The report describes Wispy getting frustrated by Boletar’s long-range hits and relays an unverified claim that Wispy had downgraded his connection to increase latency. That could affect his Survivor play too. In the later Entity’s Chosen World Cup, the US team led by Wispy again lost to Boletar’s Saudi team. It’s hard to say when this saga will end. The Midnight Trials title comes down to Mercy and Jinx.</p>
         <h3>Midnight Trials final</h3>
-        <p><strong>Nov 21, 3:00 a.m. · Mercy vs Jinx + Boletar</strong><br />BO7 · The Dredge, Ghost Face, The Ghoul, The Nurse, The Cenobite, The Houndmaster, The Lich</p>
+        <ScheduleCards groups={midnight} english />
         <ul>
           <li><a href="https://www.bilibili.com/video/BV179Wy6EEuN">X9 Clan vs Jinx + Boletar, from X9’s team perspective</a></li>
           <li><a href="https://www.bilibili.com/video/BV1kes56kEZN">Entity’s Chosen mini World Cup: United States vs Saudi Arabia, from the US team’s perspective</a></li>
@@ -109,6 +119,7 @@ const matches = [
     </div>
     </div>
   </article>
+  <ImageLightbox english />
 </Base>
 
 <style>

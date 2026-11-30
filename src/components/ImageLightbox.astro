@@ -1,0 +1,46 @@
+---
+const { english = false } = Astro.props;
+const close = english ? 'Close image preview' : '关闭图片预览';
+---
+<dialog class="image-lightbox" aria-label={english ? 'Image preview' : '图片预览'}>
+  <form method="dialog">
+    <button class="lightbox-close" type="submit" aria-label={close} autofocus>×</button>
+  </form>
+  <div class="lightbox-stage"><img alt="" /></div>
+  <p></p>
+</dialog>
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>('.image-lightbox');
+  const image = lightbox?.querySelector('img');
+  const caption = lightbox?.querySelector('p');
+  const stage = lightbox?.querySelector('.lightbox-stage');
+  let trigger: HTMLButtonElement | undefined;
+
+  if (lightbox && image && caption) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.image-open')) {
+      button.addEventListener('click', () => {
+        const src = button.dataset.imageSrc;
+        if (!src || lightbox.open) return;
+        trigger = button;
+        image.src = src;
+        image.alt = button.dataset.imageAlt ?? '';
+        caption.textContent = image.alt;
+        lightbox.showModal();
+      });
+    }
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox || event.target === stage) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => {
+      image.removeAttribute('src');
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+    });
+  }
+</script>
+
+<style>
+  form { position: absolute; inset: 0 auto auto 0; }
+</style>

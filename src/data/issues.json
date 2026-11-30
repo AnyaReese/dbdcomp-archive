@@ -911,7 +911,8 @@
         "alt": "此外还有：在无人在意角落装B的Pedro，赛前挑衅奶死了自己的Jah，送好几次最后终于钢出来的Spitzz，和卷入这场闹剧的Zafis"
       },
       {
-        "type": "paragraph",
+        "type": "heading",
+        "level": 2,
         "nodes": [
           {
             "type": "text",

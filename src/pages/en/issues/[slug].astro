@@ -1,9 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TeamTypography from '../../../components/TeamTypography.astro';
+import ArticleImage from '../../../components/ArticleImage.astro';
+import ImageLightbox from '../../../components/ImageLightbox.astro';
 import ScheduleCards from '../../../components/ScheduleCards.astro';
 import { englishReports } from '../../../data/english-catalog';
-import { scheduleGroups } from '../../../data/report-schedule.js';
+import { blockText, isRepeatedSpoilerWarning, paragraphClass } from '../../../data/report-format.js';
+import { isMatch, isScheduleHeading, isTournamentTitle, scheduleItems } from '../../../data/report-schedule.js';
 
 export function getStaticPaths() {
   return englishReports.filter(({ draft }) => draft).map((report) => ({
@@ -17,32 +20,24 @@ const { issue, draft } = report;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
 const subtitle = issue.volume ? report.title.split(' — ')[1] : undefined;
-const introNotice = issue.blocks[0]?.nodes?.some(({ text }) => text.trim().startsWith('阅前须知'));
-const sourceText = (index: number) => issue.blocks[index].nodes?.map(({ text }) => text).join('').trim() ?? '';
+const sourceText = (index: number) => blockText(issue.blocks[index]);
 const translatedText = (index: number) => {
   const block = draft[index];
   return Array.isArray(block) ? block.join(' ').trim().replace(/ +([.,!?])/g, '$1') : block;
 };
-const sections = [{ id: 'intro', title: 'Introduction', indexes: [] as number[], schedule: false }];
+const sections = [{ id: 'intro', title: 'Introduction', indexes: [] as number[], schedule: false, results: false }];
 for (const [index, block] of issue.blocks.entries()) {
   const text = sourceText(index);
   if (block.type === 'heading') {
-    const schedule = text.includes('预告') || text.includes('赛程');
+    const schedule = isScheduleHeading(text);
     const id = schedule && !sections.some((section) => section.id === 'schedule') ? 'schedule' : `section-${index}`;
-    sections.push({ id, title: translatedText(index), indexes: [], schedule });
-  } else if (block.type === 'image' || (text && !/^[—–-]+$/.test(text))) {
+    sections.push({ id, title: translatedText(index), indexes: [], schedule, results: text.includes('结果') });
+  } else if (block.type === 'image' || (text && !/^[—–-]+$/.test(text) && !isRepeatedSpoilerWarning(issue.blocks, index))) {
     sections.at(-1).indexes.push(index);
   }
 }
 const visibleSections = sections.filter(({ indexes }) => indexes.length);
-function getSchedule(indexes: number[]) {
-  const boundary = indexes.findIndex((index) => issue.blocks[index].type === 'image'
-    || issue.blocks[index].nodes?.some(({ type }) => type === 'link'));
-  const plain = boundary === -1 ? indexes : indexes.slice(0, boundary);
-  const parsed = scheduleGroups(plain, sourceText, translatedText);
-  if (!parsed.groups.some(({ events }) => events.some(({ time }) => time))) return null;
-  return { ...parsed, remaining: boundary === -1 ? [] : indexes.slice(boundary) };
-}
+
 ---
 <Base lang="en" alternatePath={`issues/${issue.slug}/`} title={`DBDCOMP ${report.title}`}>
   <article class="article-shell">
@@ -67,39 +62,35 @@ function getSchedule(indexes: number[]) {
         <a class="toc-source" href={issue.sourceUrl}>Bilibili original ↗</a>
       </aside>
       <div class="article-content">
-        {visibleSections.map(({ id, title, indexes, schedule }, sectionIndex) => {
-          const cards = schedule ? getSchedule(indexes) : null;
+        {visibleSections.map(({ id, title, indexes, schedule, results }, sectionIndex) => {
+          const blocks = indexes.map((index) => ({ ...issue.blocks[index], index }));
+          const items = schedule ? scheduleItems(blocks, ({ index }) => draft[index]) : blocks.map((block) => ({ block }));
           return <section class="content-section" id={id}>
           <div class="section-kicker"><span>{String(sectionIndex + 1).padStart(2, '0')}</span><i></i></div>
           <h2>{title}</h2>
-          {cards && <>
-            <div class="schedule-intro">{cards.intro.map((index) => <p>{translatedText(index)}</p>)}</div>
-            <ScheduleCards groups={cards.groups} english />
-          </>}
-          <div>
-            {(cards?.remaining ?? indexes).map((index) => {
-              const block = issue.blocks[index];
-              if (block.type === 'image') return <figure>
-                <a href={`${base}${block.src}`}><img src={`${base}${block.src}`} alt={draft[index]} loading="lazy" /></a>
-                <figcaption>{draft[index]}</figcaption>
-              </figure>;
-              return <p class:list={{
-                'reading-label': introNotice && index === 0,
-                'reading-callout': introNotice && (index === 1 || index === 2),
-              }}>{block.nodes.flatMap((node, i) => {
+          {items.map(({ block, group }) => {
+              if (group) return <ScheduleCards groups={[group]} english />;
+              const { index } = block;
+              if (block.type === 'image') return <ArticleImage src={`${base}${block.src}`} alt={draft[index]} english />;
+              const text = sourceText(index);
+              const Tag = results && isTournamentTitle(text) ? 'h3' : 'p';
+              return <Tag class:list={[paragraphClass(block), {
+                'match-line': (results || issue.slug === 'special-53619180') && isMatch(text),
+                'reference-line': /指路|回放见/.test(text),
+              }]}>{block.nodes.flatMap((node, i) => {
                 const text = draft[index][i];
                 if (!text) return [];
                 const content = node.type === 'link' ? <a href={node.href}>{text}</a> : node.bold ? <strong>{text}</strong> : text;
                 return i && !/^[.,;:!?]/.test(text) ? [' ', content] : [content];
-              })}</p>;
-            })}
-          </div>
+              })}</Tag>;
+          })}
         </section>;
         })}
         <p><a href={issue.sourceUrl}>Original report on Bilibili ↗</a></p>
       </div>
     </div>
   </article>
+  <ImageLightbox english />
 </Base>
 
 <style>
@@ -108,26 +99,9 @@ function getSchedule(indexes: number[]) {
   .article-header h1 { font-size: clamp(32px, 4.8vw, 58px); letter-spacing: -.045em; }
   .report-subtitle { display: block; margin-top: 8px; font-size: .58em; letter-spacing: -.025em; }
   .article-content .content-section > h2 { font-size: clamp(24px, 3.25vw, 42px); letter-spacing: -.025em; }
-  .article-content p.reading-label {
-    display: inline-block;
-    margin: 0 0 14px;
-    padding: 5px 10px;
-    background: var(--red);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .12em;
-  }
-  .article-content p.reading-callout {
-    margin-bottom: 12px;
-    padding: 18px 22px;
-    border-inline-start: 2px solid var(--red);
-    background: #edf2f4;
-    font-size: 15px;
-    line-height: 1.75;
-  }
+  .article-content .content-section > h3 { font-family: inherit; }
   .translation-note { color: var(--muted); }
   .article-content :global(.schedule-group h3),
   .article-content :global(.event-card h4) { font-family: inherit; }
-  .schedule-groups + div { margin-top: 18px; }
+  .article-content :global(.schedule-groups) + :is(p, figure) { margin-top: 18px; }
 </style>

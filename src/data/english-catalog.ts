@@ -30,7 +30,7 @@ export const englishReports = issues.flatMap((issue) => {
   return [{
     issue, slug: issue.slug, draft,
     title: titles[issue.slug] ?? `Vol. ${issue.volume}`,
-    status: 'Machine translation',
+    status: 'Full translation',
     summary: '',
   }];
 });

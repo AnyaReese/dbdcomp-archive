@@ -2,25 +2,30 @@
 const { groups, english = false } = Astro.props;
 ---
 <div class="schedule-groups">
-  {groups.map((group) => <section class="schedule-group">
-    <header><span>{english ? 'Tournament' : '赛事'}</span><h3>{group.title}</h3></header>
+  {groups.map((group) => <section class:list={['schedule-group', { 'schedule-group-untitled': !group.title }]}>
+    {group.title && <header><span>{english ? 'Tournament' : '赛事'}</span><h3>{group.title}</h3></header>}
     <div class="event-list">
       {group.events.map((item) => {
-        const matchup = item.match?.trim().match(/^(.+?)\s+(vs|🆚)\s+(.+)$/i);
+        const matchup = item.match?.trim().match(/^(.+?)(?:\s+(vs)\s+|\s*(🆚)\s*)(.+)$/i);
         return <article class="event-card">
-        <time>{item.time || (english ? 'Time TBD' : '时间待定')}</time>
-        <h4>{matchup
-          ? <><span class="team-name">{matchup[1]}</span>{' '}<span class="match-divider">{matchup[2]}</span>{' '}<span class="team-name">{matchup[3]}</span></>
-          : item.match || (english ? 'Match / round details' : '对阵 / 轮次信息')}</h4>
+        {item.time && <time>{item.time}</time>}
+        {item.match && <h4>{matchup
+          ? <><span class="team-name">{matchup[1]}</span>{' '}<span class="match-divider">{matchup[2] ?? matchup[3]}</span>{' '}<span class="team-name">{matchup[4]}</span></>
+          : item.match}</h4>}
+        {item.lead && <p class="schedule-lead">{item.lead}</p>}
         {item.details.map((detail) => <p>{detail}</p>)}
         </article>;
       })}
     </div>
-    {group.notes.map((note) => <p class="schedule-note">{note}</p>)}
   </section>)}
 </div>
 
 <style>
+  .schedule-groups { margin-block: 24px; }
+  .schedule-group-untitled { padding: 0; border: 0; background: transparent; }
+  .schedule-group-untitled .event-list { margin-top: 0; }
+  .event-list:has(> :only-child) { grid-template-columns: 1fr; }
+  .event-card .schedule-lead { font-weight: 650; }
   .event-card h4 .team-name {
     font: 650 1em/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
