@@ -74,7 +74,7 @@ export default {
     try {
       const result = await env.AI.run(model, {
         messages: [
-          { role: 'system', content: instruction },
+          { role: 'system', content: `${instruction} Use two to four plain-text sentences, without Markdown.` },
           { role: 'user', content: JSON.stringify(evidence ? { question, excerpt: evidence.text } : { question }) },
         ],
         chat_template_kwargs: { enable_thinking: false },
