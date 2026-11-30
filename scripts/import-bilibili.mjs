@@ -23,7 +23,8 @@ const headers = {
 
 async function fetchArticle(id) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const response = await fetch(`https://api.bilibili.com/x/article/view?id=${id}`, { headers });
+    const response = await fetch(`https://api.bilibili.com/x/article/view?id=${id}`, { headers, signal: AbortSignal.timeout(30000) });
+    if (!response.ok) throw new Error(`Bilibili ${id}: HTTP ${response.status}`);
     const payload = await response.json();
     if (payload.code === 0) return payload.data;
     if (payload.code !== -509 || attempt === 3) throw new Error(`Bilibili ${id}: ${payload.message}`);
@@ -39,10 +40,12 @@ const textFromNodes = (nodes = []) => nodes.map((node) => {
 
 for (const id of ids) {
   const article = await fetchArticle(id);
+  if (String(article.id) !== id) throw new Error(`文章编号不一致: ${id}`);
   const volume = Number(article.title.match(/vol\.\s*(\d+)/i)?.[1] ?? 0);
-  const baseSlug = `vol-${volume || id}`;
+  const baseSlug = volume ? `vol-${volume}` : `special-${id}`;
   const duplicateVolume = issues.some((item) => item.volume === volume && item.id !== article.id);
-  const slug = duplicateVolume ? `${baseSlug}-${article.id}` : baseSlug;
+  const slug = issues.find((item) => item.id === article.id)?.slug
+    ?? (volume && duplicateVolume ? `${baseSlug}-${article.id}` : baseSlug);
   const blocks = [];
   let imageIndex = 0;
 
@@ -55,7 +58,7 @@ for (const id of ids) {
         const filename = `${String(imageIndex).padStart(2, '0')}${extension}`;
         const folder = path.join(imageRoot, slug);
         await mkdir(folder, { recursive: true });
-        const image = await fetch(remote, { headers });
+        const image = await fetch(remote, { headers, signal: AbortSignal.timeout(30000) });
         if (!image.ok) throw new Error(`图片下载失败: ${remote}`);
         await writeFile(path.join(folder, filename), Buffer.from(await image.arrayBuffer()));
         blocks.push({ type: 'image', src: `/images/issues/${slug}/${filename}`, alt: picture.comment || article.title });
@@ -69,6 +72,7 @@ for (const id of ids) {
     blocks.push({ type: heading ? 'heading' : 'paragraph', level: heading ? Math.min(heading + 1, 4) : undefined, nodes });
   }
 
+  if (!blocks.some((block) => block.nodes?.length)) throw new Error(`没有可归档的正文: ${id}`);
   const date = new Date(article.publish_time * 1000).toISOString();
   const issue = {
     id: article.id,
@@ -81,7 +85,7 @@ for (const id of ids) {
     sourceUrl: `https://www.bilibili.com/read/cv${article.id}/`,
     // dyn_id_str must stay a string: dynamic IDs exceed JavaScript's safe integer range.
     dynamicUrl: `https://t.bilibili.com/${article.dyn_id_str || String(article.opus?.opus_id)}`,
-    cover: `/images/issues/${slug}/01${path.extname(new URL((article.opus?.content?.paragraphs ?? []).find(p => p.pic)?.pic?.pics?.[0]?.url || article.image_urls?.[0]).pathname) || '.jpg'}`,
+    cover: blocks.find((block) => block.type === 'image')?.src ?? '/dbd-mark.png',
     blocks,
   };
 

@@ -3,20 +3,28 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 2,14 * * *'
   workflow_dispatch:
+    inputs:
+      sync:
+        description: Check Bilibili before deploying
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,11 +32,26 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Discover and import new issues
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
+        run: node scripts/sync-bilibili.mjs
       - run: npm run build
+      - name: Commit validated archive updates
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
+        run: |
+          git add src/data/issues.json public/images/issues/
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync Bilibili competition reports'
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

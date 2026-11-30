@@ -82,7 +82,7 @@ function scheduleGroups(blocks) {
       <div class="article-meta-strip">
         <a class="back-link" href={`${base}/`}>← 返回档案</a>
         <div class="article-meta">
-          <p class="eyebrow">ISSUE {String(issue.volume).padStart(2, '0')} · {date}</p>
+          <p class="eyebrow">{issue.volume ? `ISSUE ${String(issue.volume).padStart(2, '0')}` : '特别报道'} · {date}</p>
           <span>文 / {issue.author}</span>
           <span>整理归档</span>
         </div>

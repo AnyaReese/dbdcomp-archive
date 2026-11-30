@@ -6,7 +6,7 @@ const date = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', 
 <article class="issue-card">
   <a class="issue-cover" href={`${base}issues/${issue.slug}/`}>
     <img src={`${base.replace(/\/$/, '')}${issue.cover}`} alt="" loading="lazy" />
-    <span>VOL.{String(issue.volume).padStart(2, '0')}</span>
+    <span>{issue.volume ? `VOL.${String(issue.volume).padStart(2, '0')}` : '特别报道'}</span>
   </a>
   <div class="issue-meta">
     <p>{date}</p>

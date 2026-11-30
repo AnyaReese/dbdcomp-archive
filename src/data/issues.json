@@ -1,5 +1,1203 @@
 [
   {
+    "id": 54006625,
+    "slug": "vol-18",
+    "volume": 18,
+    "title": "DBDCOMP赛事简报 vol.18（月度总结）",
+    "summary": "阅前须知： 本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​ 有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​ 好久不见！ 一个月时间过去，各大比赛纷纷进入了后期阶段。本期小报将梳理比赛进度，后续看点，以及各支队伍的现状。 万圣赛季总是一个充满惊喜和惊吓的赛季，而今年，最让人大跌眼镜的，就是刚",
+    "publishedAt": "2026-11-20T09:23:55.000Z",
+    "author": "奥奥猫与拖把狗",
+    "sourceUrl": "https://www.bilibili.com/read/cv54006625/",
+    "dynamicUrl": "https://t.bilibili.com/1272720052490076163",
+    "cover": "/images/issues/vol-18/01.jpg",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "阅前须知：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​",
+            "href": "https://www.bilibili.com/video/BV1cj5467E6F?spm_id_from=333.1369.0.0"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​",
+            "href": "https://www.bilibili.com/video/BV1EGJ96YEp6?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "好久不见！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "一个月时间过去，各大比赛纷纷进入了后期阶段。本期小报将梳理比赛进度，后续看点，以及各支队伍的现状。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDL All Hallows League",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "万圣赛季总是一个充满惊喜和惊吓的赛季，而今年，最让人大跌眼镜的，就是刚刚过去的主赛季冠军X9，在第二轮就被Serein以0-2抬进了败者组。因此，未来的一个月时间里，他们不得不尝试战胜每一个败者组的对手，才能再次进入决赛。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "X9是怎么输的（速通版：因为Note有事没来）：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDL AHL 2026 胜者组第二轮】X9 Clan vs Serein【X9/官台解说双视角】",
+            "href": "https://www.bilibili.com/video/BV13Hxp6mEVT?spm_id_from=333.1387.list.card_archive.click&vd_source=ac2b25f6c035592c1e94b2655f861a73"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本周，占据胜者组一席之地的Serein将会对战再次调整了队伍名单的Elysium，而另一组胜者组对局则是熟悉的Invictus和Praxis。败者组的X9则会对阵刚刚战胜Ariandel的美国新秀队伍Avalon，同时，Mercy刚刚输给INV进入败者组，即将见到Sinners。万圣赛季的一大看点是独特的地图与技能要求，期待在接下来的比赛中看到更多优秀的解题思路，以及选手们的精彩表现。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本周赛程如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周日11月22日凌晨1点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "X9 vs Avalon",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 德古拉 猪妹 金木 钉子头 待定",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周日11月22日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Invictus vs Praxis",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 威斯克 弗莱迪 巫妖 金木 钉子头",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周一11月23日凌晨1点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Mercy vs Sinners",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 鬼面 德古拉 梦魇 威斯克 钉子头",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周一11月23日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Elysium vs Serein",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BP待定",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "COTF S14",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "几度延期的COTF终于要进入莫名其妙的决赛了。为什么说莫名其妙呢？相信许多DBDL主赛季期间追过比赛的观众都记得，COTF资格赛不让缺席的规则，在当时让许多选手不得不两头跑，一头打屠夫一头打人类，相当狼狈。好不容易进入季后赛，四强阶段的INV和PRX也打了一场相当精彩的BO5，打完又出事了。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5的回放见：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【COTF S14半决赛】Invictus🆚Praxis【BO5哥哥+老杨+弗莱迪+迈尔斯】",
+            "href": "https://www.bilibili.com/video/BV1j8sS6AE1y?spm_id_from=333.40164.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "据KL在直播中表示，由于INV没能在周五的DDL前提交周日进行的这场BO5的技能，他们被判罚了一张黑牌。而由于之前他们也有过一张黑牌，他们就需要在决赛中，受到【全部BP由对手进行】的惩罚。同样作为观众，笔者实在很难理解为何这一惩罚为何不在半决赛发生而是推迟到了决赛阶段，更难理解为什么以这种，既给双方很大舆论压力、又牺牲了观赏性的方式进行判罚。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "决赛赛程如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周一11月23日凌晨4点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Invictus vs Ascent",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO7 连体婴 克拉苏 鬼面 枪手 威斯克 恶骑士 金木",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "四强另一半的Ascent和Elysium也让人啼笑皆非。首先，为什么是Ascent（ASC）而不是X9呢？因为COTF至今没有解除Wispy的永久BAN，所以X9只能让Angelz负责多数屠夫，名称也沿用了Angelz作为队长的ASC。上周ASC与ELY的对局中，钉子头/叮当/德古拉/弗莱迪/护士的BP可以说对ELY未尝不利，毕竟负责其中四个屠夫的Wispy没法上场。但是，在前两局Xeno分别只拿到3s1f和5s4f的情况下，ELY甚至没有进行换边就选择了弃赛，让其他选手都有些惊讶。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "只打了一局半的BO5：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【COTF #14 半决赛】Ascent vs Elysium【Ascent队内视角】",
+            "href": "https://www.bilibili.com/video/BV1RPsc6dEmi?spm_id_from=333.788.videopod.sections&vd_source=ac2b25f6c035592c1e94b2655f861a73"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Kekso正是在这场COTF比赛当晚转会去了Praxis。尽管Praxis人员众多，但能够稳定参加比赛的不到一半，有时甚至凑不齐四个，Kekso的到来能够让比赛结果趋于稳定，也有助于他们日常训练的开展。Elysium从Mercy和Jinx分别吸纳了Noah（在LAN时担任过ELY的临时队员）和Lexzzy（来自沙特的稳定人类选手），据称准备重新调整状态，Ivan作为人队核心力量，最近的比赛态度也非常认真，但许多其他队伍的选手对此并不乐观。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/issues/vol-18/01.jpg",
+        "alt": "DBDCOMP赛事简报 vol.18（月度总结）"
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Revival League复苏杯",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "这场长达十四周的积分赛，终于进入了最后三分之一。目前的积分榜中，INV以8胜0负2平的绝对优势位列第一，PRX和Mercy紧随其后，拿到6胜3负1平。Ariandel和Elysium夹在中间，而Sinners与Petroleum正在试图把彼此踢到最后一名。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "漫长的赛程中留下许多夯爆了和拉完了的瞬间。相信很多人都还记得INV VS PRX那局振奋人心的三跑德古拉，也记得INV VS Sinners的绝赞4k4（也是德古拉），当然，还有Xeno威斯克在极乐园的神秘4k2，以及在训犬师和鬼武士两个set拿下4k PRX的好成绩的Mercy。还有五周时间，四场比赛（加一场记为胜利的轮空），冠军的位置会有悬念吗？Mercy又能否证明自己呢？",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本周赛程如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周日11月22日凌晨5点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Petroleum vs Sinners",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO4 枯萎 枪手 老杨 杰森",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周二11月24日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Elysium vs Mercy",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO4 鸟姐 威斯克 金木 待定",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "（注：凌晨1点原计划有INV和PRX的比赛，但可能已经reschedule）",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDR Haunted Championship",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "是的，DBDR大师赛仿佛近在眼前，新的比赛就已经进入半决赛阶段了。感谢V1，感谢Note，还是选手办的比赛最懂选手，向你们为COMP所做的贡献致以敬意！不出人所料地，胜者组半决赛的两支队伍又是INV和X9。败者组目前剩余四支队伍，分别是Ariandel和Praxis、Mercy和Onyx，战胜其他三支队伍，就能与INV和X9中的败者进入败者组决赛，竞争决赛名额。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "与DBDL类似的，DBDR这次的比赛也加入了一些特殊的规则，过去几周的比赛中，我们见到了不能拆毁灭的克拉苏，见到了红配未知恶物与木狐狸兔妈，还见到了标志性的不痛不痒鬼武士。期待在接下来的比赛中，还能看到更多的惊喜。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本周赛程如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周六11月21日凌晨5点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Invictus vs X9",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO7 克拉苏 鬼武士 叮当 枯萎 未知恶物 德古拉 凛妹",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周一11月23日凌晨2点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Ariandel vs Praxis",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 枯萎 叮当 迈尔斯 德古拉 鬼武士",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "其他比赛",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第二届Entity's Campfire",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "也将于本周举行胜者组半决赛，半决赛的两支队伍又双叒叕是INV和X9！（注：BP尚未公布，有可能调整时间）",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "然而，过去几周X9的状态似乎并不稳定。在",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "Midnight Trials的半决赛",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "中，X9对阵有Boletar作为外援的西亚队伍Jinx，最终2:3落败，Wispy更是一度被Boletar的超级刀气打到破防。据称，Wispy近期降级了他的网络环境，以获得更高的延迟，当然，他的人类也会因此受到影响，例如在后续",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "Entity's Chosen举办的世界杯",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "中，Wispy领队的美国队便再一次输给了Boletar领队的沙特队。不知道这场闹剧何时才能终结……顺便一提，Midnight的总冠军将在Mercy与Jinx中决出，相当让人期待。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Midnight决赛赛程如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周六11月21日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Mercy vs Jinx+Boletar",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO7 影魔 鬼面 金木 护士 钉子头 训犬师 巫妖",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Wispy got cheesed实录：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "link",
+            "text": "【Midnight Trials #3 败者组决赛】X9 Clan vs Jinx+Boletar【X9队内视角】",
+            "href": "https://www.bilibili.com/video/BV179Wy6EEuN?spm_id_from=333.1387.list.card_archive.click&vd_source=ac2b25f6c035592c1e94b2655f861a73"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "link",
+            "text": "【EC小世界杯】美国队 vs 沙特阿拉伯【美国队队内视角】",
+            "href": "https://www.bilibili.com/video/BV1kes56kEZN?spm_id_from=333.1387.list.card_archive.click&vd_source=ac2b25f6c035592c1e94b2655f861a73"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本台记者：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "冬不拉和狗的空间",
+            "href": "https://space.bilibili.com/8746295"
+          },
+          {
+            "type": "link",
+            "text": "kakanon-o的空间",
+            "href": "https://space.bilibili.com/3493119649647095"
+          },
+          {
+            "type": "link",
+            "text": "深海藻球的空间",
+            "href": "https://space.bilibili.com/18794056"
+          },
+          {
+            "type": "text",
+            "text": "为您报道",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "感谢大家陪伴小报走过将近一年的时光，22日小报记者们也将前往上海Weplay线下展，期待与大家相会！",
+            "bold": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 53619180,
+    "slug": "special-53619180",
+    "volume": 0,
+    "title": "DBDCOMP赛事简报特别报道：DBDR大师赛圆满落幕",
+    "summary": "【剧透预警】 【剧透预警】 【剧透预警】 [图片] DBDR Master Series决赛 INV VS X9 第一轮3(INV):1(X9):1(tie) 第二轮1:3:1 第三轮3:1 第一轮中，INV也习得了先输一局激发潜力的能力，第一局RPD叮当被4k2后，先是第二局巫妖力争4k1平局，接着连下三局拿到胜利。其实这几场对局中INV牺牲了一部分修机速度来保减员位，但面对一些三人难以拉扯的屠夫，比如高机动性的连体婴和疗程教室鬼面，这种策略取得了明显的收益。此外，Zaka贡献了相当丝滑过瘾的4k2鬼武",
+    "publishedAt": "2026-10-26T14:28:45.000Z",
+    "author": "奥奥猫与拖把狗",
+    "sourceUrl": "https://www.bilibili.com/read/cv53619180/",
+    "dynamicUrl": "https://t.bilibili.com/1263521482339778561",
+    "cover": "/images/issues/special-53619180/01.jpg",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "【剧透预警】",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "【剧透预警】",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "【剧透预警】",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/issues/special-53619180/01.jpg",
+        "alt": "此外还有：在无人在意角落装B的Pedro，赛前挑衅奶死了自己的Jah，送好几次最后终于钢出来的Spitzz，和卷入这场闹剧的Zafis"
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDR Master Series决赛",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "INV VS X9",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第一轮3(INV):1(X9):1(tie) 第二轮1:3:1 第三轮3:1",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第一轮中，INV也习得了先输一局激发潜力的能力，第一局RPD叮当被4k2后，先是第二局巫妖力争4k1平局，接着连下三局拿到胜利。其实这几场对局中INV牺牲了一部分修机速度来保减员位，但面对一些三人难以拉扯的屠夫，比如高机动性的连体婴和疗程教室鬼面，这种策略取得了明显的收益。此外，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "Zaka贡献了相当丝滑过瘾的4k2鬼武士对局，一展风采。鬼面局的INV人队的鞭炮救人和地下室打团也在搞笑的同时非常精彩。",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第二轮中，INV的状态有所松懈，而X9则在长达五小时的加练后整装待发。前两局中Rocket的状态都很糟糕，被迅速减员，即使电锯局本来有不错的wincon也没能拿下，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "弗莱迪局KL后手变奏争取挂数的策略也被X9精彩的终局处理破解，此时X9 2:0领先。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "第三局德古拉中双方更是都通过迅速的击倒守尸针对减员拿到了4k1，INV人队挡刀的过程确实非常有观赏性，不过修机选择的失误让他们没能拿下这一分。来到决定生死的第四局未知恶物，Angelz先手拿到不错的成绩7s3f，换边后KL临危受命（可能因为恶物在屠夫分配的时候给了Zaka，但Zaka已经很久没有打过恶物了），用非常漂亮的右键击杀和传送预判拿到了4k2的成绩，为INV扳回一城。然而最后一局奇点，KL想要出奇制胜的终局套被X9发现后，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "仅仅两分钟就迅速拟定好了应对方案，保健康状态、保血祭品、提前拿EMP、提前落位，最终让KL只拿到3挂。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "就这样，双方在前两轮大比分打平，进入第三轮。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第三轮X9开局不利，猪妹局不仅又双叒叕没刷小学安全板，拆头套的运气也很差。可能是士气受到影响，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "第二局金木在一换一失败后，X9人队竟然被4k5。KL也是再一次捍卫了自己的世一金木之名，可喜可贺。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "第三局护士Wispy同样在压力之下交出了非常漂亮的答卷，通过毁于一旦控住了4k1，拿下这一分。进入第四局凛妹，Zaka和一个月前（只拿到四挂的时候）判若两人，右键果断、几乎次次必中，面对强势保减员位的配合依旧拿到4k1，换边后的人队也顺利拉扯开了最后一台电机。恭喜INV！在这场决战EGO之巅的比赛中，再次获得胜利。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "感谢两支队伍，为我们带来如此精彩的14场对局。我们看到了Zaka和Wispy在拿手的屠夫上证明自己，看到了KL的金木再次打出不可思议的成绩，看到了Angelz、Jah和Note面对艰难局面时不屈不挠的努力。",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "期待X9能够保持状态，不断向第一名的位置发起挑战；也希望这场胜利成为INV（ETR）更上一层楼的起点，带领comp走向新的时代。",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "同时，感谢DBDR团队举办了大师赛。这无疑是最近半年内观赛体验最好的赛事，短暂的赛间休息不仅让观众免于等待，也有助于选手保持手感。或许恰恰是因为DBDCOMP的规模足够小，才能有这样的安排，这何尝不是一种不幸之幸呢。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "X9队内+官方解说视角第一轮：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDR-大师赛 总决赛】X9 CLAN vs Invictus 第一轮【X9/官台解说双视角】_黎明杀机",
+            "href": "https://www.bilibili.com/video/BV1jWHP6fE4h?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第二轮：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDR-大师赛 总决赛】X9 CLAN vs INVICTUS 第二轮【X9/官台解说双视角】_黎明杀机",
+            "href": "https://www.bilibili.com/video/BV1UfH56yEex?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第三轮：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDR-大师赛 总决赛】X9 CLAN VS INVICTUS 第三轮【X9/官台解说双视角】_哔哩哔哩_bilibili",
+            "href": "https://www.bilibili.com/video/BV1Spnd64ELy?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "INV队内视角第一轮：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDR大师赛决赛1/3】InvictusX9 Clan【BO5叮当+巫妖+连体婴+鬼武士+鬼面】_哔哩哔哩bilibili_黎明杀机",
+            "href": "https://www.bilibili.com/video/BV1R4HP6dETF?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "赛后总结（更新中）：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【汉化】【DBDR大师赛决赛赛后】X9 Clan-wispy&X9 Clan-angelz_游戏热门视频",
+            "href": "https://www.bilibili.com/video/BV1cZnR6yEha?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "由于小报工作组近期需要承担较多搬运、翻译、跨赛区合作、赛事后勤服务等工作，同时，各大比赛均未进入最终阶段。",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "因此，小报将停更3周左右，预计在AHL进入八强至四强赛时回归。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "停更期间，每周赛程预告，可在",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "kakanon-o的空间",
+            "href": "https://space.bilibili.com/3493119649647095"
+          },
+          {
+            "type": "text",
+            "text": "的动态中查阅。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "迷雾内外的诸位，我们小雪之时再见！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本台记者：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "冬不拉和狗的空间",
+            "href": "https://space.bilibili.com/8746295"
+          },
+          {
+            "type": "link",
+            "text": "kakanon-o的空间",
+            "href": "https://space.bilibili.com/3493119649647095"
+          },
+          {
+            "type": "link",
+            "text": "深海藻球的空间",
+            "href": "https://space.bilibili.com/18794056"
+          },
+          {
+            "type": "text",
+            "text": "为您报道",
+            "bold": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 53577928,
     "slug": "vol-17",
     "volume": 17,
