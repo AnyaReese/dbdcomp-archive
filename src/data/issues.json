@@ -1,5 +1,641 @@
 [
   {
+    "id": 54228291,
+    "slug": "vol-19",
+    "volume": 19,
+    "title": "DBDCOMP赛事简报 vol.19（DBDL事件与其他比赛）",
+    "summary": "阅前须知： 本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​​ 有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​​ 世界是不是草台班子不太清楚，但DBD的比赛肯定是个草台班子。不久前，第一次世界杯线下赛与第一次LAN线下赛刚刚成功举办，DBD赛事也逐渐走向更多地区、更多玩家。然而，在上周的DB",
+    "publishedAt": "2026-12-04T12:22:56.000Z",
+    "author": "奥奥猫与拖把狗",
+    "sourceUrl": "https://www.bilibili.com/read/cv54228291/",
+    "dynamicUrl": "https://t.bilibili.com/1277960982021275654",
+    "cover": "/images/issues/vol-19/01.jpg",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "阅前须知：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​​",
+            "href": "https://www.bilibili.com/video/BV1cj5467E6F?spm_id_from=333.1369.0.0"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​​",
+            "href": "https://www.bilibili.com/video/BV1EGJ96YEp6?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDL is ded(dead)?",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "世界是不是草台班子不太清楚，但DBD的比赛肯定是个草台班子。不久前，第一次世界杯线下赛与第一次LAN线下赛刚刚成功举办，DBD赛事也逐渐走向更多地区、更多玩家。然而，在上周的DBDL比赛结束后，观众们惊讶地收到消息：",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "这个目前DBD最大规模的赛事，可能要彻底停摆了。",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "一切并非毫无预兆。今年夏天，DBDL S11主赛季就因为DBDL组委会前主席Dir3wolf的丑闻临时推迟了两周，并且彻底失去了官方的支持。Dir3wolf走后，DBDL的资金状态一直负面消息不断。选手们普遍表示，截止到目前，DBDL许诺的S11奖金以及LAN的路费报销，还没有到账。新上任的主席Derolock在这周爆出挪用资金的问题，除该人外，其余DBDL工作人员均没有使用资金的权限，而该人在几次沟通失败后，目前处于失联状态。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDL官方声明：https://docs.google.com/document/d/1X-61FE5daUqFuVH1TSMeyYr2onJ21OtwYs3db94Vplk/edit?usp=sharing",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDL上周只进行到AHL赛季胜者组总决赛，INV发挥不佳，人队在威斯克set因为保人失误被打成4k2，德古拉和巴布set也没有打出想要的状态，同时屠夫整体发挥疲软，最终2比3输给ELY，进入败者组。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDL AHL胜者组决赛回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【直播回放】今天以复盘解说为主！ 2026年11月30日19点场",
+            "href": "https://www.bilibili.com/video/BV1Uf1dzuEqf?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "然而，后续在ELY、INV、Praxis和Mercy这四支进入了四强的队伍之间的比赛是否会继续进行，还在讨论的过程中。由于奖金无法发放，多数选手认为没有继续比赛的必要。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "不过，本周Mercy与Praxis的比赛已确定将在欧洲中部时间的周六晚上举办，周日是否会安排另一场败者组的比赛还尚未可知。在过去几个月内取得了长足进步的Mercy，能否在Mircht的带领下用四人阵容战胜拥有最多队员的Praxis呢？",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周日12月6日凌晨1点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Mercy VS Praxis",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 鬼面 金木 钉子头 迈尔斯 巫妖",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "遍身罗绮者，不是养蚕人。在真诚的选手与热情的观众之外，总有推诿扯皮、唯利是图之人，辜负大家的付出，践踏大家的心血。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "好在，DBDCOMP已经不再是曾经DBDL一家独大。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "四大头部赛事中的剩余三者，除去经验丰富但管理同样略显混乱的COTF外，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "DBDR和Revival（Revival Division League, RDL）都是这一艰难时期中的定心丸。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "DBDR作为V1、Wispy、Note、Chib、Kira几名选手运营的比赛，以对赛事的深刻理解和对选手的充分尊重，保持着独一份的活力；其创办的DBDRanked模式也作为新选手进入比赛系统最简单的方式，源源不断地培养着新生力量。RDL则是今年最亮眼的后起之秀，首次举办即一跃成为头部赛事；近日赛事美工和ui界面进一步升级后，更有了十足的国际化商业赛事的风采；此外，主办方更是主动将赛事从欧美扩散出去，吸引更多新生力量，促进比赛的长期发展，野心可见一斑。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "上周INV也在Revival贡献了两场BO4，调整状态后拿下一胜一平的成绩，提前确定了这一赛季总冠军的位置。恭喜INV，也希望他们的威斯克set不要再打成这周这样了……",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【Revival S1第十二轮】Invictus🆚Sinners【BO4迈尔斯+艺术家+叮当】",
+            "href": "https://www.bilibili.com/video/BV1tB1aziE4A?spm_id_from=333.1387.upload.video_card.click"
+          },
+          {
+            "type": "text",
+            "text": " ",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【Revival S1第十一轮】Invictus🆚Praxis【BO4枯萎+老杨+鬼面+威斯科】",
+            "href": "https://www.bilibili.com/video/BV1RE1zzYE5V?spm_id_from=333.1387.upload.video_card.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "接下来，Revival将要进行的是第二第三名和倒数第二第三名（弃权的Jinx就算做倒数第一）的较量。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周一12月7日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Mercy VS Praxis",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO4 奇点 护士 金木 钉子头",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周二12月8日凌晨3点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Petroleum VS Elysium",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO4 未知恶物 老杨 鬼武士 影魔",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "头部赛事之外，X9又拿到了一场比赛的总冠军。尽管这场比赛中，他们的发挥实在不尽人意，甚至可以说有些反衬出了Mercy在过去几个月内的长足进步。（当然，这也无可厚非，毕竟X9的一半成员还是要天天写作业的大学生……）",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【Rasza 总决赛】X9 Clan vs Mercy【X9/Mercy双视角】",
+            "href": "https://www.bilibili.com/video/BV1h41DzdELT?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "—",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本周还有一场Entity's Chosen的胜者组决赛，而比赛双方又是我们熟悉的INV和X9。连续输掉DBDR和DBDL胜者组决赛的INV，这次又将交出怎样的答卷呢？",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "周日12月6日凌晨2点",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Invictus VS X9",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "BO5 小丑 猪妹 老杨 护士 叮当",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "DBDCOMP NO giving up！",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/issues/vol-19/01.jpg",
+        "alt": "DBDCOMP赛事简报 vol.19（DBDL事件与其他比赛）"
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "关山难越，谁悲失路之人？钟期既遇，奏流水以何惭。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Weplay展会上，DBD官方表达了对国内市场的期许；比赛直播中，选手们看到了国内观众们的期盼。神秘的东方力量，或许正悄悄降临在那片迷雾中的大地上。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "今天，我们欣喜地告诉我们的读者们：经过一段时间的对接，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "本账号背后的团队已顺利与部分选手以及赛事主办建立了合作关系。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "未来，在赛事方面，国内外的交流合作会愈发频繁与紧密。我们期待选手们的技术能够为国内想要提升自身水平的人指点迷津，更期待国内的人气可以支持选手们在比赛中拿到更好的表现。目前，可以公开的项目计划如下：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "-半年内，我们将携手顶尖屠皇/人皇/IGL选手，制作基于连胜的",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "人屠双边系列教学视频",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "；",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "-我们已获得DBDR的全内容二次使用授权，并将在下一届DBDR大型赛事中获得与选手",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "连麦访谈",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "的机会；",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "-我们正在筹备其他更加丰富、更加有趣的节目内容。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "也欢迎在评论区留下你们的想法，只要有受众且足够可行，我们就可以尝试将其落实。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "诚然，国内的环境有自己的劣势与局限性。但，这并不意味着热爱DBD比赛的人无法做出自己的贡献。小报如此，你们亦然。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本台记者：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "冬不拉和狗的空间",
+            "href": "https://space.bilibili.com/8746295"
+          },
+          {
+            "type": "link",
+            "text": "kakanon-o的空间",
+            "href": "https://space.bilibili.com/3493119649647095"
+          },
+          {
+            "type": "link",
+            "text": "深海藻球的空间",
+            "href": "https://space.bilibili.com/18794056"
+          },
+          {
+            "type": "link",
+            "text": "D_via的空间",
+            "href": "https://space.bilibili.com/18140584"
+          },
+          {
+            "type": "text",
+            "text": "为您报道",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "海外支持：V1",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "特别感谢：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "奶味沐浴露w的空间",
+            "href": "https://space.bilibili.com/382051238"
+          },
+          {
+            "type": "link",
+            "text": "离枯Starry的空间",
+            "href": "https://space.bilibili.com/29553970"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 54006625,
     "slug": "vol-18",
     "volume": 18,
