@@ -1,3 +1,4 @@
+import { extract } from './extract.mjs';
 import { playerTeams, retrieve, sourceFor } from './retrieve.mjs';
 import { basicDbdAnswer, isGeneralDbdQuestion, needsArchiveEvidence } from '../src/data/knowledge/dbd-basics.mjs';
 
@@ -38,6 +39,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/health' && request.method === 'GET') return Response.json({ status: 'ok' });
+    if (pathname === '/api/extract') return extract(request, env, model);
     if (pathname !== '/api/ask') return Response.json({ error: 'Not found' }, { status: 404 });
 
     const requestOrigin = request.headers.get('Origin');
