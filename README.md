@@ -22,7 +22,7 @@
 [查看大图](docs/architecture.png) · [下载可编辑的 Excalidraw 源文件](https://raw.githubusercontent.com/AnyaReese/dbdcomp-archive/main/docs/architecture.excalidraw) · [打开 Excalidraw](https://excalidraw.com/)
 
 1. **发布**　GitHub Actions 每天在 UTC 02:23 和 14:23 检查 B 站合集，按文章 ID 导入新稿。Astro 将简报、社区精选和赛事规则构建为静态页面。GitHub Pages 和 Cloudflare Worker 从同一版归档数据分别部署。
-2. **问答**　Worker 优先查询已收录的阵容、赛程和术语。需要生成回答时，再调用 Workers AI。赛事问题缺少依据时会提示资料不足。当前每次提问独立处理，建议写全选手、对手和赛事。浏览量由单独的 Durable Object 累计，刷新也可能计数。
+2. **问答**　Worker 优先查询已收录的阵容、赛程和术语。成功生成的短问题回答可缓存 30 分钟。需要生成回答时优先调用 Workers AI，失败时可由 Gemini 摘要公开简报，模型均不可用时返回匹配原文。赛事问题缺少依据时会提示资料不足。当前每次提问独立处理，建议写全选手、对手和赛事。浏览量由单独的 Durable Object 累计，刷新也可能计数。
 3. **翻译**　Worker 每两小时的第 17 分钟检查待译简报，匹配术语后分批调用 Gemma 4。译稿与进度保存在私有 Durable Object 中。**生成草稿不会自动发布英文版。**
 
 ## 本地运行
@@ -119,4 +119,4 @@ npm run preview
 
 **赛事跟踪线索**包括 DBDLeague 的 [YouTube](https://www.youtube.com/channel/UCK-Pz9EPp0IQe2HpKoXJS1w)、[Twitch](https://www.twitch.tv/DBDLeague)、[X 公告](https://x.com/DBDLeague/status/1936463004595360238)及 [COMPDBD 频道](https://www.youtube.com/channel/UCeXz2zqDLHIWA0hEgP0qCtw)。这些频道没有全量自动抓取。Instagram、Discord 等平台的材料需另行核对公开出处，参见[资料收录说明](src/data/knowledge/README.md)。
 
-Cloudflare Workers AI 用于辅助问答和翻译。核对事实时请优先查看回答附带的出处和日期。发现错误可[提交更正](https://github.com/AnyaReese/dbdcomp-archive/issues/new)，请附公开链接，勿上传私人聊天记录或未公开资料。
+Cloudflare Workers AI 用于辅助问答和翻译。Gemini 仅备用处理公开简报和术语，不接收访客的完整提问或私有收件箱内容。见[模型和费用](ops/README.md#模型和费用)。核对事实时请优先查看回答附带的出处和日期。发现错误可[提交更正](https://github.com/AnyaReese/dbdcomp-archive/issues/new)，请附公开链接，勿上传私人聊天记录或未公开资料。
