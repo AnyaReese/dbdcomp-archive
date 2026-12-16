@@ -106,3 +106,20 @@ for (const question of [mixed,'ASC 对 ELY 时 Xeno 打了啥杀手？','Which k
 assert.equal(playerTeams('你怎么评价 ASC 的队员？'),null);
 assert.deepEqual(playerTeams('Serein 有哪些队员？'),playerTeams('Serein 阵容'));
 console.log('复合问题、缩写与选手战绩通过');
+
+for(const question of ['is v1 bad','Is V1 a good player?','V1 菜吗？','谁是V1','Who is v1?']){
+  const reply=await (await ask(question)).json();
+  assert.match(reply.answer,/V1.*Praxis/);
+  assert.match(reply.answer,/three swings|连空三刀/);
+  assert.equal(reply.sources[0].block,17);
+  assert.equal(retrieve(question).slug,'vol-17');
+  assert.doesNotMatch(reply.answer,/Revival|DBDR/);
+}
+const {playerQuestion}=await import('../src/data/knowledge/player-teams.mjs');
+assert.equal(playerQuestion('Is t2 bad?').record.handle,'T2');
+for(const q of ['is v10 bad','is 1v1 bad','is v1.2 bad','is v1 bad against X9?'])assert.equal(playerQuestion(q),undefined);
+const {publicPrompt}=await import('../worker/pool.mjs');
+const names=q=>JSON.parse(publicPrompt(q,{text:'V1、V10、Note'})[1].content).names;
+assert.deepEqual(names('is v1 bad'),['V1']);
+assert.deepEqual(names('is v10 bad'),['V10']);
+console.log('Player identity, performance evidence and short handle boundaries passed');

@@ -57,6 +57,12 @@ function findings(data,now){
     knowledge:k.teams.length+k.events.length?'资料超过 30 天，请核实。队伍 '+(k.teams.join('、')||'无')+'。有赛程的赛事 '+(k.events.join('、')||'无')+'。':'',
     conflicts:k.conflicts?'同选手、同日、同赛事及场次有 '+k.conflicts+' 组不同队伍记录，需核对。':''
   };
+  if(data.github?.sync)flags.repeatedSync=data.github.sync.failures>=2?'B 站连续两次同步失败。 '+workflow:'';
+  flags.translationCheck=data.translationCheckFailed?'无法读取英文翻译队列。':'';
+  if(data.translations){
+    const late=data.translations.jobs.filter(j=>j.status!=='ready'&&j.since&&now-j.since>=dayMs);
+    flags.stuck=late.length?'英文草稿等待超过 24 小时。'+late.map(j=>j.slug).join('、'):'';
+  }
   flags.ruleCheck=now-(data.rulesAt||data.start)>dayMs?'赛事规则检查超过 24 小时未完成。':'';
   if(data.rules){
     const r=data.rules;
@@ -88,6 +94,7 @@ function weekly(data,flags){
     '新增简报 '+w.reports+' 篇，生成英文草稿 '+w.translated+' 篇，新增社区内容 '+w.guides+' 条',
     '本站 AI 日均额度占比估计 '+(w.partial?'首周不计算':(w.neurons/700).toFixed(2)+'%')+'，缺用量的调用 '+w.unknown+' 次',
     '超过 30 天的队伍 '+k.teams.length+' 支，有赛程的赛事 '+k.events.length+' 项，疑似来源冲突 '+k.conflicts+' 组',
+    data.translations?'当前待译 '+data.translations.waiting+' 篇，今天已处理 '+data.translations.calls+' 批。':'队列状态暂时未知。',
     '', '当前注意事项', ...Object.values(flags).filter(Boolean)];
   if(!Object.values(flags).some(Boolean))lines.push('本次检查未见异常。');
   return lines.join('\n');

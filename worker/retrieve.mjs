@@ -4,7 +4,7 @@ import knowledge from '../src/data/knowledge/vol-18.json' with { type: 'json' };
 import directory from '../src/data/knowledge/directory.json' with { type: 'json' };
 import reference from '../src/data/knowledge/reference.json' with { type: 'json' };
 import archive from './issue.generated.json' with { type: 'json' };
-import { matches, normalize } from '../src/data/knowledge/player-teams.mjs';
+import { matches, normalize, playerQuestion } from '../src/data/knowledge/player-teams.mjs';
 export { playerTeams } from '../src/data/knowledge/player-teams.mjs';
 
 const concepts = [
@@ -22,7 +22,30 @@ const concepts = [
 const normalizedDocs = archive.documents.map(doc => normalize(doc.text));
 const ignored = new Set('what which the when who did why was are for and in a of play played on against to at from is with does do how can you team vs teams were win won vol volume dbd where'.split(' '));
 
+function playerEvidence(record) {
+  return archive.documents.find((d,id)=>d.index===record.block && archive.metadata[d.slug].url===record.sourceUrl
+    && matches(normalizedDocs[id],normalize(record.handle)));
+}
+
+export function playerAnswer(question) {
+  const hit=playerQuestion(question);
+  if(!hit)return;
+  const {record:r,rating}=hit;
+  const zh=/\p{Script=Han}/u.test(question);
+  const doc=playerEvidence(r);
+  const recordDate=r.verifiedOn||r.date;
+  const intro=zh?
+    `${r.handle} 是《黎明杀机》竞技选手。${recordDate} 的资料将其列在 ${r.team} 名下。`:
+    `${r.handle} is a competitive Dead by Daylight player. A record dated ${recordDate} lists ${r.handle} with ${r.team}.`;
+  const example=doc && r.highlight?.[zh?'zh':'en'];
+  const caveat=rating?(zh?'仅凭这些记录无法判断选手的整体水平。':'That evidence alone can’t establish the player’s overall skill.'):'';
+  const source=doc?sourceFor(doc.index,doc.slug):{title:r.sourceTitle??'DBDCOMP Vol. 18',url:r.sourceUrl??knowledge.sourceUrl,date:recordDate};
+  return {kind:'archive',answer:[example||intro,caveat].filter(Boolean).join(zh?'':' '),sources:[source]};
+}
+
 export function retrieve(question) {
+  const hit=playerQuestion(question);
+  if(hit)return playerEvidence(hit.record);
   const query = normalize(question);
   const volume = query.match(/(?:vol(?:ume)? |第\s*)(\d+)/)?.[1];
   if (/谁赢|胜者是谁|冠军|比分|who won|score|winner|result|谁夺冠/.test(query) && !/小世界杯|mini world cup/.test(query)) {

@@ -50,3 +50,6 @@ assert(![...cache.keys()][0].includes('Xeno'));
 const snapshot=await workflowData(async path=>path.endsWith('/jobs')?{jobs:[]}:{workflow_runs:[{event:'schedule',status:'completed',conclusion:'failure',id:123}]});
 assert(snapshot['runs/123/jobs']);
 console.log('Cache, public prompts, 429 cooldown, provider order, budget, excerpts and Actions snapshot passed');
+const repeated=await workflowData(async path=>path.endsWith('/jobs')?{jobs:[{steps:[{name:'Discover and import new issues',conclusion:'failure'}]}]}:
+  {workflow_runs:[1,2,3].map(id=>({id,event:'schedule',created_at:'run'+id,status:'completed',conclusion:id===3?'success':'failure'}))});
+assert.deepEqual(repeated.sync,{failures:2,lastSuccess:'run3'});

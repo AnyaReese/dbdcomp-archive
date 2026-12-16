@@ -68,6 +68,19 @@
   {
     "handle": "V1",
     "team": "Praxis",
+    "event": "Praxis vs Invictus",
+    "date": "2026-10-23",
+    "sourceTitle": "DBDCOMP Vol. 17",
+    "sourceUrl": "https://www.bilibili.com/read/cv53577928/",
+    "block": 17,
+    "highlight": {
+      "en": "Vol. 17 highlights two plays by V1 as a Survivor for Praxis against Invictus. V1 made Pedro’s Lich miss three swings in a row and landed a pallet stun in the Legion game.",
+      "zh": "第 17 期记录了 V1 代表 Praxis 对阵 Invictus 时的两次逃生者高光。他在牵制时让 Pedro 的巫妖连空三刀，还在军团局用木板砸晕了杀手。"
+    }
+  },
+  {
+    "handle": "V1",
+    "team": "Praxis",
     "event": "DBDL S11 · Week 1 · team profile",
     "date": "2026-05-28",
     "sourceTitle": "DBDCOMP Vol. 1",

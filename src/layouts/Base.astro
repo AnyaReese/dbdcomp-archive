@@ -5,8 +5,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { lang = 'zh-CN', alternatePath } = Astro.props;
 const english = lang === 'en';
 const { title = english ? 'DBDCOMP Competitive Archive' : 'DBDCOMP 赛事简报档案',
-  description = english ? 'English editions of the DBDCOMP competitive reports.' : '非官方赛事简报整理站' } = Astro.props;
+  description = english ? 'Explore competitive Dead by Daylight in English and Chinese. Read match reports, trace answers to their sources and check tournament builds.' : '浏览《黎明杀机》中英文赛事简报，查找比赛记录和原文出处，核对赛事配装规则。' } = Astro.props;
 const home = english ? `${base}en/` : base;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(base+'share/'+(english?'en':'zh')+'.png', Astro.site);
+const socialAlt = english?'DBDCOMP competitive archive with a tournament bracket':'DBDCOMP 中英文赛事资料库与淘汰赛对阵图';
 const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
 ---
 <!doctype html>
@@ -15,6 +18,18 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:type" content={canonical.pathname.includes('/issues/')?'article':'website'} />
+    <meta property="og:site_name" content="DBDCOMP" />
+    <meta property="og:locale" content={english?'en_US':'zh_CN'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImage.href} />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#121617" />
     <link rel="icon" type="image/png" href={`${base}dbd-mark.png`} />
     <title>{title}</title>

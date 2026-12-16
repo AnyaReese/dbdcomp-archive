@@ -21,3 +21,11 @@ console.table(Object.entries(data.days??{[new Date().toISOString().slice(0,10)]:
   date,缓存:row.cacheHits??0,免费备用:row.free??0,付费备用:row.paid??0,浏览量:row.views,问答:row.asks,未命中或不可用:row.misses,新增简报:row.reports,新增专栏:row.guides,译稿:row.translated,估算Neurons:Math.round(row.neurons),缺用量:row.unknown
 })));
 console.log('连续模型异常',data.failures,'· 译稿异常',Object.keys(data.errors).length,'· 超期队伍',data.kb.teams.length,'· 疑似冲突',data.kb.conflicts);
+console.log('线上归档',data.pages??'暂不可用','最近成功同步所在任务',data.github?.sync?.lastSuccess??'未知');
+if(data.translations){
+  console.log('待译',data.translations.waiting,'· 今日批次',data.translations.calls);
+  console.table(data.translations.jobs);
+}
+if(data.today.tasks)console.table(Object.entries(data.today.tasks).map(([task,t])=>({
+  功能:task,调用:t.calls,错误:t.errors,限流:t.limited,平均毫秒:Math.round(t.ms/t.calls),估算Neurons:Math.round(t.neurons)
+})));

@@ -26,3 +26,38 @@ const failed=gas.githubStatus(now,url=>url.endsWith('jobs')?{jobs:[{name:'build'
 assert(failed.sync&&failed.schedule);
 assert.notEqual((await readMonitor(new Request('https://example.org/api/monitor'),{})).status,200);
 console.log('Freshness, conflicts, weekly totals, alerts, recovery, authorization and missed sync checks passed');
+
+// Run the entire Apps Script entry point without contacting Google or sending mail.
+const props={active:'yes',token:'test',recipient:'test@example.invalid',week:'2026-12-13'};
+const sent=[];
+const snapshot={...data,cron:now,rulesAt:now,today:{},errors:{},failures:0,
+  kb:{teams:[],events:[],conflicts:0},translations:{waiting:1,calls:2,jobs:[{slug:'late',since:now-day,status:'pending'}]},
+  github:{'workflows/deploy.yml/runs?branch=main&per_page=30':{workflow_runs:[
+    {event:'schedule',created_at:new Date(now),status:'completed',conclusion:'success'}]}}};
+Object.assign(gas,{
+  Date:class extends Date{static now(){return now;}},
+  LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
+  PropertiesService:{getScriptProperties:()=>({getProperties:()=>({...props}),setProperty:(key,v)=>props[key]=v})},
+  Session:{getEffectiveUser:()=>({getEmail:()=>props.recipient})},
+  MailApp:{sendEmail:m=>sent.push(m)},
+  UrlFetchApp:{fetch:url=>({getResponseCode:()=>200,getContentText:()=>url.endsWith('/api/monitor')?JSON.stringify(snapshot):'DBDCOMP'})}
+});
+gas.checkArchive();gas.checkArchive();
+assert.equal(sent.length,2);
+assert(sent[0].body.includes('late'));
+assert(sent[1].subject.includes('Weekly Report')&&sent[1].body.includes('待译 1 篇'));
+snapshot.translations.jobs=[];
+gas.checkArchive();gas.checkArchive();
+assert.equal(sent.length,3);assert(sent[2].subject.includes('已恢复'));
+console.log('Weekly delivery, queue alert deduplication and recovery passed locally');
+const metrics={days:{},failures:0};
+update(metrics,{type:'ai',task:'extract',ms:123,limited:true,ok:false},now);
+assert.deepEqual(report(metrics,now).today.tasks.extract,{calls:1,errors:1,limited:1,ms:123,neurons:0});
+const {ArchiveMonitor}=await import('../worker/monitor.mjs');
+const m=new ArchiveMonitor({blockConcurrencyWhile:fn=>fn(),storage:{get:async()=>metrics}},{});
+const checkBudget=async()=> (await m.fetch(new Request('https://internal/batch-budget'))).status;
+metrics.days[new Date().toISOString().slice(0,10)]={neurons:8000};
+assert.equal(await checkBudget(),429);
+metrics.days={};
+assert.equal(await checkBudget(),204);
+assert(gas.findings({...snapshot,github:{sync:{failures:2}}},now).repeatedSync);

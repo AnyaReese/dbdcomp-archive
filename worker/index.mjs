@@ -3,12 +3,12 @@ import {signedBody} from './auth.mjs';
 export {ArchiveMonitor} from './monitor.mjs';
 import {track,readMonitor,checkRules} from './monitor.mjs';
 import {stale} from '../src/data/knowledge/freshness.mjs';
-import {draftRequest, runQueue} from './translations.mjs';
+import {draftRequest, queueStatus, runQueue} from './translations.mjs';
 export {TranslationQueue} from './translations.mjs';
 export {ArchiveViews} from './views.mjs';
 import {recordView} from './views.mjs';
 import { extract } from './extract.mjs';
-import { playerTeams, retrieve, schedule, sourceFor } from './retrieve.mjs';
+import { playerAnswer, playerTeams, retrieve, schedule, sourceFor } from './retrieve.mjs';
 import { basicDbdAnswer, isGeneralDbdQuestion, needsArchiveEvidence } from '../src/data/knowledge/dbd-basics.mjs';
 
 const allowedOrigin = (origin) => origin === 'https://anyareese.me' ||
@@ -63,7 +63,7 @@ export default {
         return Response.json({status:'ok',model:r.model,title});
       }catch(e){return Response.json({status:/^Gemini HTTP [0-9]+$/.test(e.message)?e.message:'unavailable'},{status:503});}
     }
-    if (pathname === '/api/monitor') return readMonitor(request,env);
+    if (pathname === '/api/monitor') return readMonitor(request,env,queueStatus);
     if (pathname === '/api/translations') return draftRequest(request, env, model);
     if (pathname === '/api/views') return recordView(request, env);
     if (pathname === '/health' && request.method === 'GET') return Response.json({ status: 'ok' });
@@ -88,6 +88,8 @@ export default {
         ctx?.waitUntil(track(env,{type:'ask',miss:data.unverified || (!data.answer && !data.rosters?.length)}));
       return json(data,status);
     };
+    const profile = playerAnswer(question);
+    if (profile) return answerResponse(profile);
     const rosters = playerTeams(question);
     if (rosters?.length) return answerResponse({ answer: null, sources: [], rosters });
     const fixtures = schedule(question);

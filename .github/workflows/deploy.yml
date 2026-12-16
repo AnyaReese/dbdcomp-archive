@@ -38,6 +38,7 @@ jobs:
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
         run: node scripts/sync-bilibili.mjs
       - run: npm run build
+      - run: node scripts/check-share.mjs
       - name: Check Vol. 18 bilingual retrieval
         run: node scripts/check-vol-18-retrieval.mjs
       - name: Check private translation queue
@@ -57,7 +58,16 @@ jobs:
           fi
       - name: Record the archive revision
         id: archive-revision
-        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          node --input-type=module <<'NODE'
+          import {execFileSync} from 'node:child_process';
+          import {writeFileSync} from 'node:fs';
+          import issues from './src/data/issues.json' with {type:'json'};
+          const revision=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const latest=issues.toSorted((a,b)=>b.publishedAt.localeCompare(a.publishedAt))[0];
+          writeFileSync('dist/archive-version.json',JSON.stringify({revision,latestId:latest.id,slug:latest.slug}));
+          NODE
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

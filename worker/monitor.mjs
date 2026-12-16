@@ -19,7 +19,7 @@ export async function track(env,event) {
 }
 
 // Only a digest of the read-only monitor key belongs in the repository.
-export async function readMonitor(request,env) {
+export async function readMonitor(request,env,queueStatus) {
   const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
   if(token && request.method==='GET') {
     const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
@@ -37,14 +37,26 @@ export async function readMonitor(request,env) {
     const result=await counter.fetch('https://counter.internal/total');
     if(result.ok) data.total=(await result.json()).total;
   } catch { /* Other checks remain available during a counter outage. */ }
+  if(queueStatus && env.TRANSLATIONS){
+    try { data.translations=await queueStatus(env); }
+    catch { data.translationCheckFailed=true; }
+  }
+  try {
+    const page=await fetch('https://anyareese.me/dbdcomp-archive/archive-version.json',{redirect:'error',signal:AbortSignal.timeout(3000)});
+    if(page.ok){
+      const {revision,latestId,slug}=await page.json();
+      if(/^[a-f0-9]{40}$/.test(revision)&&/^\d+$/.test(latestId))data.pages={revision,latestId,slug};
+    }
+  }catch{ /* Keep independent checks available. */ }
   try { data.github=await workflowData(); }
   catch(error){ data.githubError=/^GitHub HTTP [0-9]+$/.test(error.message)?error.message:(error.name+' '+error.message.slice(0,90)); }
   return json(data);
 }
 
 // Request-level estimates for this Worker only. Never retain prompt or response text.
-export function meteredAI(env,timeout=60000) {
+export function meteredAI(env,timeout=60000,task='ask') {
   return {async run(model,options) {
+    const start=Date.now();
     let timer;
     try {
       const result=await Promise.race([env.AI.run(model,options),new Promise((_,reject)=>{
@@ -54,10 +66,10 @@ export function meteredAI(env,timeout=60000) {
       const usage=result.usage;
       const neurons=model==='@cf/google/gemma-4-26b-a4b-it' && Number.isFinite(usage?.prompt_tokens) && Number.isFinite(usage?.completion_tokens)
         ? (usage.prompt_tokens*9091+usage.completion_tokens*27273)/1e6 : null;
-      await track(env,{type:'ai',ok:true,neurons});
+      await track(env,{type:'ai',task,ms:Date.now()-start,ok:true,neurons});
       return result;
     } catch(error) {
-      await track(env,{type:'ai',ok:false,reason:error.message==='AI timeout'?'timeout':'provider'});
+      await track(env,{type:'ai',task,ms:Date.now()-start,limited:error.status===429||/429|rate limit/i.test(error.message),ok:false,reason:error.message==='AI timeout'?'timeout':'provider'});
       throw error;
     } finally {clearTimeout(timer);}
   }};
@@ -71,11 +83,19 @@ export function update(state,event,now) {
     case 'route': row[event.name]=(row[event.name]||0)+1;break;
     case 'view': row.views++;break;
     case 'ask': row.asks++; if(event.miss) row.misses++; break;
-    case 'ai':
+    case 'ai': {
+      row.tasks??={};
+      const metric=row.tasks[event.task||'ask']??={calls:0,errors:0,limited:0,ms:0,neurons:0};
+      metric.calls++;
+      metric.ms+=event.ms||0;
+      metric.neurons+=event.neurons||0;
+      if(!event.ok)metric.errors++;
+      if(event.limited)metric.limited++;
       state.failures=event.ok?0:state.failures+1;
       if(!event.ok) state.reason=event.reason;
       if(event.neurons==null) row.unknown++; else row.neurons+=event.neurons;
       break;
+    }
     case 'cron': state.cron=now;break;
     case 'draft':
       if(event.error) state.errors[event.slug]=event.error;
@@ -111,6 +131,10 @@ export class ArchiveMonitor {
     return this.ctx.blockConcurrencyWhile(async()=>{
       const now=Date.now();
       const state=await this.ctx.storage.get('metrics')??{start:now,days:{},failures:0,errors:{}};
+      if(new URL(request.url).pathname==='/batch-budget'){
+        const used=state.days[date(now)]?.neurons||0;
+        return new Response(null,{status:used>=8000?429:204});
+      }
       if(new URL(request.url).pathname==='/reserve'){
         const tier=event.tier;
         const limit=tier==='free'?Number(this.env.GEMINI_DAILY_CALLS??40):Number(this.env.PAID_MONTHLY_CENTS??0);

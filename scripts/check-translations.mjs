@@ -32,9 +32,41 @@ const q=new TranslationQueue({storage:store},{AI:{run:async(model,{messages})=>{
 }}});
 const run=async action=>(await q.fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({action,model:'test',slug:'fixture'})}))).json();
 assert.equal((await run('run')).status,'retry');
-assert.equal((await run('read')).status,'pending');
+assert.equal((await run('read')).status,'retry');
 assert.equal((await run('run')).status,'ready');
 assert.deepEqual((await run('read')).draft,[['EN 比赛','IGN','EN 链接'],'EN 封面','EN 标题']);
 assert.equal((await run('next')).status,'idle');
 assert.equal(calls,3);
 console.log('Translation glossary, signature gate, draft layout, retries and deduplication OK');
+// A broken first report must not starve another report or expose an old draft.
+const first={slug:'broken',title:'坏稿',blocks:[]};
+const second={slug:'healthy',title:'好稿',blocks:[]};
+archive.queue=[first,second];
+const scheduler=async (action,slug)=>(await q.fetch(new Request('https://internal/',{method:'POST',body:JSON.stringify({action,model:'test',slug})}))).json();
+let attempts=0;
+q.ai={run:async(_,input)=>{
+  const {lines}=JSON.parse(input.messages[1].content);
+  if(lines[0]==='坏稿'){attempts++;throw Error('offline');}
+  return {response:JSON.stringify(lines.map(()=> 'Good report'))};
+}};
+const round=await scheduler('next');
+assert.equal(round.failed[0].slug,'broken');
+assert.deepEqual(round.ready,['healthy']);
+await scheduler('next');
+assert.equal(attempts,1);
+assert.equal((await scheduler('status')).waiting,1);
+assert.equal((await scheduler('read','healthy')).status,'ready');
+second.title='修订版';
+const outdated=await scheduler('read','healthy');
+assert.equal(outdated.status,'stale');
+assert(!('draft' in outdated));
+assert.notEqual(outdated.version,outdated.draftVersion);
+await scheduler('next');
+assert.equal((await scheduler('read','healthy')).status,'ready');
+first.title='修复';
+store.set('budget',{day:new Date().toISOString().slice(0,10),used:12});
+assert.equal((await scheduler('next')).status,'daily limit');
+assert.equal((await scheduler('read','broken')).status,'pending');
+store.set('budget',{day:'2020-01-01',used:12});
+assert.equal((await scheduler('next')).status,'ready');
+console.log('Fair scheduling, retry delay, version rejection and daily rollover OK');

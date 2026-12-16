@@ -17,8 +17,8 @@ const proxy = {
 };
 
 export default defineConfig({
-  site: 'https://anyareese.github.io',
+  site: 'https://anyareese.me',
   base,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: url => !url.endsWith('/ask/') })],
   vite: { server: { proxy }, preview: { proxy } },
 });
