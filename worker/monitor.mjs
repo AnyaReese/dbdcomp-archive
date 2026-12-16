@@ -42,7 +42,7 @@ export async function readMonitor(request,env,queueStatus) {
     catch { data.translationCheckFailed=true; }
   }
   try {
-    const page=await fetch('https://anyareese.me/dbdcomp-archive/archive-version.json',{redirect:'error',signal:AbortSignal.timeout(3000)});
+    const page=await fetch('https://anyareese.me/dbdcomp-archive/archive-version.json?check='+Math.floor(Date.now()/300000),{redirect:'manual',signal:AbortSignal.timeout(3000)});
     if(page.ok){
       const {revision,latestId,slug}=await page.json();
       if(/^[a-f0-9]{40}$/.test(revision)&&/^\d+$/.test(latestId))data.pages={revision,latestId,slug};
