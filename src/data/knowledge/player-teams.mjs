@@ -77,11 +77,24 @@ function toRecord({ verifiedOn, handle, team, event, match, date, role, section,
 // Resolve only a complete handle. Leave event-specific and compound questions to retrieval.
 export function playerQuestion(question) {
   const q=normalize(question);
-  const identity=q.match(/^who (?:is|was) (.+)$|^(.+?)\s*是谁$|^谁是\s*(.+)$/);
+  const identity=q.match(/^(?:who (?:is|was|s)|whos) (.+)$|^(.+?)\s*是谁$|^谁是\s*(.+)$/);
   const rating=q.match(/^(?:is|was) (.+?) (?:really |that |a )?(?:bad|good|strong|weak|washed|terrible)(?: player| at dbd)?$|^how (?:good|bad) (?:is|was) (.+)$|^(.+?)\s*(?:厉害吗|强吗|菜吗|很菜吗|是不是很菜|水平怎么样|打得怎么样)$|^怎么评价\s*(.+)$/);
   const name=(identity||rating)?.slice(1).find(Boolean)?.trim();
   if(!name)return;
   const hits=records.filter(r=>[r.handle,...(r.aliases??[])].some(n=>normalize(n)===name)&&!r.note?.includes('缺席'));
   if(new Set(hits.map(r=>normalize(r.handle))).size!==1)return;
   return {record:hits.find(r=>r.highlight)??prioritize(hits)[0],rating:!!rating};
+}
+
+const handles=new Map();
+for(const {handle,aliases=[]} of records){
+  for(const name of [handle,...aliases]){
+    const key=normalize(name);
+    if(key.length>=2)handles.set(key,handle);
+  }
+}
+
+export function mentionedPlayers(question){
+  const q=normalize(question);
+  return [...new Set([...handles].filter(([alias])=>matches(q,alias)).map(([,handle])=>handle))];
 }

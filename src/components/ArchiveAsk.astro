@@ -151,7 +151,7 @@ const copy = english ? {
           const knownAnswer = records?.length ? { rosters: records } : basicDbdAnswer(question);
           const response = knownAnswer && localPreview ? Response.json(knownAnswer) : await fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson' },
             body: JSON.stringify({ question }),
             signal: AbortSignal.timeout(25000),
           }).catch(error=>{ if(knownAnswer) return Response.json(knownAnswer); throw error; });
@@ -159,7 +159,37 @@ const copy = english ? {
             status.textContent = copy.limited;
             return;
           }
-          const { answer, kind, sources = [], rosters = [] } = await response.json() as {
+          let payload;
+          if (response.headers.get('Content-Type')?.includes('application/x-ndjson') && response.body) {
+            const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+            const paragraph = this.text('p', '');
+            let pending = '';
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              const lines = (pending + value).split('\n');
+              pending = lines.pop()!;
+              for (const line of lines) {
+                const event = JSON.parse(line);
+                if (event.error) throw Error('Stream failed');
+                if (event.reset) {
+                  paragraph.textContent = '';
+                  result.hidden = true;
+                  status.textContent = document.documentElement.lang === 'en' ? 'Checking the source with Gemini…' : '正在用 Gemini 核对资料…';
+                }
+                if (event.delta) {
+                  if (!paragraph.isConnected) result.replaceChildren(this.text('h3', copy.heading), paragraph);
+                  paragraph.append(document.createTextNode(event.delta));
+                  result.hidden = false;
+                  status.textContent = '';
+                }
+                if (event.final) payload = event.final;
+              }
+            }
+            if (!payload) throw Error('Incomplete answer');
+            result.replaceChildren();
+          } else payload = await response.json();
+          const { answer, kind, sources = [], rosters = [] } = payload as {
             answer?: string; kind?: 'general' | 'archive'; sources?: Source[]; rosters?: Roster[];
           };
           if (!response.ok && !sources.length) throw new Error('Request failed');
@@ -199,6 +229,8 @@ const copy = english ? {
           status.dataset.state = 'ready';
           status.textContent = copy.ready;
         } catch {
+          result.hidden = true;
+          result.replaceChildren();
           status.textContent = copy.error;
         } finally {
           submit.disabled = false;

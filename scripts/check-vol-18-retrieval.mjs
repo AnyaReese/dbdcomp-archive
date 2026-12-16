@@ -123,3 +123,33 @@ const names=q=>JSON.parse(publicPrompt(q,{text:'V1、V10、Note'})[1].content).n
 assert.deepEqual(names('is v1 bad'),['V1']);
 assert.deepEqual(names('is v10 bad'),['V10']);
 console.log('Player identity, performance evidence and short handle boundaries passed');
+for(const question of ["whos momo","Who's Momo?",'who’s momo','Who is Momo']){
+  const reply=await (await ask(question)).json();
+  assert.match(reply.answer,/Momo.*United States.*DBDLAN/);
+  assert.doesNotMatch(reply.answer,/\p{Script=Han}/u);
+  assert.equal(reply.sources[0].block,9);
+}
+assert.match((await (await ask('Momo是谁')).json()).answer,/美国队/);
+
+const {understand,classify}=await import('../worker/intent.mjs');
+assert.match(retrieve('How did V1 perform?').text,/three swings/);
+assert.match(retrieve('Does V1 run DBDR?').text,/run DBDR/);
+assert.match(retrieve('V1 的高光表现').text,/连空三刀/);
+assert.match(retrieve('When did Zaka join Invictus?').text,/Zaka/);
+assert.match(retrieve('What did Xeno play against Ascent?').text,/Ascent/);
+assert.match(retrieve('Who won the World Cup final?').text,/葡萄牙/);
+const vague='What is V1 known for?';
+const calls=[];
+const envIntent={ASK_LIMITER:{limit:async()=>({success:true})},AI:{run:async(_,input)=>{
+  calls.push(input.messages);
+  return {response:calls.length===1?'performance':'V1 played Survivor for Praxis.'};
+}}};
+const resolved=await (await ask(vague,envIntent)).json();
+assert.equal(calls.length,2);
+assert.match(calls[0][0].content,/Classify/);
+assert.match(JSON.parse(calls[1][1].content).excerpt,/three swings/);
+assert.match(resolved.sources[0].title,/17/);
+assert.equal((await classify(vague,understand(vague),{...envIntent,AI:{run:async()=>({response:'invented player'})}})).intent,'other');
+assert.equal((await (await ask('Who is V1?',envIntent)).json()).answer.startsWith('V1 is a competitive'),true);
+assert.equal(calls.length,2);
+console.log('Intent classification, grounded retrieval and published English passages passed');

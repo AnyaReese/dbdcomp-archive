@@ -47,6 +47,7 @@ jobs:
         run: |
           node scripts/check-monitor.mjs
           node scripts/check-pool.mjs
+          node scripts/check-stream.mjs
           node scripts/check-balance.mjs
       - name: Commit validated archive updates
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)

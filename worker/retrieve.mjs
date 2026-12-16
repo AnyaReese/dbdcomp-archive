@@ -1,3 +1,4 @@
+import {understand} from './intent.mjs';
 import {stale} from '../src/data/knowledge/freshness.mjs';
 import results from '../src/data/knowledge/matches.json' with { type: 'json' };
 import knowledge from '../src/data/knowledge/vol-18.json' with { type: 'json' };
@@ -37,15 +38,21 @@ export function playerAnswer(question) {
   const intro=zh?
     `${r.handle} 是《黎明杀机》竞技选手。${recordDate} 的资料将其列在 ${r.team} 名下。`:
     `${r.handle} is a competitive Dead by Daylight player. A record dated ${recordDate} lists ${r.handle} with ${r.team}.`;
+  const national=r.role==='national' && (zh
+    ? `${r.handle} 是《黎明杀机》竞技选手。${recordDate} 的简报将其列入 ${r.event} 的${r.team==='United States'?'美国':r.team}队阵容。`
+    : `${r.handle} is a competitive Dead by Daylight player. The ${recordDate} report lists ${r.handle} on the ${r.team} roster for ${r.event}.`);
   const example=doc && r.highlight?.[zh?'zh':'en'];
   const caveat=rating?(zh?'仅凭这些记录无法判断选手的整体水平。':'That evidence alone can’t establish the player’s overall skill.'):'';
   const source=doc?sourceFor(doc.index,doc.slug):{title:r.sourceTitle??'DBDCOMP Vol. 18',url:r.sourceUrl??knowledge.sourceUrl,date:recordDate};
-  return {kind:'archive',answer:[example||intro,caveat].filter(Boolean).join(zh?'':' '),sources:[source]};
+  const identity=example&&!rating?(zh?`${r.handle} 是《黎明杀机》竞技选手。`:`${r.handle} is a competitive Dead by Daylight player.`):national||intro;
+  return {kind:'archive',answer:[rating&&example?example:identity,!rating&&example,caveat].filter(Boolean).join(zh?'':' '),sources:[source]};
 }
 
-export function retrieve(question) {
+export function retrieve(question,plan=understand(question)) {
+  const english=!/\p{Script=Han}/u.test(question);
+  const localize=doc=>english&&doc?.en?{...doc,text:doc.en}:doc;
   const hit=playerQuestion(question);
-  if(hit)return playerEvidence(hit.record);
+  if(hit)return localize(playerEvidence(hit.record));
   const query = normalize(question);
   const volume = query.match(/(?:vol(?:ume)? |第\s*)(\d+)/)?.[1];
   if (/谁赢|胜者是谁|冠军|比分|who won|score|winner|result|谁夺冠/.test(query) && !/小世界杯|mini world cup/.test(query)) {
@@ -54,7 +61,7 @@ export function retrieve(question) {
     if (result) {
       const doc = archive.documents.find(d => d.slug === result.slug && d.index === result.block);
       if (doc) return { ...doc, text: result.event + ' · ' + result.teams.join(' vs ') +
-        ' · Winner: ' + result.winner + ' ' + result.score + '\n' + doc.text };
+        ' · Winner: ' + result.winner + ' ' + result.score + '\n' + localize(doc).text };
     }
   }
   const requested = concepts.filter(group => group.some(alias => matches(query, alias)));
@@ -67,6 +74,9 @@ export function retrieve(question) {
   }
   for (const token of tokens) {
     if (ignored.has(token) || requested.some(group => group.includes(token))) continue;
+    if(english&&token.length>=4&&Object.hasOwn(archive.englishPostings,token)){
+      for(const id of archive.englishPostings[token])add(id,1);
+    }
     if (!Object.hasOwn(archive.postings, token)) continue;
     for (const id of archive.postings[token]) add(id, 3);
   }
@@ -84,14 +94,26 @@ export function retrieve(question) {
   for (const [id, score] of scores) {
     const doc = archive.documents[id];
     if (score < 3) continue;
+    const player=plan.players.some(name=>matches(normalizedDocs[id],normalize(name)));
+    if(player)add(id,2);
+    if(!plan.players.length||player){
+      const focus={
+        performance:/高光|连空|牵制|砸板|发挥|表现|击杀|几挂|\d+[ks]\d+f?/i,
+        organizer:/主办|运营|组织者|举办/,
+        affiliation:/转会|加入|名单|阵容|外援/,
+        identity:/选手介绍|队员介绍|成员|名单/,
+        result:/比分|获胜|夺冠|\d+[:比-]\d+/
+      }[plan.intent];
+      if(focus?.test(doc.text))add(id,4);
+    }
     if (/加入|转会|join|signed/.test(query) && /公告|宣布/.test(doc.text)) add(id, 2);
   }
-  if(!volume && /现在|当前|现役|目前|最新|如今|近期|currently|current|now|latest|today|roster|阵容|效力|所属/.test(query)){
+  if(!volume && /现在|当前|现役|目前|最新|如今|近期|\b(?:currently|current|now|latest|today|rosters?)\b|阵容|效力|所属/.test(query)){
     for(const [id,score] of scores) if(stale(archive.metadata[archive.documents[id].slug].date)) scores.set(id,score*0.35);
   }
   const best = [...scores].sort((a, b) => b[1] - a[1])[0];
   if (!best || best[1] < 3 && !volume) return;
-  return { ...archive.documents[best[0]], score: best[1] };
+  return { ...localize(archive.documents[best[0]]), score: best[1] };
 }
 
 export function sourceFor(index, slug = 'vol-18') {

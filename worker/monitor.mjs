@@ -1,3 +1,4 @@
+import {collect,wrongLanguage} from './stream.mjs';
 import {reserve} from './budget.mjs';
 import {workflowData} from './github.mjs';
 import archive from './issue.generated.json' with {type:'json'};
@@ -54,15 +55,26 @@ export async function readMonitor(request,env,queueStatus) {
 }
 
 // Request-level estimates for this Worker only. Never retain prompt or response text.
-export function meteredAI(env,timeout=60000,task='ask') {
+export function meteredAI(env,timeout=60000,task='ask',send,english,firstTimeout) {
   return {async run(model,options) {
     const start=Date.now();
-    let timer;
+    let timer,first;
+    const abort=new AbortController();
     try {
-      const result=await Promise.race([env.AI.run(model,options),new Promise((_,reject)=>{
-        timer=setTimeout(()=>reject(new Error('AI timeout')),timeout);
+      const run=async()=>{
+        const response=await env.AI.run(model,send?{...options,stream:true}:options);
+        if(!send||!response?.getReader)return response;
+        return collect(response,'cloudflare',delta=>{
+          clearTimeout(first);send({delta});
+        },abort.signal,english);
+      };
+      const result=await Promise.race([run(),new Promise((_,reject)=>{
+        const expire=()=>{const error=new Error('AI timeout');abort.abort(error);reject(error);};
+        timer=setTimeout(expire,timeout);
+        if(send&&firstTimeout)first=setTimeout(expire,firstTimeout);
       })]);
       if(!(result?.choices?.[0]?.message?.content??result?.response)?.trim()) throw Error('Empty AI result');
+      if(wrongLanguage(result.choices?.[0]?.message?.content??result.response,english))throw Error('Wrong language');
       const usage=result.usage;
       const neurons=model==='@cf/google/gemma-4-26b-a4b-it' && Number.isFinite(usage?.prompt_tokens) && Number.isFinite(usage?.completion_tokens)
         ? (usage.prompt_tokens*9091+usage.completion_tokens*27273)/1e6 : null;
@@ -71,7 +83,7 @@ export function meteredAI(env,timeout=60000,task='ask') {
     } catch(error) {
       await track(env,{type:'ai',task,ms:Date.now()-start,limited:error.status===429||/429|rate limit/i.test(error.message),ok:false,reason:error.message==='AI timeout'?'timeout':'provider'});
       throw error;
-    } finally {clearTimeout(timer);}
+    } finally {clearTimeout(timer);clearTimeout(first);}
   }};
 }
 

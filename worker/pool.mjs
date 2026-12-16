@@ -1,3 +1,5 @@
+import {instructions} from './intent.mjs';
+import {collect,wrongLanguage} from './stream.mjs';
 import {matches,normalize} from '../src/data/knowledge/player-teams.mjs';
 import {meteredAI,track} from './monitor.mjs';
 
@@ -7,7 +9,7 @@ const pause=new Map();
 const bytes=new TextEncoder();
 
 // Build a separate public prompt. Do not forward a visitor's free-form text.
-export function publicPrompt(question,evidence) {
+export function publicPrompt(question,evidence,intent='other') {
   if(!evidence) return null;
   const language=/\p{Script=Han}/u.test(question)?'Chinese':'English';
   const focus=[
@@ -16,6 +18,7 @@ export function publicPrompt(question,evidence) {
     [/为什么|原因|why|reason/i,'reasons explicitly given'],
     [/队伍|转会|队员|team|roster|join/i,'team affiliations at the time']
   ].filter(([re])=>re.test(question)).map(([,name])=>name);
+  if(intent!=='other'&&Object.hasOwn(instructions,intent))focus.unshift(instructions[intent]);
   const query=normalize(question);
   const names=[...new Set(evidence.text.match(/[A-Za-z][A-Za-z0-9_-]+/g)??[])]
     .filter(name=>matches(query,normalize(name))).slice(0,6);
@@ -32,7 +35,7 @@ async function permit(env,tier){
   return response.status===204;
 }
 
-export async function gemini(env,tier,messages,translation,timeout) {
+export async function gemini(env,tier,messages,translation,timeout,send,english) {
   const key=tier==='free'?env.GEMINI_FREE_KEY:env.GEMINI_PAID_KEY;
   if(!key||!messages||Date.now()<(pause.get(tier)||0))throw Error('Unavailable');
   const generationConfig={maxOutputTokens:translation?3500:1024,thinkingConfig:{thinkingLevel:'MINIMAL'}};
@@ -40,33 +43,42 @@ export async function gemini(env,tier,messages,translation,timeout) {
   const body=JSON.stringify({systemInstruction:{parts:[{text:messages[0].content}]},
     contents:[{role:'user',parts:[{text:messages[1].content}]}],generationConfig});
   if(bytes.encode(body).length>16000||!await permit(env,tier))throw Error('Budget unavailable');
-  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body,redirect:'manual',signal:AbortSignal.timeout(timeout)});
+  const signal=AbortSignal.timeout(timeout);
+  const url=send?endpoint.replace(':generateContent',':streamGenerateContent?alt=sse'):endpoint;
+  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body,redirect:'manual',signal});
   if(!response.ok){
     const retry=response.headers.get('Retry-After');
     const delay=Number(retry)*1000||Date.parse(retry)-Date.now()||60000;
     pause.set(tier,Date.now()+Math.max(30000,delay));
     throw Error('Gemini HTTP '+response.status);
   }
+  if(send){
+    const result=await collect(response.body,'gemini',delta=>send({delta}),signal,english);
+    await track(env,{type:'route',name:tier});
+    return {...result,provider:tier,model:modelId};
+  }
   const candidate=(await response.json()).candidates?.[0];
   const text=candidate?.content?.parts?.filter(p=>!p.thought).map(p=>p.text).join('').trim();
-  if(!text||candidate.finishReason!=='STOP')throw Error('Incomplete response');
+  if(!text||wrongLanguage(text,english)||candidate.finishReason!=='STOP')throw Error('Incomplete response');
   await track(env,{type:'route',name:tier});
   return {response:text,provider:tier,model:modelId};
 }
 
-export function pool(env,task,publicMessages=null){
+export function pool(env,task,publicMessages=null,send,english){
   return {async run(model,input){
     const translation=task==='translate';
     const messages=translation?input.messages:publicMessages;
     const external=messages&&(env.GEMINI_FREE_KEY||env.GEMINI_PAID_KEY);
     try{
-      return await meteredAI(env,translation?45000:external?11500:20000,task).run(model,input);
+      return await meteredAI(env,translation?45000:external?(send?11500:6500):20000,task,send,english,external?5000:undefined).run(model,input);
     }catch(primary){
       if(!external)throw primary;
       for(const tier of ['free','paid']){
         if(tier==='paid'&&(!(Number(env.PAID_MONTHLY_CENTS)>0)||env.GEMINI_PAID_KEY===env.GEMINI_FREE_KEY))continue;
-        try{return await gemini(env,tier,messages,translation,translation?20000:tier==='free'?6000:4000);}
+        if(!env[tier==='free'?'GEMINI_FREE_KEY':'GEMINI_PAID_KEY'])continue;
+        send?.({reset:true,provider:'Gemini'});
+        try{return await gemini(env,tier,messages,translation,translation?20000:tier==='free'?6000:4000,send,english);}
         catch { /* Continue to the next authorized tier, never log request data. */ }
       }
       throw primary;
@@ -77,7 +89,7 @@ export function pool(env,task,publicMessages=null){
 export async function answerCache(request,question,evidence,model){
   const cache=globalThis.caches?.default;
   if(!cache||question.length>150||/@|https?:|\d{6}|[\r\n]|password|token|密码|私聊|密钥/i.test(question))return null;
-  const hash=await crypto.subtle.digest('SHA-256',bytes.encode(JSON.stringify(['v2',question,model,evidence?.slug,evidence?.index,evidence?.text])));
+  const hash=await crypto.subtle.digest('SHA-256',bytes.encode(JSON.stringify(['v4',question,model,evidence?.slug,evidence?.index,evidence?.text])));
   const url=new URL('/_answer/'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''),request.url);
   return {
     read:async()=>{try{return await (await cache.match(url.href))?.json();}catch{return null;}},

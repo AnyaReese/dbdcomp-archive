@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import worker from '../worker/index.mjs';
+import {collect} from '../worker/stream.mjs';
+const encoder=new TextEncoder();
+const signal=new AbortController().signal;
+const sse=event=>'data: '+JSON.stringify(event)+'\r\n\r\n';
+const bytes=text=>new ReadableStream({start(c){
+  for(const byte of encoder.encode(text))c.enqueue(Uint8Array.of(byte));
+  c.close();
+}});
+const text=sse({response:'选手'})+'data: [DONE]\n\n';
+assert.equal((await collect(bytes(text),'cloudflare',()=>{},signal,false)).response,'选手');
+await assert.rejects(collect(bytes(sse({response:'partial'})),'cloudflare',()=>{},signal,true));
+const env={ASK_LIMITER:{limit:async()=>({success:true})},AI:{}};
+const ask=question=>worker.fetch(new Request('https://test/api/ask',{method:'POST',
+  headers:{Accept:'application/x-ndjson','Content-Type':'application/json'},body:JSON.stringify({question})}),env);
+let source;
+env.AI.run=async (_,input)=>{
+  assert.equal(input.stream,true);
+  assert.match(input.messages[0].content,/only in English/);
+  return new ReadableStream({start(c){source=c;c.enqueue(encoder.encode(sse({choices:[{delta:{content:'First'}}]})));}});
+};
+const reply=await ask('How did Praxis play against Invictus?');
+assert.match(reply.headers.get('content-type'),/ndjson/);
+const reader=reply.body.pipeThrough(new TextDecoderStream()).getReader();
+assert.deepEqual(JSON.parse((await reader.read()).value),{delta:'First'});
+source.enqueue(encoder.encode(sse({choices:[{delta:{content:' answer.'},finish_reason:'stop'}]})));
+source.close();
+assert.equal(JSON.parse((await reader.read()).value).delta,' answer.');
+const result=JSON.parse((await reader.read()).value).final;
+assert.equal(result.answer,'First answer.');
+assert(result.sources.length);
+assert((await reader.read()).done);
+env.AI.run=async()=>bytes(sse({response:'这是中文回答'}));
+env.GEMINI_FREE_KEY='test';
+env.MONITOR={idFromName:x=>x,get:()=>({fetch:async()=>new Response(null,{status:204})})};
+let called=false;
+globalThis.fetch=async(url,init)=>{
+  called=true;
+  assert.match(url,/streamGenerateContent\?alt=sse/);
+  assert(!init.body.includes('USER-SECRET'));
+  const event={candidates:[{content:{parts:[{text:'private thought',thought:true},{text:'English answer.'}]},finishReason:'STOP'}]};
+  return new Response(bytes(sse(event)));
+};
+const events=(await (await ask('How did Praxis play against Invictus? USER-SECRET')).text()).trim().split('\n').map(JSON.parse);
+assert(called);
+assert(events[0].reset);
+assert.equal(events[1].delta,'English answer.');
+assert.match(events[2].final.answer,/Gemini.*\n\nEnglish answer/);
+assert(!JSON.stringify(events).includes('private thought'));
+console.log('Streaming before completion, UTF-8, incomplete responses, language fallback and privacy passed');
+const {meteredAI}=await import('../worker/monitor.mjs');
+let cancelled=false;
+const slow={AI:{run:async()=>new ReadableStream({cancel(){cancelled=true;}})}};
+await assert.rejects(meteredAI(slow,500,'ask',()=>{},true,10).run('test',{}),/timeout/);
+assert(cancelled);
+await assert.rejects(collect(bytes(sse({response:'This answer is in English.'})+'data: [DONE]\n'),'cloudflare',()=>{},signal,false),/Wrong language/);
