@@ -10,7 +10,6 @@ export const videos: Record<string, { intro: [string,string], chapters?: [string
     chapters:[['钉子头、金木研','Cenobite & Ghoul',2202],['杰森、弗莱迪','Jason & Freddy',2820],['鬼面、一号','Ghost Face & The First',1914],['巫妖、弗莱迪（Joker Set）','Lich & Freddy (Joker Set)',2238]]
   },
   BV1WvCozZEjq:{intro:['Wispy 的枯萎连胜是怎么断的？Zaka 回看终结连胜的那一局，UP 主也聊到北美选手之间互相狙击的趣事。','Zaka reviews the game that ended Wispy’s Blight streak. The uploader also gives some context on North American players trying to catch one another in matchmaking.']},
-  BV1h9aW6KEkb:{intro:['如果让朋友来当心理咨询师，还能保持中立吗？这段手书把 KL 和 Zaka 放进了这样一场虚构的对话。','Can a friend really be an impartial therapist? This short fan animation imagines a session between KL and Zaka.']},
   BV1jyRBBuE9g:{intro:['接着上篇聊选手们的场外趣事。作者把这组冷知识做成了轻松的入门短片，适合刚开始认识赛事选手的观众。','The second half of the 50-fact collection offers a light introduction to the people behind the player names.']},
   BV1JKxw6MEQh:{intro:['单排时，队友把杀手带到身边怎么办？Zaka 分享追逐中的小技巧，也演示了几次连自己都猜不到下一步的临场发挥。','Zaka shares solo queue chase tips and a few improvised moves for those moments when a teammate leads the Killer straight to you.']},
   BV1kHCxzKExU:{intro:['ivn 回忆西班牙队一起训练的日子。UP 主在投稿时也补充了这支队伍没能报名当届世界杯的背景。','ivn looks back on practicing with Team Spain. The uploader adds context on why the team missed that World Cup.']},
@@ -23,5 +22,4 @@ export const videos: Record<string, { intro: [string,string], chapters?: [string
     chapters:[['鬼面','Ghost Face',1869],['小丑、巫妖','Clown & Lich',2459]]
   },
   BV1Dm17zAEVm:{intro:['Momo 的枯萎连胜止步于 274 场。Zaka 从杀手的决策入手复盘这局，画面右上角还配了时钟报点图，方便跟上队内沟通。','Momo’s Blight streak ended at 274 wins. Zaka examines the decisions behind the loss, with a clock callout map in the upper right to help follow comms.']},
-  BV1jLDJBrESt:{intro:['以 bbno$ 的《two》为配乐的 Elysium 手书。作者把选手自己的角色设定和二创设计结合在了一起。','An Elysium fan animation set to “two” by bbno$. The designs combine the players’ own character concepts with the artist’s interpretations.']}
 };

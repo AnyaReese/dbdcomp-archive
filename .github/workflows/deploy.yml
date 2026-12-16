@@ -40,6 +40,8 @@ jobs:
       - run: npm run build
       - name: Check Vol. 18 bilingual retrieval
         run: node scripts/check-vol-18-retrieval.mjs
+      - name: Check private translation queue
+        run: node scripts/check-translations.mjs
       - name: Commit validated archive updates
         if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
         run: |
