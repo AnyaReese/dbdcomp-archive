@@ -44,7 +44,7 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
         <p><a href={home+'#sources'}>{english?'Sources and credits':'来源与署名'}</a> · <a href={base+'glossary/'}>{english?'Glossary (中文)':'术语对照'}</a></p>
         <p>{english?'Maintained by ':'网站整理与维护 · '}<a href="https://anyareese.me/">Anya Lin ↗</a></p>
       </div>
-      <p id="archive-views" hidden title={english?'Page loads, including refreshes':'按页面加载次数累计，含刷新'}>{english?'Site views':'全站浏览量'} <strong></strong></p>
+      <p id="archive-views" hidden title={english?'Page loads, including refreshes':'按页面加载次数累计，含刷新'}>{english?'Total page views':'累计浏览量'} <strong></strong></p>
     </footer>
     <script>
       async function countVisit(){

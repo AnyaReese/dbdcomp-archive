@@ -11,6 +11,7 @@ const response=await fetch('https://dbdcomp-archive-api.anyalin.workers.dev/api/
 });
 if(!response.ok)throw Error('Monitor HTTP '+response.status);
 const data=await response.json();
+console.log('GitHub Actions',data.github?'正常':data.githubError||'未知');
 console.log('累计浏览量',data.total??'暂不可用');
 console.log('开始统计',new Date(data.start).toISOString(),'· UTC，首日及当天为部分数据');
 console.table(Object.entries(data.days??{[new Date().toISOString().slice(0,10)]:data.today}).sort(([a],[b])=>a.localeCompare(b)).map(([date,row])=>({

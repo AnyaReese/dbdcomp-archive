@@ -1,3 +1,4 @@
+import {workflowData} from './github.mjs';
 import archive from './issue.generated.json' with {type:'json'};
 import directory from '../src/data/knowledge/directory.json' with {type:'json'};
 import records from '../src/data/knowledge/player-records.json' with {type:'json'};
@@ -35,6 +36,8 @@ export async function readMonitor(request,env) {
     const result=await counter.fetch('https://counter.internal/total');
     if(result.ok) data.total=(await result.json()).total;
   } catch { /* Other checks remain available during a counter outage. */ }
+  try { data.github=await workflowData(); }
+  catch(error){ data.githubError=/^GitHub HTTP [0-9]+$/.test(error.message)?error.message:'unavailable'; }
   return json(data);
 }
 

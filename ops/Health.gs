@@ -114,7 +114,11 @@ function checkArchive(){
       const r=UrlFetchApp.fetch(site,{muteHttpExceptions:true});
       flags.site=r.getResponseCode()===200 && r.getContentText().includes('DBDCOMP')?'':'网站首页异常。'+site;
     }catch(e){flags.site='网站无法访问。'+site;}
-    try{Object.assign(flags,githubStatus(now,getData));flags.github='';}
+    try{
+      const snapshot=data && data.github;
+      const read=url=>snapshot && snapshot[url.slice(actions.length)] || getData(url);
+      Object.assign(flags,githubStatus(now,read));flags.github='';
+    }
     catch(e){flags.github='无法读取 GitHub Actions 状态。'+e.message+' '+workflow;}
     const items=notices(history,flags,now);
     const send=(subject,body)=>MailApp.sendEmail({to:p.recipient,subject,body:body+'\n\n'+site+'\n'+workflow,name:'DBDCOMP'});
