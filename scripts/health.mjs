@@ -1,0 +1,19 @@
+import {readFileSync} from 'node:fs';
+import {homedir} from 'node:os';
+import {sign} from 'node:crypto';
+
+const time=String(Date.now()), body='{}';
+const key=readFileSync(process.env.ARCHIVE_SIGNING_KEY || homedir()+'/Library/Application Support/DBDCOMP/extract.pem');
+const signature=sign('sha256',Buffer.from('POST /api/monitor\n'+time+'\n'+body),{key,dsaEncoding:'ieee-p1363'}).toString('base64');
+const response=await fetch('https://dbdcomp-archive-api.anyalin.workers.dev/api/monitor',{
+  method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
+  headers:{'X-Archive-Time':time,'X-Archive-Signature':signature,'Content-Type':'application/json'},body
+});
+if(!response.ok)throw Error('Monitor HTTP '+response.status);
+const data=await response.json();
+console.log('累计浏览量',data.total??'暂不可用');
+console.log('开始统计',new Date(data.start).toISOString(),'· UTC，首日及当天为部分数据');
+console.table(Object.entries(data.days??{[new Date().toISOString().slice(0,10)]:data.today}).sort(([a],[b])=>a.localeCompare(b)).map(([date,row])=>({
+  date,浏览量:row.views,问答:row.asks,未命中或不可用:row.misses,新增简报:row.reports,新增专栏:row.guides,译稿:row.translated,估算Neurons:Math.round(row.neurons),缺用量:row.unknown
+})));
+console.log('连续模型异常',data.failures,'· 译稿异常',Object.keys(data.errors).length,'· 超期队伍',data.kb.teams.length,'· 疑似冲突',data.kb.conflicts);

@@ -27,7 +27,15 @@ export async function readMonitor(request,env) {
     const result=await signedBody(request,'/api/monitor');
     if(result instanceof Response) return result;
   }
-  return stub(env).fetch('https://internal/summary');
+  const summary=await stub(env).fetch('https://internal/summary');
+  if(!summary.ok || !env.VIEWS) return summary;
+  const data=await summary.json();
+  try {
+    const counter=env.VIEWS.get(env.VIEWS.idFromName('archive'));
+    const result=await counter.fetch('https://counter.internal/total');
+    if(result.ok) data.total=(await result.json()).total;
+  } catch { /* Other checks remain available during a counter outage. */ }
+  return json(data);
 }
 
 // Request-level estimates for this Worker only. Never retain prompt or response text.
@@ -88,7 +96,7 @@ export function report(state,now) {
   for(const k of ['views','asks','misses','translated','reports','guides','neurons','unknown']) week[k]=sum(monday,k);
   const kb=audit(directory,[...records,...vol18.playerRecords.map(r=>({...r,date:vol18.publishedAt.slice(0,10)}))],now);
   return {start:state.start,cron:state.cron,rulesAt:state.rulesAt,rules:state.rules,errors:state.errors,
-    failures:state.failures,reason:state.reason,today:state.days[date(now)]??{},week,kb};
+    failures:state.failures,reason:state.reason,today:state.days[date(now)]??{},days:state.days,week,kb};
 }
 
 export class ArchiveMonitor {

@@ -1,6 +1,6 @@
 # DBDCOMP · 赛事简报档案
 
-[中文站](https://anyareese.me/dbdcomp-archive/) · [English](https://anyareese.me/dbdcomp-archive/en/) · [全部简报](https://anyareese.me/dbdcomp-archive/#issues) · [部署记录](https://github.com/AnyaReese/dbdcomp-archive/actions/workflows/deploy.yml)
+[项目进展与待办](TODO.md) · [访问统计与告警](ops/README.md) · [中文站](https://anyareese.me/dbdcomp-archive/) · [English](https://anyareese.me/dbdcomp-archive/en/) · [全部简报](https://anyareese.me/dbdcomp-archive/#issues) · [部署记录](https://github.com/AnyaReese/dbdcomp-archive/actions/workflows/deploy.yml)
 
 《黎明杀机》非官方双语赛事档案。按期阅读简报、查找选手在某场比赛中的表现，或在赛前核对一套配装是否符合赛事规则。
 

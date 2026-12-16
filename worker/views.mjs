@@ -5,7 +5,11 @@ export class ArchiveViews {
     this.sql = state.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS views (id INTEGER PRIMARY KEY, total INTEGER NOT NULL)');
   }
-  async fetch() {
+  async fetch(request) {
+    if(new URL(request.url).pathname==='/total') {
+      const [row]=this.sql.exec('SELECT total FROM views WHERE id=1').toArray();
+      return Response.json(row??{total:0});
+    }
     const [row] = this.sql.exec('INSERT INTO views VALUES (1,1) ON CONFLICT(id) DO UPDATE SET total=total+1 RETURNING total').toArray();
     return Response.json(row);
   }
