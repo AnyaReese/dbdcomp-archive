@@ -18,7 +18,7 @@ export function publicPrompt(question,evidence,intent='other') {
     [/为什么|原因|why|reason/i,'reasons explicitly given'],
     [/队伍|转会|队员|team|roster|join/i,'team affiliations at the time']
   ].filter(([re])=>re.test(question)).map(([,name])=>name);
-  if(intent!=='other'&&Object.hasOwn(instructions,intent))focus.unshift(instructions[intent]);
+  if((intent!=='other'||evidence.text.startsWith('Player profile ('))&&Object.hasOwn(instructions,intent))focus.unshift(instructions[intent]);
   const query=normalize(question);
   const names=[...new Set(evidence.text.match(/[A-Za-z][A-Za-z0-9_-]+/g)??[])]
     .filter(name=>matches(query,normalize(name))).slice(0,6);
@@ -89,7 +89,7 @@ export function pool(env,task,publicMessages=null,send,english){
 export async function answerCache(request,question,evidence,model){
   const cache=globalThis.caches?.default;
   if(!cache||question.length>150||/@|https?:|\d{6}|[\r\n]|password|token|密码|私聊|密钥/i.test(question))return null;
-  const hash=await crypto.subtle.digest('SHA-256',bytes.encode(JSON.stringify(['v4',question,model,evidence?.slug,evidence?.index,evidence?.text])));
+  const hash=await crypto.subtle.digest('SHA-256',bytes.encode(JSON.stringify(['v5',question,model,evidence?.slug,evidence?.index,evidence?.text])));
   const url=new URL('/_answer/'+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''),request.url);
   return {
     read:async()=>{try{return await (await cache.match(url.href))?.json();}catch{return null;}},

@@ -103,7 +103,7 @@ export default {
     const limited=()=>answerResponse({error:'Too many requests. Try again in a minute.'},429);
     let checked=false;
     if(plan.ambiguous&&env.ASK_LIMITER&&env.AI){
-      const labels=await answerCache(request,question,null,'intent-v1');
+      const labels=await answerCache(request,question,null,'intent-v2');
       const label=(await labels?.read())?.intent;
       if(Object.hasOwn(instructions,label))plan.intent=label;
       else{
@@ -114,13 +114,19 @@ export default {
       }
     }
     // A model-recognized identity question needs the same sourced profile as a direct lookup.
-    if(plan.intent==='identity'&&plan.players.length===1&&!/\b(?:vol|vs|against|20\d\d)\b|第\d+期|对阵/i.test(question)){
+    let background;
+    if((plan.intent==='identity'||plan.ambiguous)&&plan.players.length===1&&!/\b(?:vol|vs|against|20\d\d)\b|第\d+期|对阵/i.test(question)){
       const name=plan.players[0];
-      const identity=playerAnswer(/\p{Script=Han}/u.test(question)?name+'是谁':'Who is '+name);
-      if(identity)return answerResponse(identity);
+      background=playerAnswer(/\p{Script=Han}/u.test(question)?name+'是谁':'Who is '+name);
+      if(background&&plan.intent==='identity')return answerResponse(background);
     }
     const requiresEvidence = rosters !== null || needsArchiveEvidence(question) || plan.players.length>0 || ['organizer','identity'].includes(plan.intent);
-    const evidence = !requiresEvidence && isGeneralDbdQuestion(question) ? null : retrieve(question,plan);
+    const passage = !requiresEvidence && isGeneralDbdQuestion(question) ? null : retrieve(question,plan);
+    if (!passage && background && plan.intent==='other') return answerResponse({...background,unverified:true});
+    const evidence = passage && background ? {
+      ...passage,
+      text: `Player profile (${background.sources[0].date}): ${background.answer}\nReport excerpt:\n${passage.text}`
+    } : passage;
     if (requiresEvidence && !evidence) return answerResponse({ answer: null, sources: [] });
     const general = !evidence;
 
@@ -131,6 +137,8 @@ export default {
         : 'The matching source dates to '+sources[0].date+'. It is over 30 days old and cannot establish current status.';
       return answerResponse({answer,sources,kind:'archive',unverified:true});
     }
+    if (background && !sources.some(s=>s.url===background.sources[0].url && s.block===background.sources[0].block))
+      sources.push(background.sources[0]);
     const kind = general ? 'general' : 'archive';
     const cache=await answerCache(request,question,evidence,model+":"+plan.intent);
     const cached=await cache?.read();
@@ -163,7 +171,8 @@ export default {
         if(cache)await cache.write(data);
         return answerResponse(data);
       } catch {
-        const match=evidence||retrieve(question,plan);
+        if(background&&plan.intent==='other')return answerResponse({...background,unverified:true});
+        const match=passage||retrieve(question,plan);
         const zh=/\p{Script=Han}/u.test(question);
         if(match&&!zh&&/\p{Script=Han}{3}/u.test(match.text))return answerResponse({
           answer:'The matching passage is available in Chinese only. I couldn’t verify an English answer. See the original report below.',

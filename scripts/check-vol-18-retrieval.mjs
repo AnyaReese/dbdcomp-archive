@@ -160,3 +160,10 @@ for(const question of ['wtf is v1','who tf is V1?','what the hell is V1','whos v
 }
 const informal=await (await ask('Can you put a name to V1?',{...envIntent,AI:{run:async()=>({response:'identity'})}})).json();
 assert.match(informal.answer,/^V1 is a competitive/);
+const prompts=[];
+const unknown=await (await ask('Never heard of Momo, give me the rundown',{...envIntent,AI:{run:async(_,input)=>{
+  prompts.push(input.messages);
+  return {response:prompts.length===1?'other':'Momo was listed on the United States roster.'};
+}}})).json();
+assert.match(JSON.parse(prompts[1][1].content).excerpt,/Momo.*United States roster/);
+assert.ok(unknown.sources.some(s=>/12/.test(s.title)));
