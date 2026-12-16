@@ -103,6 +103,8 @@ jobs:
           node-version: 24
       - name: Prepare Worker data
         run: node scripts/check-vol-18-retrieval.mjs
+      - name: Capture dated Steam fallback
+        run: node scripts/snapshot-news.mjs
       - name: Deploy Cloudflare Worker
         id: worker
         continue-on-error: true

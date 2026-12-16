@@ -1,3 +1,4 @@
+import newsSnapshot from './news-snapshot.mjs';
 import {conversation,recall} from './conversation.mjs';
 import {research,rewrite} from './research.mjs';
 import {announcements,newsUrl,wantsNews} from './live.mjs';
@@ -131,10 +132,12 @@ export default {
         try{
           news=await announcements();
         }catch{
-          return answerResponse({answer:english?'I could not check the latest Steam announcements. See the official feed below.':'暂时无法核实最新公告，请查看下方 Steam 官方页面。',unverified:true,sources:[{title:'Dead by Daylight · Steam',url:newsUrl}]});
+          if(newsSnapshot && Date.now()-Date.parse(newsSnapshot.checkedAt)<86400000)news=newsSnapshot;
+          else return answerResponse({answer:english?'I could not check the latest Steam announcements. See the official feed below.':'暂时无法核实最新公告，请查看下方 Steam 官方页面。',unverified:true,sources:[{title:'Dead by Daylight · Steam',url:newsUrl}]});
         }
         send?.({stage:'compare',count:news.sources.length});
         const {sources,text,checkedAt}=news;
+        const notice=news===newsSnapshot?(english?'Live lookup failed. Steam snapshot from ':'实时查询失败，以下依据 Steam 公告快照，抓取于 ')+checkedAt+'\n\n':'';
         try{
           const result=await pool(env,'ask',null,send,english).run(model,{
             messages:[
@@ -143,9 +146,9 @@ export default {
             ],max_completion_tokens:600,temperature:0.1,chat_template_kwargs:{enable_thinking:false}
           });
           const answer=result.choices?.[0]?.message?.content??result.response;
-          return answerResponse({answer,checkedAt,sources:references(answer,sources)});
+          return answerResponse({answer:notice+answer,checkedAt:notice?undefined:checkedAt,sources:references(answer,sources)});
         }catch{
-          return answerResponse({answer:english?'I found these official announcements but could not summarize them.':'已查到以下官方公告，暂时无法生成摘要。',checkedAt,sources,unverified:true});
+          return answerResponse({answer:notice+(english?'I found these official announcements but could not summarize them.':'已查到以下官方公告，暂时无法生成摘要。'),checkedAt:notice?undefined:checkedAt,sources,unverified:true});
         }
       };
       return streaming?streamResponse(headers,live):live();
