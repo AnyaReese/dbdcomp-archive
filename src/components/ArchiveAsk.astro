@@ -17,6 +17,7 @@ const copy = english ? {
   general: 'General DBD explanation',
   roster: 'Recorded affiliations',
   rosterHelp: 'These records apply to the listed event or report date. They do not establish the player’s current team.',
+  old: 'Historical record · current status unknown', verified: 'Last verified', dated: 'Source date', snapshot: 'Collected',
   absent: 'Did not play',
   guest: 'Guest player',
   national: 'National team',
@@ -37,6 +38,7 @@ const copy = english ? {
   general: 'DBD 通用解答',
   roster: '已收录的队伍记录',
   rosterHelp: '记录只适用于标注的赛事或报道日期，选手当前队伍有待核实。',
+  old: '超过 30 天，现状待核实', verified: '最后核实', dated: '资料日期', snapshot: '采集日期',
   absent: '缺席',
   guest: '外援',
   national: '国家队',
@@ -69,10 +71,10 @@ const copy = english ? {
   import { basicDbdAnswer } from '../data/knowledge/dbd-basics.mjs';
   import { playerTeams } from '../data/knowledge/player-teams.mjs';
 
-  type Source = { title: string; section?: string; url: string };
+  type Source = { date?: string; title: string; section?: string; url: string };
   type Roster = {
     handle: string; team: string; event: string; match?: string; date?: string;
-    absent?: boolean; role?: 'guest' | 'national'; source: Source;
+    stale?: boolean; verifiedOn?: string; absent?: boolean; role?: 'guest' | 'national'; source: Source;
   };
   type AnswerNode = { type: string; children?: AnswerNode[]; value?: string; ordered?: boolean; start?: number | null; alt?: string | null };
 
@@ -147,12 +149,12 @@ const copy = english ? {
         try {
           const records = playerTeams(question);
           const knownAnswer = records?.length ? { rosters: records } : basicDbdAnswer(question);
-          const response = knownAnswer ? Response.json(knownAnswer) : await fetch(endpoint, {
+          const response = knownAnswer && localPreview ? Response.json(knownAnswer) : await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ question }),
             signal: AbortSignal.timeout(25000),
-          });
+          }).catch(error=>{ if(knownAnswer) return Response.json(knownAnswer); throw error; });
           if (response.status === 429) {
             status.textContent = copy.limited;
             return;
@@ -171,7 +173,7 @@ const copy = english ? {
               const item = document.createElement('li');
               const role = record.role ? copy[record.role] : '';
               item.append(this.text('strong', `${record.handle} · ${record.team}`));
-              item.append(this.text('div', [record.event, record.match, record.date, role, record.absent && copy.absent].filter(Boolean).join(' · ')));
+              item.append(this.text('div', [record.event, record.match, record.verifiedOn ? copy.verified + ' ' + record.verifiedOn : (record.event.startsWith('DBD Comp roster snapshot') ? copy.snapshot : copy.dated) + ' ' + record.date, record.stale && copy.old, role, record.absent && copy.absent].filter(Boolean).join(' · ')));
               const link = this.sourceLink(record.source);
               if (link) item.append(link);
               list.append(item);
@@ -215,7 +217,7 @@ const copy = english ? {
       if (url.protocol !== 'https:') return;
       const link = document.createElement('a');
       link.href = url.href;
-      link.textContent = source.section ? `${source.title} · ${source.section}` : source.title;
+      link.textContent = [source.title, source.section, source.date].filter(Boolean).join(' · ');
       return link;
     }
   }

@@ -1,0 +1,125 @@
+import archive from './issue.generated.json' with {type:'json'};
+import directory from '../src/data/knowledge/directory.json' with {type:'json'};
+import records from '../src/data/knowledge/player-records.json' with {type:'json'};
+import vol18 from '../src/data/knowledge/vol-18.json' with {type:'json'};
+import {audit,day} from '../src/data/knowledge/freshness.mjs';
+import {signedBody} from './auth.mjs';
+
+const date = t => new Date(t).toISOString().slice(0,10);
+const stub = env => env.MONITOR.get(env.MONITOR.idFromName('archive'));
+const json = data => Response.json(data,{headers:{'Cache-Control':'no-store'}});
+export async function track(env,event) {
+  if(!env.MONITOR) return;
+  try {
+    const response=await stub(env).fetch('https://internal/event',{method:'POST',body:JSON.stringify(event)});
+    if(!response.ok) throw Error();
+  } catch { console.error('Monitor event unavailable',event.type); }
+}
+
+// Only a digest of the read-only monitor key belongs in the repository.
+export async function readMonitor(request,env) {
+  const token=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+  if(token && request.method==='GET') {
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
+    const fingerprint=Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('');
+    if(fingerprint!==env.MONITOR_KEY_SHA256) return new Response(null,{status:403});
+  } else {
+    const result=await signedBody(request,'/api/monitor');
+    if(result instanceof Response) return result;
+  }
+  return stub(env).fetch('https://internal/summary');
+}
+
+// Request-level estimates for this Worker only. Never retain prompt or response text.
+export function meteredAI(env,timeout=60000) {
+  return {async run(model,options) {
+    let timer;
+    try {
+      const result=await Promise.race([env.AI.run(model,options),new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(new Error('AI timeout')),timeout);
+      })]);
+      if(!(result?.choices?.[0]?.message?.content??result?.response)?.trim()) throw Error('Empty AI result');
+      const usage=result.usage;
+      const neurons=model==='@cf/google/gemma-4-26b-a4b-it' && Number.isFinite(usage?.prompt_tokens) && Number.isFinite(usage?.completion_tokens)
+        ? (usage.prompt_tokens*9091+usage.completion_tokens*27273)/1e6 : null;
+      await track(env,{type:'ai',ok:true,neurons});
+      return result;
+    } catch(error) {
+      await track(env,{type:'ai',ok:false,reason:error.message==='AI timeout'?'timeout':'provider'});
+      throw error;
+    } finally {clearTimeout(timer);}
+  }};
+}
+
+export function update(state,event,now) {
+  const today=date(now);
+  const row=state.days[today]??={views:0,asks:0,misses:0,translated:0,reports:0,guides:0,neurons:0,unknown:0};
+  for(const key of Object.keys(state.days)) if(key<date(now-28*day)) delete state.days[key];
+  switch(event.type) {
+    case 'view': row.views++;break;
+    case 'ask': row.asks++; if(event.miss) row.misses++; break;
+    case 'ai':
+      state.failures=event.ok?0:state.failures+1;
+      if(!event.ok) state.reason=event.reason;
+      if(event.neurons==null) row.unknown++; else row.neurons+=event.neurons;
+      break;
+    case 'cron': state.cron=now;break;
+    case 'draft':
+      if(event.error) state.errors[event.slug]=event.error;
+      else {delete state.errors[event.slug];row.translated++;}
+      break;
+    case 'inventory':
+      for(const key of ['reports','guides']){
+        if(state[key]) row[key]+=event[key].filter(id=>!state[key].includes(id)).length;
+        state[key]=event[key];
+      }
+      for(const slug of Object.keys(state.errors)) if(!event.queue.includes(slug)) delete state.errors[slug];
+      break;
+    case 'rules': state.rules=event;state.rulesAt=now;break;
+  }
+}
+
+export function report(state,now) {
+  const midnight=Math.floor(now/day)*day;
+  const monday=midnight-((new Date(now).getUTCDay()+6)%7)*day;
+  const sum=(end,key)=>Array.from({length:7},(_,i)=>state.days[date(end-(i+1)*day)]?.[key]||0).reduce((a,b)=>a+b,0);
+  const week={from:date(monday-7*day),to:date(monday-day),partial:state.start>monday-7*day,
+    previous:state.start>monday-14*day?null:sum(monday-7*day,'views')};
+  for(const k of ['views','asks','misses','translated','reports','guides','neurons','unknown']) week[k]=sum(monday,k);
+  const kb=audit(directory,[...records,...vol18.playerRecords.map(r=>({...r,date:vol18.publishedAt.slice(0,10)}))],now);
+  return {start:state.start,cron:state.cron,rulesAt:state.rulesAt,rules:state.rules,errors:state.errors,
+    failures:state.failures,reason:state.reason,today:state.days[date(now)]??{},week,kb};
+}
+
+export class ArchiveMonitor {
+  constructor(ctx){this.ctx=ctx;}
+  async fetch(request){
+    const event=request.method==='POST'?await request.json():null;
+    return this.ctx.blockConcurrencyWhile(async()=>{
+      const now=Date.now();
+      const state=await this.ctx.storage.get('metrics')??{start:now,days:{},failures:0,errors:{}};
+      const reports=Object.keys(archive.metadata),guides=archive.guideIds;
+      if(!state.reports || event?.type==='cron' || !event)
+        update(state,{type:'inventory',reports,guides,queue:archive.queue.map(i=>i.slug)},now);
+      if(event) update(state,event,now);
+      await this.ctx.storage.put('metrics',state);
+      return event?new Response(null,{status:204}):json(report(state,now));
+    });
+  }
+}
+
+export async function checkRules(env) {
+  const changes=[],unavailable=[];
+  for(const rule of archive.rules){
+    try {
+      const url=new URL(rule.source);
+      if(url.origin!=='https://balancedbydaylight.com')throw Error();
+      const r=await fetch(url,{signal:AbortSignal.timeout(7500),redirect:'error'});
+      if(!r.ok)throw Error();
+      const version=Number((await r.json()).Version);
+      if(!version)throw Error();
+      if(version!==Number(rule.version))changes.push(rule.name+' ('+rule.version+' → '+version+')');
+    }catch{unavailable.push(rule.name);}
+  }
+  await track(env,{type:'rules',changes,unavailable});
+}

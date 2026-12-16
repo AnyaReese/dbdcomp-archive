@@ -1,3 +1,4 @@
+import {prioritize, stale, stamp} from './freshness.mjs';
 import directory from './directory.json' with { type: 'json' };
 import knowledge from './vol-18.json' with { type: 'json' };
 import players from './player-records.json' with { type: 'json' };
@@ -13,10 +14,10 @@ export function matches(text, alias) {
 const records = [
   ...knowledge.playerRecords.map(record => ({ date: knowledge.publishedAt.slice(0, 10), ...record })),
   ...players,
-  ...directory.teams.flatMap(({ team, sourceUrl, players }) => players.map(({ handle, position }) => ({
+  ...directory.teams.flatMap(({ team, sourceUrl, players, verifiedOn }) => players.map(({ handle, position }) => ({
     handle, team, sourceUrl, sourceTitle: 'DBD Comp · ' + team,
     event: ['DBD Comp roster snapshot', position].filter(Boolean).join(' · '),
-    date: directory.collectedOn,
+    date: directory.collectedOn, verifiedOn,
   }))),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -55,14 +56,16 @@ export function playerTeams(question) {
   });
   if (rosterQuery && !context && !volume && !year && !/season x|s10|历史|history/.test(query)) {
     const snapshots = selected.filter(r => r.event.startsWith('DBD Comp roster snapshot'));
-    if (snapshots.length) return snapshots.map(toRecord);
+    const fresh = snapshots.filter(r=>!stale(stamp(r)));
+    if (fresh.length) return fresh.map(toRecord);
+    if (snapshots.length && selected.every(r=>stale(stamp(r))) && prioritize(selected)[0].event.startsWith('DBD Comp roster snapshot')) return snapshots.map(toRecord);
   }
-  return selected.map(toRecord);
+  return prioritize(selected).map(toRecord);
 }
 
-function toRecord({ handle, team, event, match, date, role, section, sourceUrl, sourceTitle, note }) {
+function toRecord({ verifiedOn, handle, team, event, match, date, role, section, sourceUrl, sourceTitle, note }) {
   return {
-    handle, team, event, match, date, role, absent: note?.includes('缺席') || undefined,
+    handle, team, event, match, date, verifiedOn, stale: stale(verifiedOn || date), role, absent: note?.includes('缺席') || undefined,
     source: {
       title: sourceTitle ?? 'DBDCOMP Vol. 18',
       section: knowledge.sections.find(({ id }) => id === section)?.en,

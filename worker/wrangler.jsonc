@@ -5,8 +5,8 @@
   "workers_dev": true,
   "ai": { "binding": "AI" },
   "triggers": { "crons": ["17 */2 * * *"] },
-  "durable_objects": { "bindings": [{ "name": "TRANSLATIONS", "class_name": "TranslationQueue" }, { "name": "VIEWS", "class_name": "ArchiveViews" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArchiveViews"] }, { "tag": "v2", "new_sqlite_classes": ["TranslationQueue"] }],
+  "durable_objects": { "bindings": [{ "name": "MONITOR", "class_name": "ArchiveMonitor" }, { "name": "TRANSLATIONS", "class_name": "TranslationQueue" }, { "name": "VIEWS", "class_name": "ArchiveViews" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArchiveViews"] }, { "tag": "v2", "new_sqlite_classes": ["TranslationQueue"] }, { "tag": "v3", "new_sqlite_classes": ["ArchiveMonitor"] }],
   "ratelimits": [
     { "name": "VIEW_LIMITER", "namespace_id": "1802", "simple": { "limit": 60, "period": 60 } },
     {

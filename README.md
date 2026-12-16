@@ -13,6 +13,8 @@
 | 检查比赛配装 | 在[赛事平衡](https://anyareese.me/dbdcomp-archive/balance/)选择赛事和杀手，查看地图、技能、配件、祭品和禁用组合。 |
 | 找教学和比赛录像 | 在[社区专栏](https://anyareese.me/dbdcomp-archive/guides/)按作者、主题和日期筛选。视频支持站内播放和切换分 P，图文链接到原帖。 |
 
+[数据来源与署名](#数据来源与署名) · [维护与部署](#检查与部署)
+
 ## 系统架构
 
 [![DBDCOMP 系统架构。简报经 GitHub Actions 和 Astro 发布到 GitHub Pages，问答由 Cloudflare Worker 检索资料，定时翻译生成私有草稿。](docs/architecture.png)](docs/architecture.png)
@@ -76,11 +78,12 @@ node scripts/translation-draft.mjs run vol-20
 npm run build
 node scripts/check-vol-18-retrieval.mjs
 node scripts/check-translations.mjs
+node scripts/check-monitor.mjs
 node scripts/check-balance.mjs
 npm run preview
 ```
 
-检索检查会先生成 Worker 所需的索引，需在翻译检查之前运行。赛事平衡检查目前需单独执行。
+检索检查会先生成 Worker 所需的索引，需在翻译检查之前运行。监控、资料时效与赛事平衡检查也会在部署前运行。
 
 推送到 `main` 会触发[部署工作流](.github/workflows/deploy.yml)。普通推送只构建和部署。如需同时检查 B 站，在 GitHub Actions 手动运行时勾选 `sync`。部署后分别查看 `deploy` 和 `deploy-worker` 的结果。
 
@@ -99,8 +102,21 @@ npm run preview
 
 </details>
 
-## 来源与署名
+## 数据来源与署名
 
-- 简报由 B 站账号[奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260/dynamic)发布，本站经授权整理。各期作者及记者署名见原文。社区内容版权归各自创作者所有。
-- 赛事规则参考 [Balanced by Daylight](https://balancedbydaylight.com/)，具体比赛以主办方最新公告为准。[DBD Toolbox](https://dbdtoolbox.wiki/perk-ranking/) 的 NightLight 评级反映社区对局表现，不能据此判断赛事是否允许携带某项技能。
-- 队伍资料参考 [DBD Comp](https://dbdcomp.com/teams) 和各期报道。历史记录只说明对应日期和场次的情况。更多资料见[来源与署名](https://anyareese.me/dbdcomp-archive/#sources)。
+本站经授权整理简报，保留原文、动态链接和每期署名。社区作品的版权归各自创作者所有。下表按用途区分自动同步、人工整理和核对线索。
+
+| 内容 | 主要来源 | 收录方式与限制 |
+| --- | --- | --- |
+| 中文简报、图片与署名 | [奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260/dynamic) · [B 站文章合集](https://www.bilibili.com/read/readlist/rl1059902) | 定时检查新文章。已收录内容如有更正，需要重新导入。 |
+| 英文简报与译名 | 作者团队提供的 7 份英文 Match Brief、[站内术语表](src/data/knowledge/reference.json)及各期中文原文 | 英文稿用于核对术语和写法。新机器译稿单独存放，发布时注明翻译状态。 |
+| 社区专栏 | [深海藻球](https://space.bilibili.com/18794056) · [kakanon-o](https://space.bilibili.com/3493119649647095) · [冬不拉和狗](https://space.bilibili.com/8746295) | [人工选材](src/data/creator-picks.ts)，视频使用 B 站播放器，图文链接到原帖。 |
+| 队伍、选手与赛程 | [DBD Comp 队伍目录](https://dbdcomp.com/teams) · [赛事目录快照](src/data/knowledge/directory.json) · [Comp DBD Wiki](https://compdbd.fyi/Organizations/DBDLeague) | 目录采集日期与比赛日期分开记录。历史阵容、外援、国家队出场不等同于现役归属。 |
+| 比赛结果与禁选 | [简报赛果索引](src/data/knowledge/matches.json) · [Challonge 赛表](https://challonge.com/zh_CN/Season11_IridescentPlayoffs) · [比赛录像示例](https://www.bilibili.com/video/BV1RPsc6dEmi/) | 对照简报原段落、赛表和录像说明。由禁选顺序推断的结果会注明依据。 |
+| 赛事规则与图标 | [Balanced by Daylight](https://balancedbydaylight.com/) · [本地规则版本与来源](public/balance-data/catalog.json) · [社区杯规则](https://cdn.battlefy.com/dead-by-daylight-community-cups/official-rules.pdf) | 配装检查按选中的本地规则版本运行。社区杯规则仅用于相关说明，具体比赛以主办方公告为准。 |
+| 角色、技能、地图、道具与效果 | [官方角色](https://deadbydaylight.com/game/characters/) · [章节](https://deadbydaylight.com/game/chapters/) · [迷雾笔记](https://dbdwiki.com/) · [DBD API](https://dbd.tricky.lol/) · [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg/) · [Steam 社区别称参考](https://steamcommunity.com/sharedfiles/filedetails/?id=2818694241) | 中英文名称和效果按快照整理，角色别称另行映射。游戏更新可能早于本站更新。 |
+| 社区评级 | [DBD Toolbox](https://dbdtoolbox.wiki/perk-ranking/) 整理的 NightLight 数据 · [评级快照](src/data/perk-ratings.json) | 反映社区对局样本，不能据此判断赛事是否允许携带某项技能。 |
+
+**赛事跟踪线索**包括 DBDLeague 的 [YouTube](https://www.youtube.com/channel/UCK-Pz9EPp0IQe2HpKoXJS1w)、[Twitch](https://www.twitch.tv/DBDLeague)、[X 公告](https://x.com/DBDLeague/status/1936463004595360238)及 [COMPDBD 频道](https://www.youtube.com/channel/UCeXz2zqDLHIWA0hEgP0qCtw)。这些频道没有全量自动抓取。Instagram、Discord 等平台的材料需另行核对公开出处，参见[资料收录说明](src/data/knowledge/README.md)。
+
+Cloudflare Workers AI 用于辅助问答和翻译。核对事实时请优先查看回答附带的出处和日期。发现错误可[提交更正](https://github.com/AnyaReese/dbdcomp-archive/issues/new)，请附公开链接，勿上传私人聊天记录或未公开资料。

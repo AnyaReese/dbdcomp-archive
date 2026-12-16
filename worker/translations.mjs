@@ -1,3 +1,4 @@
+import {track,meteredAI} from './monitor.mjs';
 import archive from './issue.generated.json' with {type:'json'};
 import {signedBody} from './auth.mjs';
 import {translateBatch} from '../scripts/report-translation.mjs';
@@ -47,7 +48,7 @@ async function version(issue) {
 }
 
 export class TranslationQueue {
-  constructor(ctx,env) {this.store=ctx.storage;this.ai=env.AI;}
+  constructor(ctx,env) {this.store=ctx.storage;this.env=env;this.ai=meteredAI(env);}
   async fetch(request) {
     const {action,model,slug}=await request.json();
     if(action==='read') return reply(await this.store.get('draft:'+slug) ?? {status:'pending'});
@@ -78,7 +79,10 @@ export class TranslationQueue {
               progress.pending.splice(0,1,ids.slice(0,mid),ids.slice(mid));
             }
             await this.store.put(key,progress);
-            return reply({status:'retry',batch:ids,reason:error instanceof SyntaxError?'format':/^(Missing|Changed|Check)/.test(error.message)?error.message:'provider'},503);
+            const reason=error instanceof SyntaxError?'返回格式错误':error.message==='AI timeout'?'模型超时':
+              /^(Missing|Changed|Check)/.test(error.message)?error.message.slice(0,90):'模型服务异常';
+            await track(this.env,{type:'draft',slug:issue.slug,error:reason});
+            return reply({status:'retry',batch:ids,reason},503);
           }
           await this.store.put(key,progress);
         }
@@ -86,6 +90,7 @@ export class TranslationQueue {
         const read=id=>progress.done[id]??lines[id];
         const draft=layout.map(entry=>Array.isArray(entry)?entry.map(read):read(entry));
         await this.store.put('draft:'+issue.slug,{version:key,slug:issue.slug,title:read(0),draft,model,status:'ready'});
+        await track(this.env,{type:'draft',slug:issue.slug});
         await this.store.delete(key);
         return reply({status:'ready',slug:issue.slug});
       }

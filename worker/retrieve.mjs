@@ -1,3 +1,4 @@
+import {stale} from '../src/data/knowledge/freshness.mjs';
 import results from '../src/data/knowledge/matches.json' with { type: 'json' };
 import knowledge from '../src/data/knowledge/vol-18.json' with { type: 'json' };
 import directory from '../src/data/knowledge/directory.json' with { type: 'json' };
@@ -62,6 +63,9 @@ export function retrieve(question) {
     if (score < 3) continue;
     if (/加入|转会|join|signed/.test(query) && /公告|宣布/.test(doc.text)) add(id, 2);
   }
+  if(!volume && /现在|当前|现役|目前|最新|如今|近期|currently|current|now|latest|today|roster|阵容|效力|所属/.test(query)){
+    for(const [id,score] of scores) if(stale(archive.metadata[archive.documents[id].slug].date)) scores.set(id,score*0.35);
+  }
   const best = [...scores].sort((a, b) => b[1] - a[1])[0];
   if (!best || best[1] < 3 && !volume) return;
   return { ...archive.documents[best[0]], score: best[1] };
@@ -81,7 +85,7 @@ export function schedule(question) {
   const terms = query.split(' ').filter(t => t.length >= 2 && !ignored.has(t) &&
     fixtures.some(x => matches(normalize(x.title + ' ' + x.org.name), t)));
   if (!terms.length) return;
-  const hits = fixtures.filter(f => Date.parse(f.utc) > Date.now() &&
+  const hits = fixtures.filter(f => !stale(f.org.verifiedOn || directory.collectedOn) && Date.parse(f.utc) > Date.now() &&
     terms.every(t => matches(normalize(f.title + ' ' + f.org.name), t)));
   if (!hits.length) return;
   return {
