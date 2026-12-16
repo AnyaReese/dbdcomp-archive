@@ -1,4 +1,5 @@
-import {track,meteredAI} from './monitor.mjs';
+import {pool} from './pool.mjs';
+import {track} from './monitor.mjs';
 import archive from './issue.generated.json' with {type:'json'};
 import {signedBody} from './auth.mjs';
 import {translateBatch} from '../scripts/report-translation.mjs';
@@ -48,7 +49,7 @@ async function version(issue) {
 }
 
 export class TranslationQueue {
-  constructor(ctx,env) {this.store=ctx.storage;this.env=env;this.ai=meteredAI(env);}
+  constructor(ctx,env) {this.store=ctx.storage;this.env=env;this.ai=pool(env,'translate');}
   async fetch(request) {
     const {action,model,slug}=await request.json();
     if(action==='read') return reply(await this.store.get('draft:'+slug) ?? {status:'pending'});
@@ -70,7 +71,12 @@ export class TranslationQueue {
           const ids=progress.pending[0];
           await this.store.put('budget',{day,used:used+1});
           try {
-            const translated=await translateBatch(this.ai,model,ids.map(id=>lines[id]));
+            const ai={run:async (...args)=>{
+              const result=await this.ai.run(...args);
+              progress.models=[...new Set([...(progress.models||[]),result.model||model])];
+              return result;
+            }};
+            const translated=await translateBatch(ai,model,ids.map(id=>lines[id]));
             ids.forEach((id,i)=>progress.done[id]=translated[i]);
             progress.pending.shift();
           } catch(error) {
@@ -89,7 +95,7 @@ export class TranslationQueue {
         if(progress.pending.length) return reply({status:'partial'});
         const read=id=>progress.done[id]??lines[id];
         const draft=layout.map(entry=>Array.isArray(entry)?entry.map(read):read(entry));
-        await this.store.put('draft:'+issue.slug,{version:key,slug:issue.slug,title:read(0),draft,model,status:'ready'});
+        await this.store.put('draft:'+issue.slug,{version:key,slug:issue.slug,title:read(0),draft,model:progress.models?.join(', ')||model,status:'ready'});
         await track(this.env,{type:'draft',slug:issue.slug});
         await this.store.delete(key);
         return reply({status:'ready',slug:issue.slug});

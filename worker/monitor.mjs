@@ -1,3 +1,4 @@
+import {reserve} from './budget.mjs';
 import {workflowData} from './github.mjs';
 import archive from './issue.generated.json' with {type:'json'};
 import directory from '../src/data/knowledge/directory.json' with {type:'json'};
@@ -37,7 +38,7 @@ export async function readMonitor(request,env) {
     if(result.ok) data.total=(await result.json()).total;
   } catch { /* Other checks remain available during a counter outage. */ }
   try { data.github=await workflowData(); }
-  catch(error){ data.githubError=/^GitHub HTTP [0-9]+$/.test(error.message)?error.message:'unavailable'; }
+  catch(error){ data.githubError=/^GitHub HTTP [0-9]+$/.test(error.message)?error.message:(error.name+' '+error.message.slice(0,90)); }
   return json(data);
 }
 
@@ -67,6 +68,7 @@ export function update(state,event,now) {
   const row=state.days[today]??={views:0,asks:0,misses:0,translated:0,reports:0,guides:0,neurons:0,unknown:0};
   for(const key of Object.keys(state.days)) if(key<date(now-28*day)) delete state.days[key];
   switch(event.type) {
+    case 'route': row[event.name]=(row[event.name]||0)+1;break;
     case 'view': row.views++;break;
     case 'ask': row.asks++; if(event.miss) row.misses++; break;
     case 'ai':
@@ -98,17 +100,24 @@ export function report(state,now) {
     previous:state.start>monday-14*day?null:sum(monday-7*day,'views')};
   for(const k of ['views','asks','misses','translated','reports','guides','neurons','unknown']) week[k]=sum(monday,k);
   const kb=audit(directory,[...records,...vol18.playerRecords.map(r=>({...r,date:vol18.publishedAt.slice(0,10)}))],now);
-  return {start:state.start,cron:state.cron,rulesAt:state.rulesAt,rules:state.rules,errors:state.errors,
+  return {pool:state.pool,start:state.start,cron:state.cron,rulesAt:state.rulesAt,rules:state.rules,errors:state.errors,
     failures:state.failures,reason:state.reason,today:state.days[date(now)]??{},days:state.days,week,kb};
 }
 
 export class ArchiveMonitor {
-  constructor(ctx){this.ctx=ctx;}
+  constructor(ctx,env){this.ctx=ctx;this.env=env;}
   async fetch(request){
     const event=request.method==='POST'?await request.json():null;
     return this.ctx.blockConcurrencyWhile(async()=>{
       const now=Date.now();
       const state=await this.ctx.storage.get('metrics')??{start:now,days:{},failures:0,errors:{}};
+      if(new URL(request.url).pathname==='/reserve'){
+        const tier=event.tier;
+        const limit=tier==='free'?Number(this.env.GEMINI_DAILY_CALLS??40):Number(this.env.PAID_MONTHLY_CENTS??0);
+        if(!['paid','free'].includes(tier)||!reserve(state,now,tier,limit))return new Response(null,{status:429});
+        await this.ctx.storage.put('metrics',state);
+        return new Response(null,{status:204});
+      }
       const reports=Object.keys(archive.metadata),guides=archive.guideIds;
       if(!state.reports || event?.type==='cron' || !event)
         update(state,{type:'inventory',reports,guides,queue:archive.queue.map(i=>i.slug)},now);
@@ -125,7 +134,7 @@ export async function checkRules(env) {
     try {
       const url=new URL(rule.source);
       if(url.origin!=='https://balancedbydaylight.com')throw Error();
-      const r=await fetch(url,{signal:AbortSignal.timeout(7500),redirect:'error'});
+      const r=await fetch(url,{signal:AbortSignal.timeout(7500),redirect:'manual'});
       if(!r.ok)throw Error();
       const version=Number((await r.json()).Version);
       if(!version)throw Error();

@@ -3,7 +3,7 @@ const base='https://api.github.com/repos/AnyaReese/dbdcomp-archive/actions/';
 const runs='workflows/deploy.yml/runs?branch=main&per_page=30';
 async function read(path) {
   const r=await fetch(base+path,{headers:{'User-Agent':'DBDCOMP-Health','Accept':'application/vnd.github+json'},
-    redirect:'error',signal:AbortSignal.timeout(6000),cf:{cacheTtl:120,cacheEverything:true}});
+    redirect:'manual',signal:AbortSignal.timeout(6000),cf:{cacheTtl:120,cacheEverything:true}});
   if(!r.ok) throw Error('GitHub HTTP '+r.status);
   return r.json();
 }
