@@ -1,3 +1,5 @@
+import {draftRequest, runQueue} from './translations.mjs';
+export {TranslationQueue} from './translations.mjs';
 export {ArchiveViews} from './views.mjs';
 import {recordView} from './views.mjs';
 import { extract } from './extract.mjs';
@@ -38,8 +40,12 @@ async function readQuestion(request) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runQueue(env, model));
+  },
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/api/translations') return draftRequest(request, env, model);
     if (pathname === '/api/views') return recordView(request, env);
     if (pathname === '/health' && request.method === 'GET') return Response.json({ status: 'ok' });
     if (pathname === '/api/extract') return extract(request, env, model);

@@ -4,8 +4,9 @@
   "compatibility_date": "2026-11-27",
   "workers_dev": true,
   "ai": { "binding": "AI" },
-  "durable_objects": { "bindings": [{ "name": "VIEWS", "class_name": "ArchiveViews" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArchiveViews"] }],
+  "triggers": { "crons": ["17 */2 * * *"] },
+  "durable_objects": { "bindings": [{ "name": "TRANSLATIONS", "class_name": "TranslationQueue" }, { "name": "VIEWS", "class_name": "ArchiveViews" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArchiveViews"] }, { "tag": "v2", "new_sqlite_classes": ["TranslationQueue"] }],
   "ratelimits": [
     { "name": "VIEW_LIMITER", "namespace_id": "1802", "simple": { "limit": 60, "period": 60 } },
     {
