@@ -45,6 +45,7 @@ export function playerAnswer(question) {
   const caveat=rating?(zh?'仅凭这些记录无法判断选手的整体水平。':'That evidence alone can’t establish the player’s overall skill.'):'';
   const source=doc?sourceFor(doc.index,doc.slug):{title:r.sourceTitle??'DBDCOMP Vol. 18',url:r.sourceUrl??knowledge.sourceUrl,date:recordDate};
   const identity=example&&!rating?(zh?`${r.handle} 是《黎明杀机》竞技选手。`:`${r.handle} is a competitive Dead by Daylight player.`):national||intro;
+  if(!zh&&r.sourceTitle)source.title=r.sourceTitle;
   return {kind:'archive',answer:[rating&&example?example:identity,!rating&&example,caveat].filter(Boolean).join(zh?'':' '),sources:[source]};
 }
 

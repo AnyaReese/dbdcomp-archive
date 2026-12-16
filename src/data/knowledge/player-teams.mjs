@@ -77,7 +77,7 @@ function toRecord({ verifiedOn, handle, team, event, match, date, role, section,
 // Resolve only a complete handle. Leave event-specific and compound questions to retrieval.
 export function playerQuestion(question) {
   const q=normalize(question);
-  const identity=q.match(/^(?:who (?:is|was|s)|whos) (.+)$|^(.+?)\s*是谁$|^谁是\s*(.+)$/);
+  const identity=q.match(/^(?:(?:who|what)(?: the (?:hell|fuck)| tf)? (?:is|was|s)|whos|whats|wtf (?:is|was|s)|tell me about|introduce) (.+)$|^(.+?)\s*是谁$|^谁是\s*(.+)$/);
   const rating=q.match(/^(?:is|was) (.+?) (?:really |that |a )?(?:bad|good|strong|weak|washed|terrible)(?: player| at dbd)?$|^how (?:good|bad) (?:is|was) (.+)$|^(.+?)\s*(?:厉害吗|强吗|菜吗|很菜吗|是不是很菜|水平怎么样|打得怎么样)$|^怎么评价\s*(.+)$/);
   const name=(identity||rating)?.slice(1).find(Boolean)?.trim();
   if(!name)return;

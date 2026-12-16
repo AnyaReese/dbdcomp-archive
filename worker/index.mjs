@@ -113,6 +113,12 @@ export default {
         if(plan.intent!=='other')await labels?.write({intent:plan.intent});
       }
     }
+    // A model-recognized identity question needs the same sourced profile as a direct lookup.
+    if(plan.intent==='identity'&&plan.players.length===1&&!/\b(?:vol|vs|against|20\d\d)\b|第\d+期|对阵/i.test(question)){
+      const name=plan.players[0];
+      const identity=playerAnswer(/\p{Script=Han}/u.test(question)?name+'是谁':'Who is '+name);
+      if(identity)return answerResponse(identity);
+    }
     const requiresEvidence = rosters !== null || needsArchiveEvidence(question) || plan.players.length>0 || ['organizer','identity'].includes(plan.intent);
     const evidence = !requiresEvidence && isGeneralDbdQuestion(question) ? null : retrieve(question,plan);
     if (requiresEvidence && !evidence) return answerResponse({ answer: null, sources: [] });

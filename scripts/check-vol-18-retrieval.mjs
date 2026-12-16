@@ -153,3 +153,10 @@ assert.equal((await classify(vague,understand(vague),{...envIntent,AI:{run:async
 assert.equal((await (await ask('Who is V1?',envIntent)).json()).answer.startsWith('V1 is a competitive'),true);
 assert.equal(calls.length,2);
 console.log('Intent classification, grounded retrieval and published English passages passed');
+for(const question of ['wtf is v1','who tf is V1?','what the hell is V1','whos v1','tell me about V1']){
+  const reply=await (await ask(question)).json();
+  assert.match(reply.answer,/^V1 is a competitive Dead by Daylight player/);
+  assert.doesNotMatch(reply.answer+reply.sources[0].title,/\p{Script=Han}|DBDR/u);
+}
+const informal=await (await ask('Can you put a name to V1?',{...envIntent,AI:{run:async()=>({response:'identity'})}})).json();
+assert.match(informal.answer,/^V1 is a competitive/);
