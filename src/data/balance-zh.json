@@ -1,0 +1,1716 @@
+{
+  "killers": {
+    "The Trapper": "设陷者",
+    "The Wraith": "幽灵",
+    "The Hillbilly": "农场主",
+    "The Nurse": "护士",
+    "The Shape": "迈克尔·迈尔斯",
+    "The Hag": "妖巫",
+    "The Doctor": "医生",
+    "The Huntress": "女猎手",
+    "The Cannibal": "食人魔",
+    "The Nightmare": "梦魇",
+    "The Pig": "门徒",
+    "The Clown": "小丑",
+    "The Spirit": "怨灵",
+    "The Legion": "军团",
+    "The Plague": "瘟疫",
+    "The Ghost Face": "鬼面",
+    "The Demogorgon": "魔王",
+    "The Oni": "鬼武士",
+    "The Deathslinger": "死亡枪手",
+    "The Executioner": "处刑者",
+    "The Blight": "枯萎者",
+    "The Twins": "连体婴",
+    "The Trickster": "骗术师",
+    "The Nemesis": "追击者",
+    "The Cenobite": "地狱修士",
+    "The Artist": "艺术家",
+    "The Onryo": "贞子",
+    "The Dredge": "影魔",
+    "The Mastermind": "操纵者",
+    "The Knight": "恶骑士",
+    "The Skull Merchant": "白骨商人",
+    "The Singularity": "奇点",
+    "The Xenomorph": "异形",
+    "The Good Guy": "好孩子",
+    "The Unknown": "未知恶物",
+    "The Lich": "巫妖",
+    "The Dark Lord": "黑暗之主",
+    "The Houndmaster": "训犬师",
+    "The Ghoul": "食尸鬼",
+    "The Animatronic": "电子玩偶",
+    "The Krasue": "克拉苏",
+    "The First": "一号",
+    "The Slasher": "杀人魔",
+    "The Judgment": "审判者",
+    "The Terrifier": "断魂小丑"
+  },
+  "perks": {
+    "Ace in the Hole": {
+      "zh": "锦囊妙计",
+      "owner": "埃斯·维斯孔蒂",
+      "alias": ""
+    },
+    "Adrenaline": {
+      "zh": "肾上腺素",
+      "owner": "梅格·托马斯",
+      "alias": ""
+    },
+    "Aftercare": {
+      "zh": "劫后余生",
+      "owner": "杰夫·约翰森",
+      "alias": ""
+    },
+    "Alert": {
+      "zh": "警戒",
+      "owner": "凤敏",
+      "alias": ""
+    },
+    "Any Means Necessary": {
+      "zh": "不惜一切",
+      "owner": "木村唯",
+      "alias": ""
+    },
+    "Appraisal": {
+      "zh": "明察秋毫",
+      "owner": "伊洛迪·拉科托",
+      "alias": ""
+    },
+    "Autodidact": {
+      "zh": "自学成才",
+      "owner": "亚当·弗朗西斯",
+      "alias": ""
+    },
+    "Background Player": {
+      "zh": "幕后玩家",
+      "owner": "雷纳托·利拉",
+      "alias": ""
+    },
+    "Balanced Landing": {
+      "zh": "平稳着陆",
+      "owner": "妮娅·卡尔森",
+      "alias": ""
+    },
+    "Better than New": {
+      "zh": "焕然一新",
+      "owner": "蕾贝卡·钱伯斯",
+      "alias": ""
+    },
+    "Bite the Bullet": {
+      "zh": "咬紧牙关",
+      "owner": "里昂·S·肯尼迪",
+      "alias": ""
+    },
+    "Blast Mine": {
+      "zh": "爆炸地雷",
+      "owner": "吉儿·瓦伦丁",
+      "alias": ""
+    },
+    "Blood Pact": {
+      "zh": "鲜血契约",
+      "owner": "谢丽尔·梅森",
+      "alias": ""
+    },
+    "Blood Rush": {
+      "zh": "浴血冲刺",
+      "owner": "雷纳托·利拉",
+      "alias": ""
+    },
+    "Boil Over": {
+      "zh": "脱缰野马",
+      "owner": "凯特·登森",
+      "alias": ""
+    },
+    "Bond": {
+      "zh": "携手合作",
+      "owner": "德怀特·费菲尔德",
+      "alias": ""
+    },
+    "Boon: Circle of Healing": {
+      "zh": "恩赐：治疗之环",
+      "owner": "米凯拉·里德",
+      "alias": ""
+    },
+    "Boon: Dark Theory": {
+      "zh": "恩赐：黑暗理论",
+      "owner": "浅川阳一",
+      "alias": ""
+    },
+    "Boon: Exponential": {
+      "zh": "恩赐：指数增长",
+      "owner": "约拿·瓦斯克斯",
+      "alias": ""
+    },
+    "Boon: Shadow Step": {
+      "zh": "恩赐：暗影步",
+      "owner": "米凯拉·里德",
+      "alias": ""
+    },
+    "Borrowed Time": {
+      "zh": "时不我待",
+      "owner": "威廉·“比尔”·奥弗贝克",
+      "alias": ""
+    },
+    "Botany Knowledge": {
+      "zh": "精研百草",
+      "owner": "克劳黛特·莫莱",
+      "alias": ""
+    },
+    "Breakdown": {
+      "zh": "分崩离析",
+      "owner": "杰夫·约翰森",
+      "alias": ""
+    },
+    "Breakout": {
+      "zh": "挣脱激励",
+      "owner": "木村唯",
+      "alias": ""
+    },
+    "Buckle Up": {
+      "zh": "未雨绸缪",
+      "owner": "阿什利·J·威廉姆斯",
+      "alias": ""
+    },
+    "Built to Last": {
+      "zh": "经久耐用",
+      "owner": "菲利克斯·里奇特",
+      "alias": ""
+    },
+    "Calm Spirit": {
+      "zh": "安抚生灵",
+      "owner": "杰克·朴",
+      "alias": ""
+    },
+    "Chemical Trap": {
+      "zh": "化学陷阱",
+      "owner": "艾伦·雷普莉",
+      "alias": ""
+    },
+    "Clairvoyance": {
+      "zh": "千里眼",
+      "owner": "米凯拉·里德",
+      "alias": ""
+    },
+    "Corrective Action": {
+      "zh": "矫正措施",
+      "owner": "约拿·瓦斯克斯",
+      "alias": ""
+    },
+    "Counterforce": {
+      "zh": "反制之力",
+      "owner": "吉儿·瓦伦丁",
+      "alias": ""
+    },
+    "Cut Loose": {
+      "zh": "当机立断",
+      "owner": "塔丽塔·利拉",
+      "alias": ""
+    },
+    "Dance with Me": {
+      "zh": "与我共舞",
+      "owner": "凯特·登森",
+      "alias": ""
+    },
+    "Dark Sense": {
+      "zh": "暗黑感知",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Dead Hard": {
+      "zh": "钢筋铁骨",
+      "owner": "大卫·金",
+      "alias": ""
+    },
+    "Deception": {
+      "zh": "兵不厌诈",
+      "owner": "伊洛迪·拉科托",
+      "alias": ""
+    },
+    "Will to Live": {
+      "zh": "求生意志",
+      "owner": "通用",
+      "alias": "Decisive Strike"
+    },
+    "Deja Vu": {
+      "zh": "似曾相识",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Deliverance": {
+      "zh": "善有善报",
+      "owner": "亚当·弗朗西斯",
+      "alias": ""
+    },
+    "Desperate Measures": {
+      "zh": "绝境对策",
+      "owner": "菲利克斯·里奇特",
+      "alias": ""
+    },
+    "Detective's Hunch": {
+      "zh": "警探直觉",
+      "owner": "泰普警探",
+      "alias": ""
+    },
+    "Distortion": {
+      "zh": "气场失真",
+      "owner": "杰夫·约翰森",
+      "alias": ""
+    },
+    "Diversion": {
+      "zh": "声东击西",
+      "owner": "亚当·弗朗西斯",
+      "alias": ""
+    },
+    "Dramaturgy": {
+      "zh": "即兴表演",
+      "owner": "尼古拉斯·凯奇",
+      "alias": ""
+    },
+    "Empathic Connection": {
+      "zh": "感同身受",
+      "owner": "浅川阳一",
+      "alias": ""
+    },
+    "Empathy": {
+      "zh": "心灵共鸣",
+      "owner": "克劳黛特·莫莱",
+      "alias": ""
+    },
+    "Fast Track": {
+      "zh": "成功捷径",
+      "owner": "李允珍",
+      "alias": ""
+    },
+    "Flashbang": {
+      "zh": "闪光弹",
+      "owner": "里昂·S·肯尼迪",
+      "alias": ""
+    },
+    "Flip-Flop": {
+      "zh": "并行进展",
+      "owner": "阿什利·J·威廉姆斯",
+      "alias": ""
+    },
+    "Fogwise": {
+      "zh": "迷雾慧眼",
+      "owner": "维托里奥·托斯卡诺",
+      "alias": ""
+    },
+    "For the People": {
+      "zh": "舍己为人",
+      "owner": "萨丽娜·卡希尔",
+      "alias": ""
+    },
+    "Friendly Competition": {
+      "zh": "友谊赛",
+      "owner": "塔丽塔·利拉",
+      "alias": ""
+    },
+    "Babysitter": {
+      "zh": "保姆",
+      "owner": "史蒂夫·哈林顿",
+      "alias": ""
+    },
+    "Head On": {
+      "zh": "勇往直前",
+      "owner": "简·罗梅罗",
+      "alias": ""
+    },
+    "Hope": {
+      "zh": "希冀之翼",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Hyperfocus": {
+      "zh": "聚精会神",
+      "owner": "蕾贝卡·钱伯斯",
+      "alias": ""
+    },
+    "Inner Focus": {
+      "zh": "内在专注",
+      "owner": "海蒂·考尔",
+      "alias": ""
+    },
+    "Inner Strength": {
+      "zh": "内心之力",
+      "owner": "南茜·惠勒",
+      "alias": ""
+    },
+    "Iron Will": {
+      "zh": "钢铁意志",
+      "owner": "杰克·朴",
+      "alias": ""
+    },
+    "Kindred": {
+      "zh": "同族",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Camaraderie": {
+      "zh": "同志情谊",
+      "owner": "史蒂夫·哈林顿",
+      "alias": ""
+    },
+    "Leader": {
+      "zh": "领袖群雄",
+      "owner": "德怀特·费菲尔德",
+      "alias": ""
+    },
+    "Left Behind": {
+      "zh": "末日残兵",
+      "owner": "威廉·“比尔”·奥弗贝克",
+      "alias": ""
+    },
+    "Light-Footed": {
+      "zh": "轻盈猫步",
+      "owner": "艾伦·雷普莉",
+      "alias": ""
+    },
+    "Lightweight": {
+      "zh": "轻如鸿毛",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Lithe": {
+      "zh": "轻盈敏捷",
+      "owner": "凤敏",
+      "alias": ""
+    },
+    "Low Profile": {
+      "zh": "低调行事",
+      "owner": "艾达·王",
+      "alias": ""
+    },
+    "Lucky Break": {
+      "zh": "幸运喘息",
+      "owner": "木村唯",
+      "alias": ""
+    },
+    "Lucky Star": {
+      "zh": "幸运星",
+      "owner": "艾伦·雷普莉",
+      "alias": ""
+    },
+    "Made for This": {
+      "zh": "为生而生",
+      "owner": "加布里埃尔·索玛",
+      "alias": ""
+    },
+    "Mettle of Man": {
+      "zh": "人之勇气",
+      "owner": "阿什利·J·威廉姆斯",
+      "alias": ""
+    },
+    "No Mither": {
+      "zh": "不痛不痒",
+      "owner": "大卫·金",
+      "alias": ""
+    },
+    "No One Left Behind": {
+      "zh": "同生共死",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Bound by Obsession": {
+      "zh": "心系彼此",
+      "owner": "通用",
+      "alias": "Object of Obsession"
+    },
+    "Off the Record": {
+      "zh": "非正式调查",
+      "owner": "萨丽娜·卡希尔",
+      "alias": ""
+    },
+    "Open-Handed": {
+      "zh": "稳操胜券",
+      "owner": "埃斯·维斯孔蒂",
+      "alias": ""
+    },
+    "Overcome": {
+      "zh": "克服难关",
+      "owner": "约拿·瓦斯克斯",
+      "alias": ""
+    },
+    "Overzealous": {
+      "zh": "急于求成",
+      "owner": "海蒂·考尔",
+      "alias": ""
+    },
+    "Parental Guidance": {
+      "zh": "亡父警言",
+      "owner": "浅川阳一",
+      "alias": ""
+    },
+    "Pharmacy": {
+      "zh": "药到病除",
+      "owner": "昆汀·史密斯",
+      "alias": ""
+    },
+    "Plot Twist": {
+      "zh": "跌宕剧情",
+      "owner": "尼古拉斯·凯奇",
+      "alias": ""
+    },
+    "Plunderer's Instinct": {
+      "zh": "强盗直觉",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Poised": {
+      "zh": "蓄势待发",
+      "owner": "简·罗梅罗",
+      "alias": ""
+    },
+    "Potential Energy": {
+      "zh": "潜力无限",
+      "owner": "维托里奥·托斯卡诺",
+      "alias": ""
+    },
+    "Power Struggle": {
+      "zh": "强力挣扎",
+      "owner": "伊洛迪·拉科托",
+      "alias": ""
+    },
+    "Premonition": {
+      "zh": "不祥预感",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Prove Thyself": {
+      "zh": "证明自己",
+      "owner": "德怀特·费菲尔德",
+      "alias": ""
+    },
+    "Quick and Quiet": {
+      "zh": "急速静谧",
+      "owner": "梅格·托马斯",
+      "alias": ""
+    },
+    "Quick Gambit": {
+      "zh": "快速策略",
+      "owner": "维托里奥·托斯卡诺",
+      "alias": ""
+    },
+    "Reactive Healing": {
+      "zh": "对策治疗",
+      "owner": "艾达·王",
+      "alias": ""
+    },
+    "Reassurance": {
+      "zh": "定心丸",
+      "owner": "蕾贝卡·钱伯斯",
+      "alias": ""
+    },
+    "Red Herring": {
+      "zh": "转移注意",
+      "owner": "萨丽娜·卡希尔",
+      "alias": ""
+    },
+    "Second Wind": {
+      "zh": "复苏之风",
+      "owner": "史蒂夫·哈林顿",
+      "alias": ""
+    },
+    "Repressed Alliance": {
+      "zh": "压抑同盟",
+      "owner": "谢丽尔·梅森",
+      "alias": ""
+    },
+    "Residual Manifest": {
+      "zh": "余光长存",
+      "owner": "海蒂·考尔",
+      "alias": ""
+    },
+    "Resilience": {
+      "zh": "百折不挠",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Resurgence": {
+      "zh": "东山再起",
+      "owner": "吉儿·瓦伦丁",
+      "alias": ""
+    },
+    "Rookie Spirit": {
+      "zh": "新人精神",
+      "owner": "里昂·S·肯尼迪",
+      "alias": ""
+    },
+    "Saboteur": {
+      "zh": "破坏手",
+      "owner": "杰克·朴",
+      "alias": ""
+    },
+    "Scavenger": {
+      "zh": "清道夫",
+      "owner": "加布里埃尔·索玛",
+      "alias": ""
+    },
+    "Scene Partner": {
+      "zh": "联袂主演",
+      "owner": "尼古拉斯·凯奇",
+      "alias": ""
+    },
+    "Fixated": {
+      "zh": "认定目标",
+      "owner": "南茜·惠勒",
+      "alias": ""
+    },
+    "Self-Care": {
+      "zh": "自我疗愈",
+      "owner": "克劳黛特·莫莱",
+      "alias": ""
+    },
+    "Self-Preservation": {
+      "zh": "自我保护",
+      "owner": "李允珍",
+      "alias": ""
+    },
+    "Better Together": {
+      "zh": "齐心协力",
+      "owner": "南茜·惠勒",
+      "alias": ""
+    },
+    "Slippery Meat": {
+      "zh": "逃之夭夭",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Small Game": {
+      "zh": "狩猎经验",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Smash Hit": {
+      "zh": "轰动演出",
+      "owner": "李允珍",
+      "alias": ""
+    },
+    "Down to the Last": {
+      "zh": "活到最后",
+      "owner": "通用",
+      "alias": "Sole Survivor"
+    },
+    "Solidarity": {
+      "zh": "团结一致",
+      "owner": "简·罗梅罗",
+      "alias": ""
+    },
+    "Soul Guard": {
+      "zh": "灵魂守卫",
+      "owner": "谢丽尔·梅森",
+      "alias": ""
+    },
+    "Spine Chill": {
+      "zh": "毛骨悚然",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Sprint Burst": {
+      "zh": "冲刺爆发",
+      "owner": "梅格·托马斯",
+      "alias": ""
+    },
+    "Stake Out": {
+      "zh": "破案心切",
+      "owner": "泰普警探",
+      "alias": ""
+    },
+    "Streetwise": {
+      "zh": "都市生存",
+      "owner": "妮娅·卡尔森",
+      "alias": ""
+    },
+    "Teamwork: Collective Stealth": {
+      "zh": "团队合作：全体隐蔽",
+      "owner": "雷纳托·利拉",
+      "alias": ""
+    },
+    "Teamwork: Power of Two": {
+      "zh": "团队合作：二人之力",
+      "owner": "塔丽塔·利拉",
+      "alias": ""
+    },
+    "Technician": {
+      "zh": "技术员",
+      "owner": "凤敏",
+      "alias": ""
+    },
+    "Tenacity": {
+      "zh": "永不言弃",
+      "owner": "泰普警探",
+      "alias": ""
+    },
+    "This is Not Happening": {
+      "zh": "难以置信",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Troubleshooter": {
+      "zh": "答疑解惑",
+      "owner": "加布里埃尔·索玛",
+      "alias": ""
+    },
+    "Unbreakable": {
+      "zh": "坚不可摧",
+      "owner": "威廉·“比尔”·奥弗贝克",
+      "alias": ""
+    },
+    "Up the Ante": {
+      "zh": "好运会传染",
+      "owner": "埃斯·维斯孔蒂",
+      "alias": ""
+    },
+    "Urban Evasion": {
+      "zh": "暴走族",
+      "owner": "妮娅·卡尔森",
+      "alias": ""
+    },
+    "Vigil": {
+      "zh": "守夜人",
+      "owner": "昆汀·史密斯",
+      "alias": ""
+    },
+    "Visionary": {
+      "zh": "远见卓识",
+      "owner": "菲利克斯·里奇特",
+      "alias": ""
+    },
+    "Wake Up!": {
+      "zh": "醒醒！",
+      "owner": "昆汀·史密斯",
+      "alias": ""
+    },
+    "We'll Make It": {
+      "zh": "马到功成",
+      "owner": "通用",
+      "alias": ""
+    },
+    "We're Gonna Live Forever": {
+      "zh": "生死与共",
+      "owner": "大卫·金",
+      "alias": ""
+    },
+    "Windows of Opportunity": {
+      "zh": "机遇之窗",
+      "owner": "凯特·登森",
+      "alias": ""
+    },
+    "Wiretap": {
+      "zh": "窃听器",
+      "owner": "艾达·王",
+      "alias": ""
+    },
+    "A Nurse's Calling": {
+      "zh": "护士的呼唤",
+      "owner": "护士",
+      "alias": ""
+    },
+    "Agitation": {
+      "zh": "欣喜若狂",
+      "owner": "设陷者",
+      "alias": ""
+    },
+    "Alien Instinct": {
+      "zh": "异形本能",
+      "owner": "异形",
+      "alias": ""
+    },
+    "Awakened Awareness": {
+      "zh": "感知觉醒",
+      "owner": "操纵者",
+      "alias": ""
+    },
+    "Bamboozle": {
+      "zh": "花言巧语",
+      "owner": "小丑",
+      "alias": ""
+    },
+    "Barbecue & Chili": {
+      "zh": "人肉烧烤",
+      "owner": "食人魔",
+      "alias": "Barbecue & Chilli"
+    },
+    "Beast of Prey": {
+      "zh": "嗜血凶兽",
+      "owner": "女猎手",
+      "alias": ""
+    },
+    "Bitter Murmur": {
+      "zh": "苦涩低语",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Blood Echo": {
+      "zh": "鲜血回响",
+      "owner": "鬼武士",
+      "alias": ""
+    },
+    "Blood Warden": {
+      "zh": "血腥狱长",
+      "owner": "梦魇",
+      "alias": ""
+    },
+    "Bloodhound": {
+      "zh": "血气追踪",
+      "owner": "幽灵",
+      "alias": ""
+    },
+    "Brutal Strength": {
+      "zh": "所向无敌",
+      "owner": "设陷者",
+      "alias": ""
+    },
+    "Call of Brine": {
+      "zh": "盐水召唤",
+      "owner": "贞子",
+      "alias": ""
+    },
+    "Cruel Limits": {
+      "zh": "残酷禁制",
+      "owner": "魔王",
+      "alias": ""
+    },
+    "Corrupt Intervention": {
+      "zh": "腐烂干预",
+      "owner": "瘟疫",
+      "alias": ""
+    },
+    "Coulrophobia": {
+      "zh": "小丑恐惧症",
+      "owner": "小丑",
+      "alias": ""
+    },
+    "Coup de Grace": {
+      "zh": "恩赐解脱",
+      "owner": "连体婴",
+      "alias": ""
+    },
+    "Dark Devotion": {
+      "zh": "黑暗奉献",
+      "owner": "瘟疫",
+      "alias": ""
+    },
+    "Darkness Revealed": {
+      "zh": "黑暗启迪",
+      "owner": "影魔",
+      "alias": ""
+    },
+    "Dead Man's Switch": {
+      "zh": "失效开关",
+      "owner": "死亡枪手",
+      "alias": ""
+    },
+    "No Holds Barred": {
+      "zh": "死锁",
+      "owner": "地狱修士",
+      "alias": "Deadlock"
+    },
+    "Deathbound": {
+      "zh": "死亡羁绊",
+      "owner": "处刑者",
+      "alias": ""
+    },
+    "Deerstalker": {
+      "zh": "猎鹿者",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Discordance": {
+      "zh": "配合失谐",
+      "owner": "军团",
+      "alias": ""
+    },
+    "Dissolution": {
+      "zh": "烟消云散",
+      "owner": "影魔",
+      "alias": ""
+    },
+    "Distressing": {
+      "zh": "恐惧释放",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Dragon's Grip": {
+      "zh": "巨龙之握",
+      "owner": "枯萎者",
+      "alias": ""
+    },
+    "Cull the Weak": {
+      "zh": "优胜劣汰",
+      "owner": "通用",
+      "alias": "Dying Light"
+    },
+    "Enduring": {
+      "zh": "耐力持久",
+      "owner": "农场主",
+      "alias": ""
+    },
+    "Eruption": {
+      "zh": "爆发",
+      "owner": "追击者",
+      "alias": ""
+    },
+    "Mindbreaker": {
+      "zh": "瓦解意志",
+      "owner": "魔王",
+      "alias": ""
+    },
+    "Fire Up": {
+      "zh": "怒火中烧",
+      "owner": "梦魇",
+      "alias": ""
+    },
+    "Forced Hesitation": {
+      "zh": "踟躅不前",
+      "owner": "奇点",
+      "alias": ""
+    },
+    "Forced Penance": {
+      "zh": "强制忏悔",
+      "owner": "处刑者",
+      "alias": ""
+    },
+    "Franklin's Demise": {
+      "zh": "富兰克林之死",
+      "owner": "食人魔",
+      "alias": ""
+    },
+    "Furtive Chase": {
+      "zh": "鬼祟追杀",
+      "owner": "鬼面",
+      "alias": ""
+    },
+    "Game Afoot": {
+      "zh": "好戏开场",
+      "owner": "白骨商人",
+      "alias": ""
+    },
+    "Gearhead": {
+      "zh": "设备发烧友",
+      "owner": "死亡枪手",
+      "alias": ""
+    },
+    "Genetic Limits": {
+      "zh": "基因锁",
+      "owner": "奇点",
+      "alias": ""
+    },
+    "Grim Embrace": {
+      "zh": "冷酷之拥",
+      "owner": "艺术家",
+      "alias": ""
+    },
+    "Hex: Blood Favor": {
+      "zh": "厄咒：鲜血恩惠",
+      "owner": "枯萎者",
+      "alias": "Hex: Blood Favour"
+    },
+    "Hex: Crowd Control": {
+      "zh": "厄咒：群体控制",
+      "owner": "骗术师",
+      "alias": ""
+    },
+    "Hex: Devour Hope": {
+      "zh": "厄咒：吞噬希望",
+      "owner": "妖巫",
+      "alias": ""
+    },
+    "Hex: Face the Darkness": {
+      "zh": "厄咒：直面黑暗",
+      "owner": "恶骑士",
+      "alias": ""
+    },
+    "Hex: Haunted Grounds": {
+      "zh": "厄咒：闹鬼之地",
+      "owner": "怨灵",
+      "alias": "Hex: Haunted Ground"
+    },
+    "Hex: Huntress Lullaby": {
+      "zh": "厄咒：猎手摇篮曲",
+      "owner": "女猎手",
+      "alias": ""
+    },
+    "Hex: No one Escapes Death": {
+      "zh": "厄咒：难逃一死",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Hex: Pentimento": {
+      "zh": "厄咒：余痕",
+      "owner": "艺术家",
+      "alias": ""
+    },
+    "Hex: Fortune's Fool": {
+      "zh": "厄咒：玩物",
+      "owner": "地狱修士",
+      "alias": "Hex: Plaything"
+    },
+    "Hex: Retribution": {
+      "zh": "厄咒：惩戒",
+      "owner": "死亡枪手",
+      "alias": ""
+    },
+    "Hex: Ruin": {
+      "zh": "厄咒：毁灭",
+      "owner": "妖巫",
+      "alias": ""
+    },
+    "Hex: The Third Seal": {
+      "zh": "厄咒：第三封印",
+      "owner": "妖巫",
+      "alias": ""
+    },
+    "Hex: Thrill of the Hunt": {
+      "zh": "厄咒：猎杀戾气",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Hex: Undying": {
+      "zh": "厄咒：不死",
+      "owner": "枯萎者",
+      "alias": ""
+    },
+    "Hoarder": {
+      "zh": "囤积者",
+      "owner": "连体婴",
+      "alias": ""
+    },
+    "Hubris": {
+      "zh": "骄傲自大",
+      "owner": "恶骑士",
+      "alias": ""
+    },
+    "Hysteria": {
+      "zh": "歇斯底里",
+      "owner": "追击者",
+      "alias": ""
+    },
+    "I'm All Ears": {
+      "zh": "洗耳恭听",
+      "owner": "鬼面",
+      "alias": ""
+    },
+    "Infectious Fright": {
+      "zh": "恐惧传染",
+      "owner": "瘟疫",
+      "alias": ""
+    },
+    "Insidious": {
+      "zh": "静止隐身",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Iron Grasp": {
+      "zh": "牢牢紧握",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Iron Maiden": {
+      "zh": "铁处女",
+      "owner": "军团",
+      "alias": ""
+    },
+    "Surge": {
+      "zh": "电涌",
+      "owner": "魔王",
+      "alias": ""
+    },
+    "Knockout": {
+      "zh": "击倒出局",
+      "owner": "食人魔",
+      "alias": ""
+    },
+    "Lethal Pursuer": {
+      "zh": "致命追踪者",
+      "owner": "追击者",
+      "alias": ""
+    },
+    "Leverage": {
+      "zh": "杠杆效应",
+      "owner": "白骨商人",
+      "alias": ""
+    },
+    "Lightborn": {
+      "zh": "光明之眼",
+      "owner": "农场主",
+      "alias": ""
+    },
+    "Machine Learning": {
+      "zh": "机器学习",
+      "owner": "奇点",
+      "alias": ""
+    },
+    "Mad Grit": {
+      "zh": "疯狂勇气",
+      "owner": "军团",
+      "alias": ""
+    },
+    "Make Your Choice": {
+      "zh": "做出你的选择",
+      "owner": "门徒",
+      "alias": ""
+    },
+    "Merciless Storm": {
+      "zh": "无情风暴",
+      "owner": "贞子",
+      "alias": ""
+    },
+    "Monitor and Abuse": {
+      "zh": "行监坐守",
+      "owner": "医生",
+      "alias": ""
+    },
+    "Nemesis": {
+      "zh": "报应",
+      "owner": "鬼武士",
+      "alias": ""
+    },
+    "No Way Out": {
+      "zh": "无路可逃",
+      "owner": "骗术师",
+      "alias": ""
+    },
+    "Nowhere to Hide": {
+      "zh": "无处可藏",
+      "owner": "恶骑士",
+      "alias": ""
+    },
+    "Oppression": {
+      "zh": "切肤之痛",
+      "owner": "连体婴",
+      "alias": ""
+    },
+    "Overcharge": {
+      "zh": "电量超载",
+      "owner": "医生",
+      "alias": ""
+    },
+    "Overwhelming Presence": {
+      "zh": "压迫性气场",
+      "owner": "医生",
+      "alias": ""
+    },
+    "See How They Run": {
+      "zh": "玩弄掌间",
+      "owner": "通用",
+      "alias": "Play With Your Food"
+    },
+    "Pop Goes the Weasel": {
+      "zh": "心惊肉跳",
+      "owner": "小丑",
+      "alias": ""
+    },
+    "Predator": {
+      "zh": "穷追不舍",
+      "owner": "幽灵",
+      "alias": ""
+    },
+    "Rancor": {
+      "zh": "怨气冲天",
+      "owner": "怨灵",
+      "alias": ""
+    },
+    "Rapid Brutality": {
+      "zh": "疾速残暴",
+      "owner": "异形",
+      "alias": ""
+    },
+    "Remember Me": {
+      "zh": "记忆犹新",
+      "owner": "梦魇",
+      "alias": ""
+    },
+    "Keep Them Waiting": {
+      "zh": "留到最后",
+      "owner": "通用",
+      "alias": "Save the Best for Last"
+    },
+    "Scourge Hook: Floods of Rage": {
+      "zh": "天灾钩子：狂怒之潮",
+      "owner": "贞子",
+      "alias": ""
+    },
+    "Scourge Hook: Weeping Wounds": {
+      "zh": "天灾钩子：痛苦礼物",
+      "owner": "地狱修士",
+      "alias": "Scourge Hook: Gift of Pain"
+    },
+    "Scourge Hook: Hangman's Trick": {
+      "zh": "天灾钩子：刽子手的把戏",
+      "owner": "门徒",
+      "alias": ""
+    },
+    "Scourge Hook: Monstrous Shrine": {
+      "zh": "天灾钩子：鬼魔神龛",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Scourge Hook: Pain Resonance": {
+      "zh": "天灾钩子：痛苦共鸣",
+      "owner": "艺术家",
+      "alias": ""
+    },
+    "Septic Touch": {
+      "zh": "感染之触",
+      "owner": "影魔",
+      "alias": ""
+    },
+    "Shadowborn": {
+      "zh": "暗夜之睛",
+      "owner": "幽灵",
+      "alias": ""
+    },
+    "Shattered Hope": {
+      "zh": "粉碎希望",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Sloppy Butcher": {
+      "zh": "辣手屠夫",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Spies from the Shadows": {
+      "zh": "鬼鸦谍影",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Spirit Fury": {
+      "zh": "暴怒怨灵",
+      "owner": "怨灵",
+      "alias": ""
+    },
+    "Starstruck": {
+      "zh": "追星狂",
+      "owner": "骗术师",
+      "alias": ""
+    },
+    "Stridor": {
+      "zh": "喘鸣感知",
+      "owner": "护士",
+      "alias": ""
+    },
+    "Superior Anatomy": {
+      "zh": "超人类体能",
+      "owner": "操纵者",
+      "alias": ""
+    },
+    "Surveillance": {
+      "zh": "了如指掌",
+      "owner": "门徒",
+      "alias": ""
+    },
+    "Terminus": {
+      "zh": "终局战术",
+      "owner": "操纵者",
+      "alias": ""
+    },
+    "Territorial Imperative": {
+      "zh": "领地意识",
+      "owner": "女猎手",
+      "alias": ""
+    },
+    "Thanatophobia": {
+      "zh": "死亡恐惧",
+      "owner": "护士",
+      "alias": ""
+    },
+    "Thrilling Tremors": {
+      "zh": "惊险战栗",
+      "owner": "鬼面",
+      "alias": ""
+    },
+    "THWACK!": {
+      "zh": "哐哐作响",
+      "owner": "白骨商人",
+      "alias": ""
+    },
+    "Tinkerer": {
+      "zh": "工匠",
+      "owner": "农场主",
+      "alias": ""
+    },
+    "Trail of Torment": {
+      "zh": "折磨路径",
+      "owner": "处刑者",
+      "alias": ""
+    },
+    "Ultimate Weapon": {
+      "zh": "终极武器",
+      "owner": "异形",
+      "alias": ""
+    },
+    "Unnerving Presence": {
+      "zh": "恐慌降临",
+      "owner": "设陷者",
+      "alias": ""
+    },
+    "Unrelenting": {
+      "zh": "不屈不挠",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Whispers": {
+      "zh": "恶灵低语",
+      "owner": "通用",
+      "alias": ""
+    },
+    "Zanshin Tactics": {
+      "zh": "残心",
+      "owner": "鬼武士",
+      "alias": ""
+    },
+    "Hex: Two can Play": {
+      "zh": "厄咒：以眼还眼",
+      "owner": "通用",
+      "alias": "Hex: Eye For An Eye"
+    },
+    "Friends 'til the End": {
+      "zh": "一心一意",
+      "owner": "通用",
+      "alias": "One Track Mind"
+    },
+    "Batteries Included": {
+      "zh": "渐入佳境",
+      "owner": "通用",
+      "alias": "Gaining Steam"
+    },
+    "Champion of Light": {
+      "zh": "光明勇士",
+      "owner": "艾伦·韦克",
+      "alias": ""
+    },
+    "Boon: Illumination": {
+      "zh": "恩赐：明亮",
+      "owner": "艾伦·韦克",
+      "alias": ""
+    },
+    "Deadline": {
+      "zh": "交稿日",
+      "owner": "艾伦·韦克",
+      "alias": ""
+    },
+    "Unbound": {
+      "zh": "无束",
+      "owner": "未知恶物",
+      "alias": ""
+    },
+    "Undone": {
+      "zh": "无效",
+      "owner": "未知恶物",
+      "alias": ""
+    },
+    "Unforeseen": {
+      "zh": "无迹",
+      "owner": "未知恶物",
+      "alias": ""
+    },
+    "Invocation: Weaving Spiders": {
+      "zh": "祈祷：织网蜘蛛",
+      "owner": "塞布尔·沃德",
+      "alias": ""
+    },
+    "Strength in Shadows": {
+      "zh": "隐匿之势",
+      "owner": "塞布尔·沃德",
+      "alias": ""
+    },
+    "Wicked": {
+      "zh": "邪祟之力",
+      "owner": "塞布尔·沃德",
+      "alias": ""
+    },
+    "Dark Arrogance": {
+      "zh": "心暗气傲",
+      "owner": "巫妖",
+      "alias": ""
+    },
+    "Languid Touch": {
+      "zh": "倦怠之触",
+      "owner": "巫妖",
+      "alias": ""
+    },
+    "Weave Attunement": {
+      "zh": "编织共鸣",
+      "owner": "巫妖",
+      "alias": ""
+    },
+    "Bardic Inspiration": {
+      "zh": "吟游诗人激励",
+      "owner": "爱丝特里·亚扎尔",
+      "alias": ""
+    },
+    "Mirrored Illusion": {
+      "zh": "镜影幻象",
+      "owner": "爱丝特里·亚扎尔",
+      "alias": ""
+    },
+    "Still Sight": {
+      "zh": "心静眼明",
+      "owner": "爱丝特里·亚扎尔",
+      "alias": ""
+    },
+    "Finesse": {
+      "zh": "矫健身手",
+      "owner": "劳拉·克罗夫特",
+      "alias": ""
+    },
+    "Hardened": {
+      "zh": "求生欲",
+      "owner": "劳拉·克罗夫特",
+      "alias": ""
+    },
+    "Specialist": {
+      "zh": "老本行",
+      "owner": "劳拉·克罗夫特",
+      "alias": ""
+    },
+    "Hex: Wretched Fate": {
+      "zh": "厄咒：悲惨命运",
+      "owner": "黑暗之主",
+      "alias": ""
+    },
+    "Human Greed": {
+      "zh": "人性贪婪",
+      "owner": "黑暗之主",
+      "alias": ""
+    },
+    "Dominance": {
+      "zh": "支配之力",
+      "owner": "黑暗之主",
+      "alias": ""
+    },
+    "Eyes of Belmont": {
+      "zh": "贝尔蒙特之眼",
+      "owner": "拉尔夫·C·贝尔蒙特",
+      "alias": ""
+    },
+    "Exultation": {
+      "zh": "胜利喜悦",
+      "owner": "拉尔夫·C·贝尔蒙特",
+      "alias": ""
+    },
+    "Moment of Glory": {
+      "zh": "荣耀时刻",
+      "owner": "拉尔夫·C·贝尔蒙特",
+      "alias": ""
+    },
+    "All-Shaking Thunder": {
+      "zh": "大发雷霆",
+      "owner": "训犬师",
+      "alias": ""
+    },
+    "No Quarter": {
+      "zh": "毫不留情",
+      "owner": "训犬师",
+      "alias": ""
+    },
+    "Scourge Hook: Jagged Compass": {
+      "zh": "天灾钩子：锯齿罗盘",
+      "owner": "训犬师",
+      "alias": ""
+    },
+    "Clean Break": {
+      "zh": "各自为安",
+      "owner": "托莉·凯恩",
+      "alias": ""
+    },
+    "Invocation: Treacherous Crows": {
+      "zh": "祈祷：险恶乌鸦",
+      "owner": "托莉·凯恩",
+      "alias": ""
+    },
+    "Shoulder the Burden": {
+      "zh": "肩负重担",
+      "owner": "托莉·凯恩",
+      "alias": ""
+    },
+    "Forever Entwined": {
+      "zh": "永恒交织",
+      "owner": "食尸鬼",
+      "alias": ""
+    },
+    "Hex: Nothing but Misery": {
+      "zh": "厄咒：众生皆苦",
+      "owner": "食尸鬼",
+      "alias": ""
+    },
+    "None Are Free": {
+      "zh": "无一幸免",
+      "owner": "食尸鬼",
+      "alias": ""
+    },
+    "Do No Harm": {
+      "zh": "切勿伤害",
+      "owner": "奥蕾拉·罗斯",
+      "alias": ""
+    },
+    "Duty of Care": {
+      "zh": "谨慎责任",
+      "owner": "奥蕾拉·罗斯",
+      "alias": ""
+    },
+    "Rapid Response": {
+      "zh": "快速反应",
+      "owner": "奥蕾拉·罗斯",
+      "alias": ""
+    },
+    "Haywire": {
+      "zh": "设备故障",
+      "owner": "电子玩偶",
+      "alias": ""
+    },
+    "Help Wanted": {
+      "zh": "招聘启事",
+      "owner": "电子玩偶",
+      "alias": ""
+    },
+    "Phantom Fear": {
+      "zh": "幻影恐惧",
+      "owner": "电子玩偶",
+      "alias": ""
+    },
+    "Apocalyptic Ingenuity": {
+      "zh": "末世智谋",
+      "owner": "瑞克·格莱姆斯",
+      "alias": ""
+    },
+    "Come and Get Me!": {
+      "zh": "有胆来战！",
+      "owner": "瑞克·格莱姆斯",
+      "alias": ""
+    },
+    "Teamwork: Toughen Up": {
+      "zh": "团队合作：咬紧牙关",
+      "owner": "瑞克·格莱姆斯",
+      "alias": ""
+    },
+    "Conviction": {
+      "zh": "信念感",
+      "owner": "米琼恩·格莱姆斯",
+      "alias": ""
+    },
+    "Last Stand": {
+      "zh": "背水一战",
+      "owner": "米琼恩·格莱姆斯",
+      "alias": ""
+    },
+    "Teamwork: Throw Down": {
+      "zh": "团队合作：奋力一搏",
+      "owner": "米琼恩·格莱姆斯",
+      "alias": ""
+    },
+    "Hex: Overture of Doom": {
+      "zh": "厄咒：毁灭序曲",
+      "owner": "克拉苏",
+      "alias": ""
+    },
+    "Ravenous": {
+      "zh": "贪食",
+      "owner": "克拉苏",
+      "alias": ""
+    },
+    "Wandering Eye": {
+      "zh": "游荡之眼",
+      "owner": "克拉苏",
+      "alias": ""
+    },
+    "Ghost Notes": {
+      "zh": "鬼音",
+      "owner": "维伊·邦雅淑",
+      "alias": ""
+    },
+    "One-Two-Three-Four!": {
+      "zh": "一二三四！",
+      "owner": "维伊·邦雅淑",
+      "alias": ""
+    },
+    "Road Life": {
+      "zh": "奔波演出",
+      "owner": "维伊·邦雅淑",
+      "alias": ""
+    },
+    "Turn Back the Clock": {
+      "zh": "时光倒流",
+      "owner": "一号",
+      "alias": ""
+    },
+    "Secret Project": {
+      "zh": "秘密项目",
+      "owner": "一号",
+      "alias": ""
+    },
+    "Hex: Hive Mind": {
+      "zh": "厄咒：集体意识",
+      "owner": "一号",
+      "alias": ""
+    },
+    "Bada Bada Boom": {
+      "zh": "小菜一碟",
+      "owner": "达斯汀·亨德森",
+      "alias": ""
+    },
+    "Change of Plan": {
+      "zh": "计划有变",
+      "owner": "达斯汀·亨德森",
+      "alias": ""
+    },
+    "Teamwork: Full Circuit": {
+      "zh": "团队合作：全通路",
+      "owner": "达斯汀·亨德森",
+      "alias": ""
+    },
+    "Extrasensory Perception": {
+      "zh": "超感知觉",
+      "owner": "十一",
+      "alias": ""
+    },
+    "We See You": {
+      "zh": "昭然若揭",
+      "owner": "十一",
+      "alias": ""
+    },
+    "Teamwork: Soft-Spoken": {
+      "zh": "团队合作：轻声细语",
+      "owner": "十一",
+      "alias": ""
+    },
+    "A Place For Us": {
+      "zh": "世外桃源",
+      "owner": "权泰英",
+      "alias": ""
+    },
+    "Five Moves Ahead": {
+      "zh": "深谋远虑",
+      "owner": "权泰英",
+      "alias": ""
+    },
+    "Flow State": {
+      "zh": "心流状态",
+      "owner": "权泰英",
+      "alias": ""
+    },
+    "Rampage": {
+      "zh": "勃然大怒",
+      "owner": "杀人魔",
+      "alias": ""
+    },
+    "Hex: Scared To Death": {
+      "zh": "厄咒：极度恐慌",
+      "owner": "杀人魔",
+      "alias": ""
+    },
+    "Silent Shadow": {
+      "zh": "寂静之影",
+      "owner": "杀人魔",
+      "alias": ""
+    },
+    "Cross Examination": {
+      "zh": "交叉质询",
+      "owner": "谢恩·维格沃斯",
+      "alias": ""
+    },
+    "Lend A Hand": {
+      "zh": "援助之手",
+      "owner": "谢恩·维格沃斯",
+      "alias": ""
+    },
+    "Wide Open Throttle": {
+      "zh": "马力全开",
+      "owner": "谢恩·维格沃斯",
+      "alias": ""
+    },
+    "Celestial Witness": {
+      "zh": "神之明鉴",
+      "owner": "审判者",
+      "alias": ""
+    },
+    "Hex: Under Your Thumb": {
+      "zh": "厄咒：股掌之中",
+      "owner": "审判者",
+      "alias": ""
+    },
+    "Lay Waste": {
+      "zh": "毁于一旦",
+      "owner": "审判者",
+      "alias": ""
+    },
+    "Boon: Steadfast": {
+      "zh": "恩赐：坚守",
+      "owner": "欧若拉·星辰之女",
+      "alias": ""
+    },
+    "Fruits of Your Labor": {
+      "zh": "劳有所得",
+      "owner": "欧若拉·星辰之女",
+      "alias": ""
+    },
+    "Salvation's Cry": {
+      "zh": "救赎呼喊",
+      "owner": "欧若拉·星辰之女",
+      "alias": ""
+    },
+    "Funny Business": {
+      "zh": "恶作剧",
+      "owner": "断魂小丑",
+      "alias": ""
+    },
+    "Kill Spree": {
+      "zh": "大开杀戒",
+      "owner": "断魂小丑",
+      "alias": ""
+    },
+    "Laughingstock": {
+      "zh": "笑料",
+      "owner": "断魂小丑",
+      "alias": ""
+    },
+    "Best Gift Ever": {
+      "zh": "最佳礼物",
+      "owner": "西耶娜·肖",
+      "alias": ""
+    },
+    "Shared Trauma": {
+      "zh": "共同创伤",
+      "owner": "西耶娜·肖",
+      "alias": ""
+    },
+    "Valkyrie's Rage": {
+      "zh": "女武神之怒",
+      "owner": "西耶娜·肖",
+      "alias": ""
+    }
+  },
+  "offerings": {
+    "Bloodied Blueprint": "染血蓝图",
+    "Torn Blueprint": "磨损蓝图",
+    "Annotated Blueprint": "注记蓝图",
+    "Vigo's Blueprint": "威戈的蓝图",
+    "Shroud of Union": "联合裹布",
+    "Vigo's Shroud": "威戈的裹布",
+    "Shroud of Separation": "分离裹布",
+    "Chalk Pouch": "粉笔袋",
+    "Cream Chalk Pouch": "奶油色粉笔灰袋",
+    "Ivory Chalk Pouch": "象牙粉笔袋",
+    "Salt Pouch": "盐袋",
+    "Black Salt Statuette": "黑色盐雕像",
+    "Vigo's Jar of Salty Lips": "威戈的盐渍唇罐",
+    "Petrified Oak": "石化橡木",
+    "Clear Reagent": "清朗试剂",
+    "Faint Reagent": "淡薄试剂",
+    "Hazy Reagent": "朦胧试剂",
+    "Murky Reagent": "浑浊试剂",
+    "Shiny Coin": "闪亮的硬币",
+    "Scratched Coin": "划痕硬币",
+    "Cut Coin": "切分硬币",
+    "Mouldy Oak": "发霉橡木",
+    "Rotten Oak": "腐烂橡木",
+    "Putrid Oak": "朽坏橡木",
+    "Shroud of Vanishing": "消失裹布",
+    "Cypress Memento Mori": "柏木死亡链坠",
+    "Ivory Memento Mori": "象牙死亡链坠",
+    "Ebony Memento Mori": "黑檀死亡链坠"
+  }
+}

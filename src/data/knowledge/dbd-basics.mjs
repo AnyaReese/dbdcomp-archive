@@ -1,4 +1,5 @@
-import { normalize } from './player-teams.mjs';
+import knowledge from './vol-18.json' with { type: 'json' };
+import { matches, normalize } from './player-teams.mjs';
 
 const compDefinition = /^(?:(?:what is|what s|what does|define|explain) )?(?:comp(?:etitive)? (?:dbd|dead by daylight)|(?:dbd|dead by daylight) comp(?:etitive)?)(?: mean| explained)?(?: please)?$/;
 const compDefinitionZh = /^(?:什么是)?(?:竞技黎明杀机|黎明杀机竞技|杀机竞技|杀机比赛|杀机赛事|竞技杀机|杀机 comp|dbd comp|comp dbd)(?:是什么|是啥|什么意思)?$/;
@@ -6,6 +7,41 @@ const compDefinitionZh = /^(?:什么是)?(?:竞技黎明杀机|黎明杀机竞�
 export function basicDbdAnswer(question) {
   const query = normalize(question);
   const isChinese = /\p{Script=Han}/u.test(question);
+  const has = term => matches(query,term);
+  const asksTerms = /是啥|都是啥|是什么|什么意思|啥意思|全称|缩写|what (?:is|are|does|do)|stand for|mean\b/.test(query);
+  const terms = [];
+  if (asksTerms) {
+    for (const team of knowledge.teams) {
+      const alias=team.aliases.find(a=>/^[A-Z0-9]{2,5}$/.test(a)&&has(normalize(a)));
+      if(alias && alias!==team.name)terms.push(alias+' = '+team.name);
+    }
+    if(has('bp'))terms.push(isChinese?'BP = Ban/Pick（禁选），指赛前禁用和选择的环节':'BP = bans and picks, the pre-match selection process');
+  }
+  const source={title:'DBDCOMP Vol. 18',section:'COTF Season 14',url:knowledge.sourceUrl};
+  // Vol. 18 blocks 35–36. The linked VOD description confirms ELY completed the Wraith killer half.
+  const matchQuery=has('xeno') && (has('asc')||has('ascent')) &&
+    /打了什么|前两局|战绩|成绩|(?:什么|啥|哪个|哪位|哪些|哪两[个位种]?)(?:杀手|屠夫|屠)|what did xeno play|first two games|(?:what|which) killers?/.test(query) &&
+    !/\b(?:vol(?:ume)? (?!18\b)|20\d\d|s(?!14\b)\d+)|第\s*(?!18\b)\d+\s*期/.test(query);
+  if(matchQuery){
+    const result=isChinese
+      ? '按 COTF 第 14 赛季半决赛的 BP 顺序推断，Xeno 第一局用的是地狱修士（钉子头），成绩 3s1f。第二局用的是幽灵（叮当），成绩 5s4f。\n\nVol. 18 按顺序列出了这两位杀手和 Xeno 的两局成绩。录像简介也确认，Elysium 打完幽灵这一局的杀手方后弃赛。'
+      : 'The draft order suggests Xeno played The Cenobite (3s1f) first and The Wraith (5s4f) second against Ascent in the COTF Season 14 semifinal. Vol. 18 lists the draft and results in that order. The VOD description confirms Elysium forfeited after its Wraith Killer half.';
+    const vod={title:isChinese?'Ascent 对 Elysium · 录像简介':'Ascent vs Elysium · VOD description',url:'https://www.bilibili.com/video/BV1RPsc6dEmi/'};
+    return {kind:'archive',answer:[result,terms.join(isChinese?'。':'. ')].filter(Boolean).join('\n\n'),sources:[source,vod]};
+  }
+  if(terms.length && !/打了|比赛结果|赢|战绩|比分|为什么|\b(?:who|when|why|score|won|played)\b/.test(query)
+    && /^(?:asc|ely|bp|和|与|及|又是啥|都是啥|是啥|是什么|什么意思|啥意思|全称|缩写|what|is|are|does|do|stand|for|mean|and| )+$/.test(query)){
+    return {kind:'archive',answer:terms.join(isChinese?'。':'. '),sources:[source]};
+  }
+  if (/^(?:what is cross ping|跨区延迟平衡是什么|cross ping 是什么|什么是跨区延迟平衡)$/.test(query)) {
+    return {
+      kind: 'general',
+      answer: isChinese
+        ? '跨区延迟平衡（Cross-Ping）是赛事为减少双方网络延迟差异而设的额外规则。例如，本站收录的 DBDLeague 第 11 赛季规则规定，在指定跨区对局中，幽灵不能携带「爆发」。具体适用赛区和技能限制请查看「赛事平衡」里的赛事备注。'
+        : 'Cross-ping rules compensate for differences in network latency between regions. For example, the archived DBDLeague Season 11 rules ban Eruption on Wraith in certain cross-region matches. Check Tournament balance for the regions and perks covered by each event.',
+      sources: [{title: 'DBDLeague · Season 11', url: 'https://balancedbydaylight.com/BalancingPresets/Autobalance/DBDL.json'}]
+    };
+  }
   if (!compDefinition.test(query) && !compDefinitionZh.test(query)) return null;
   return {
     kind: 'general',

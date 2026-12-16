@@ -1,0 +1,6 @@
+[
+  {"slug":"vol-3","block":15,"event":"World Cup final","aliases":["世界杯决赛","世界杯总决赛","world cup final","world cup grand final"],"teams":["Portugal","Spain"],"winner":"Portugal","score":"4–3"},
+  {"slug":"vol-19","block":7,"event":"AHL winners’ final","aliases":["AHL胜者组决赛","AHL winners final","AHL胜者组总决赛"],"teams":["Elysium","Invictus"],"winner":"Elysium","score":"3–2"},
+  {"slug":"special-53619180","block":6,"event":"DBDR Master Series final","aliases":["大师赛决赛","master series final","masters final"],"teams":["Invictus","X9"],"winner":"Invictus","score":"2–1 BO5"},
+  {"slug":"vol-18","block":67,"event":"Midnight Trials #3","aliases":["midnight trials"],"teams":["Jinx","X9"],"winner":"Jinx","score":"3–2"}
+]

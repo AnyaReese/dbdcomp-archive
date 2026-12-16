@@ -1,0 +1,201 @@
+---
+const {english} = Astro.props;
+const t = (zh:string,en:string)=>english?en:zh;
+---
+<section id="checker">
+  <header><h1>{t('赛事平衡','Tournament balance')}</h1>
+    <a id="rules-source" href="https://balancedbydaylight.com/" target="_blank" rel="noopener noreferrer">Balanced by Daylight ↗</a>
+  </header>
+  <div class="choose">
+    <label>{t('赛事规则','Ruleset')}<select id="profile" disabled></select></label>
+    <label>{t('杀手','Killer')}<button id="killer" type="button" aria-haspopup="dialog" disabled></button></label>
+    <button id="clear">{t('清空配装','Clear builds')}</button>
+  </div>
+  <div id="summary"></div>
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <header><h2 id="map-title"></h2><button aria-label={t('关闭','Close')}>×</button></header>
+    <img alt=""/>
+    <a target="_blank" rel="noopener noreferrer">{t('在 DBD Wiki 查看地图详情','Map details on DBD Wiki')} ↗</a>
+  </dialog>
+  <div id="result" role="status">{t('正在读取规则…','Loading rules…')}</div>
+  <details id="notes"><summary>{t('赛事备注','Tournament notes')}</summary><p></p><details><summary>查看英文原文</summary><pre></pre></details></details>
+  <details id="restrictions"><summary>{t('查看禁用技能与组合','Banned perks and combinations')}</summary><input id="ban-search" type="search" placeholder={t('搜索技能名或所属角色','Search by perk or character')} aria-label={t('搜索禁用技能','Search bans')}/>
+    <div id="ban-list"></div><p id="ban-empty" hidden>{t('没有匹配的禁用项。','No matching bans.')}</p></details>
+  <dialog id="restriction-detail" aria-labelledby="restriction-title"><header><h2 id="restriction-title"></h2><button aria-label={t('关闭','Close')}>×</button></header><div></div></dialog>
+  <div id="builds"></div>
+  <dialog id="perk-dialog" aria-labelledby="perk-title">
+    <div class="picker-body">
+      <header>
+        <h2 id="perk-title"></h2>
+        <button data-close aria-label={t('关闭','Close')}>×</button>
+      </header>
+      <div class="picker-tools">
+        <input type="search" autofocus aria-label={t('搜索技能','Search perks')} placeholder={t('输入中英文技能名、角色或简称','Search perks, characters or aliases')}/>
+        <select data-tier aria-label={t('筛选分级','Filter tier')}></select>
+        <select data-order aria-label={t('排序','Sort')}>
+          <option value="default">{t('默认顺序','Default order')}</option>
+          <option value="tier">{t('按分级','By tier')}</option>
+          <option value="pick">{t('按携带率','By pick rate')}</option>
+        </select>
+        <label><input type="checkbox"/>{t('显示禁用和冲突项','Include restricted choices')}</label>
+        <output aria-live="polite"></output>
+        <button data-remove>{t('卸下','Remove')}</button>
+      </div>
+      <div class="rating-info" hidden>
+        <span></span>
+        <label><input type="checkbox" data-preview/>{t('点选预览','Preview on tap')}</label>
+      </div>
+      <div class="perk-grid"></div>
+      <div class="perk-effect" hidden></div>
+    </div>
+  </dialog>
+  <p class="hint">{t('点击头像切换杀手，选择道具后可搭配配件。× 表示禁用。仅检查已选槽位，跨区规则及特殊条款请对照赛事备注。','× means banned. Only selected slots are checked. Review regional and special conditions in the tournament notes.')}</p>
+  <p class="hint">{t('场景图','Map previews')} · <a href="https://deadbydaylight.wiki.gg/wiki/Realms" target="_blank" rel="noreferrer">Dead by Daylight Wiki</a> · {t('技能、道具、配件和祭品说明','Perk, item, add-on and offering descriptions')} · <a href="https://dbd.tricky.lol/" target="_blank" rel="noreferrer">DBD API</a> / <a href="https://dbdwiki.com/" target="_blank" rel="noreferrer">迷雾笔记</a></p>
+  <p class="hint">{t('技能和祭品的中文名参考','Chinese names from')} <a href="https://dbdwiki.com/" target="_blank" rel="noreferrer">迷雾笔记</a> · {t('规则、头像与图标来源','Rules, portraits and icons from')} <a href="https://balancedbydaylight.com/" target="_blank" rel="noreferrer">Balanced by Daylight</a></p>
+</section>
+<script>
+  import '../scripts/checker.mjs';
+</script>
+<style is:global>
+  #checker{max-width:1480px;margin:auto;padding:24px clamp(18px,5.5vw,88px) 64px}
+  #checker header,#checker .choose,#checker #summary{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  #checker h1{font-size:clamp(30px,3.5vw,46px);margin:0;letter-spacing:-.03em}
+  #checker a,#checker .hint,#checker #summary{font-size:13px;color:#536268;line-height:1.65}
+  #checker .choose{background:var(--ink);color:white;padding:20px;align-items:end;margin-top:20px;border-radius:10px 10px 0 0}
+  #checker label{display:grid;gap:7px;min-width:0;font-weight:600;font-size:13px;flex:1 1 230px}
+  #checker select,#checker button{width:100%;min-width:0;background:white;color:var(--ink);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:5px;height:41px;padding:0 9px;cursor:pointer}
+  #checker button{width:auto;padding-inline:18px;color:white;border-color:#59696e;background:#263337}
+  #checker #summary{background:#e5ecee;padding:12px 20px;gap:6px 14px}
+  #checker #result{border-left:3px solid #387669;background:#e0efea;padding:14px 18px;font-size:15px;line-height:1.65;margin:14px 0;white-space:pre-line}
+  #checker #result.warn{background:#f8e9e6;color:#923127;border-color:var(--red)}
+  #checker details{padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  #checker summary{cursor:pointer;font-weight:600}
+  #checker details p{white-space:pre-line;line-height:1.7;overflow-wrap:anywhere;margin-bottom:4px;color:#47575d}
+  #checker #builds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+  #checker fieldset{min-width:0;margin:0;padding:16px;background:white;border:1px solid var(--line);border-top:3px solid var(--ink)}
+  #checker fieldset:first-child{grid-column:1/-1;border-top-color:var(--red)}
+  #checker h2{font-size:19px;margin:0 0 10px}
+  #checker .slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #checker select:disabled{opacity:.55;cursor:default}
+  #checker .bad{border-color:var(--red);background:#fff1ed;color:#982c22}
+  #checker option{background:white;color:var(--ink)}
+  @media(min-width:950px){#checker fieldset:first-child .slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:760px){#checker #builds{grid-template-columns:1fr}#checker .choose{padding:14px}#checker fieldset{padding:12px}#checker select{font-size:13px}#checker #summary{padding:10px 14px}#checker{padding-top:18px}}
+</style>
+<style is:global>
+  #checker #killer{display:flex;width:100%;align-items:center;gap:10px;background:white;color:var(--ink);text-align:left;padding:0 12px 0 0;overflow:hidden}
+  #checker #killer img{height:41px;width:45px;background:#292a32;object-fit:cover;object-position:50% 30%}
+  #checker #killer span:not(.tier-badge){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  #checker #killer b{font-size:18px}
+  #checker .perk-slot:disabled{opacity:.5;cursor:default}
+  #checker .perk-slot img{flex-shrink:0}
+  #perk-dialog[data-kind=killer] .perk-card img{width:100%;height:108px;object-fit:contain}
+  #perk-dialog[data-kind=killer] .picker-body{height:auto;max-height:84dvh;min-height:min(360px,75dvh)}
+  #perk-dialog:is([data-kind=item],[data-kind=addon],[data-kind=offering]) .picker-body{height:auto;max-height:min(84dvh,760px)}
+  #perk-dialog .picker-tools,#perk-dialog header{flex-shrink:0}
+  #checker button.perk-slot{display:flex;align-items:center;gap:9px;text-align:left;min-width:0;height:auto;min-height:64px;padding:6px 10px;background:#edf2f4;color:#425059;border:1px dashed #b6c5ca;line-height:1.25}
+  #checker .perk-slot span{overflow-wrap:anywhere}
+  #checker .perk-slot b{font-size:23px;font-weight:400;color:#72858c}
+  #checker button.perk-slot:has(img){color:white;background:#24232c;border:1px solid #24232c}
+  #checker button.perk-slot.bad{border:2px solid #c54a39;background:#552626}
+  #checker button.perk-slot:hover{border-color:var(--red)}
+  #checker .perk-slot img{width:48px;height:48px;object-fit:contain}
+  body:has(#checker dialog[open]){overflow:hidden}
+  #perk-dialog{border:0;border-radius:14px;padding:0;width:min(1080px,90vw);max-width:96vw;max-height:92dvh;background:#f7f9fa;color:var(--ink);box-shadow:0 20px 90px #0004}
+  #perk-dialog::backdrop{background:#0b1216ad}
+  #perk-dialog .picker-body{padding:20px;display:flex;flex-direction:column;height:min(80dvh,760px)}
+  #perk-dialog h2{margin:0;font-size:20px}
+  #perk-dialog button[data-close]{font-size:25px;border:0;background:transparent;color:var(--ink);padding:0 10px}
+  #perk-dialog .picker-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 16px}
+  #perk-dialog input[type=search]{font:inherit;font-size:15px;border:1px solid #bbc9cd;border-radius:6px;padding:10px 12px;min-width:0;flex:1 1 250px}
+  #perk-dialog label{display:flex;align-items:center;flex:none;cursor:pointer}
+  #perk-dialog input[type=checkbox]{accent-color:var(--red)}
+  #perk-dialog output{font-size:13px;color:var(--muted)}
+  #perk-dialog button:disabled{opacity:.45;cursor:default}
+  #perk-dialog .perk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));align-content:start;grid-auto-rows:max-content;gap:8px;overflow-y:auto;overscroll-behavior:contain;padding:3px}
+  #perk-dialog .perk-grid p{grid-column:1/-1}
+  #perk-dialog button.perk-card{position:relative;min-height:128px;height:auto;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 5px 12px;background:#22232b;border:2px solid transparent;color:#fff;overflow-wrap:anywhere}
+  #perk-dialog .perk-card>*{flex-shrink:0;max-width:100%}
+  #perk-dialog .perk-card img{width:70px;height:70px;object-fit:contain}
+  #perk-dialog .perk-card small{color:#c1c5d1;line-height:1.25}
+  #perk-dialog .perk-card .perk-owner{margin-top:auto;color:#a5e0d2;padding-top:3px}
+  #perk-dialog .perk-card .perk-owner+small{color:#ffd38e}
+  #perk-dialog .perk-card em{position:absolute;top:3px;right:3px;background:#a4352a;color:white;font:600 11px system-ui;padding:3px 6px;border-radius:4px}
+  #perk-dialog button.perk-card:hover,#perk-dialog button.perk-card[aria-pressed=true]{background:#41334e;border-color:#ea907a}
+  @media(max-width:600px){
+    #perk-dialog .picker-body{padding:12px;height:88dvh}
+    #perk-dialog .perk-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+    #perk-dialog .perk-card img{width:54px;height:54px}
+    #perk-dialog button.perk-card{font-size:12px;min-height:122px}
+    #perk-dialog .picker-tools{gap:8px}#perk-dialog input[type=search]{flex-basis:100%;font-size:16px}
+    #perk-dialog button[data-remove]{margin-left:auto;padding:0 10px;height:34px}
+    #checker button.perk-slot{font-size:13px;padding:5px;gap:4px}
+    #checker .perk-slot img{width:40px;height:40px}
+  }
+</style>
+
+<style is:global>
+  #checker #summary .map-list{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #checker #summary .map-chip{display:flex;gap:9px;align-items:center;max-width:100%;height:auto;padding:4px 10px 4px 4px;text-align:left;background:#fff;color:var(--ink);border:1px solid #c4d0d4;cursor:zoom-in}
+  #checker .map-chip img{width:78px;border-radius:3px;background:#21232b}
+  #checker .map-chip small{display:block;color:#52646c}
+  #map-dialog{border:0;border-radius:12px;width:min(92vw,540px);padding:18px}
+  #map-dialog img{display:block;width:100%;margin:12px 0;background:#22232b}
+  #checker #map-dialog h2{margin:0}
+  #checker #map-dialog button{padding:0 12px;font-size:20px}
+  #perk-dialog .picker-tools select{width:auto;max-width:46%;height:36px;font-size:13px}
+  #perk-dialog [hidden]{display:none!important}
+  #perk-dialog .rating-info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;color:#51616a;font-size:12px;margin:-4px 3px 10px}
+  #perk-dialog .rating-info a{font-size:inherit;text-decoration:underline}
+  #perk-dialog .perk-effect{flex:none;height:min(112px,18dvh);overflow:auto;border-top:1px solid #ccd7db;margin-top:8px;padding:8px 4px 0;font-size:14px;line-height:1.5}
+  #perk-dialog:is([data-kind=item],[data-kind=addon],[data-kind=offering]) .perk-effect{height:auto;min-height:min(76px,14dvh);max-height:20dvh}
+  #perk-dialog .perk-effect strong{display:block;margin-bottom:3px}
+  #perk-dialog .perk-card:has(.tier-badge) em{right:auto;left:3px}
+  #checker .tier-badge{font:700 12px/1.2 system-ui;border-radius:4px;background:#d4e3ea;color:#172529;padding:3px 6px}
+  #perk-dialog .tier-badge{position:absolute;top:4px;right:4px;max-width:75%}
+  #checker .tier-badge[data-grade=S]{background:#ff9988}
+  #checker .tier-badge[data-grade=A]{background:#ffd495}
+  #checker .tier-badge[data-grade=B]{background:#b6e7d4}
+  #checker .tier-badge[data-grade=D]{background:#cdc6df}
+  #perk-dialog .perk-card:focus-visible{outline:3px solid #bf4433;outline-offset:1px}
+  @media(max-width:600px){
+    #perk-dialog .rating-info{font-size:11px}
+    #perk-dialog .picker-tools{gap:5px;margin:6px 0 10px}
+    #perk-dialog .picker-tools select{flex:1 1 45%;max-width:50%}
+    #perk-dialog header,#map-dialog header{flex-wrap:nowrap;gap:6px}
+    #perk-dialog h2,#map-dialog h2{font-size:16px;line-height:1.35}
+    #perk-dialog .picker-tools output{margin-left:auto}
+    #perk-dialog .picker-tools button[data-remove]{margin-left:4px}
+    #perk-dialog .picker-tools label{font-size:12px}
+    #perk-dialog .perk-card:has(.tier-badge) img{margin-top:12px}
+    #perk-dialog .perk-effect{font-size:13px}
+  }
+</style>
+
+<style is:global>
+  #notes pre{font:inherit;white-space:pre-wrap;line-height:1.6}
+  #checker #notes details{border:0;padding:6px 0}
+  #checker #ban-search{width:100%;margin:14px 0 5px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit}
+  #checker #ban-list details{border:0;padding:9px 0}
+  #ban-list .ban-grid{max-height:min(43vh,420px);overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:6px;margin-top:10px}
+  #ban-list .combos{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
+  #checker #ban-list button:not([hidden]){display:flex;align-items:center;gap:7px;text-align:left;height:auto;padding:6px 8px;background:white;color:var(--ink);border-color:var(--line);font-size:13px;line-height:1.35}
+  #checker #ban-list button:hover,#checker #ban-list button:focus-visible{border-color:var(--red)}
+  #ban-list button>span{display:flex;align-items:center;gap:7px;flex:1;min-width:0;overflow-wrap:anywhere}
+  #ban-list img,#restriction-detail img{width:38px;height:38px;flex:none;background:#272731;border-radius:4px}
+  #ban-list b{color:var(--red)}
+  #restriction-detail{width:min(530px,92vw);max-height:85dvh;border:none;border-radius:12px;padding:18px}
+  #restriction-detail::backdrop{background:#11171999}
+  #checker #restriction-detail button{background:none;color:var(--ink);border:0;font-size:24px;padding:0 8px}
+  #restriction-detail article{display:flex;gap:12px;padding:15px 0 0;margin-top:12px;border-top:1px solid var(--line)}
+  #restriction-detail img{width:64px;height:64px}
+  #restriction-detail small{display:block;color:var(--muted);margin-top:3px}
+  #restriction-detail p{font-size:14px;line-height:1.65;margin:6px 0;white-space:pre-line}
+  @media(max-width:600px){
+    #ban-list .ban-grid:not(.combos){grid-template-columns:repeat(2,minmax(0,1fr))}
+    #ban-list .combos button{flex-wrap:wrap}
+    #ban-list .combos button>span{flex-basis:38%}
+    #ban-list img{width:30px;height:30px}
+    #checker #ban-list button:not([hidden]){font-size:12px;padding:5px}
+  }
+</style>

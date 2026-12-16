@@ -1,0 +1,1993 @@
+{
+  "source": "https://dbdtoolbox.wiki/perk-ranking/",
+  "period": "24 Nov – 14 Dec",
+  "updated": "2026-12-14",
+  "perks": {
+    "Ace in the Hole": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 222,
+      "zh": "从箱子里获取道具时： ·获得非凡级或更低稀有度的附加品。 ·100%几率获得罕见或更低稀有度附加品。 成功逃脱时，可以保留附加品。",
+      "en": "Whenever you loot an item from a Chest, it will have: A Visceral or lower rarity add-on. 100% chance for an Uncommon or lower rarity add-on. When you escape, you keep your add-ons."
+    },
+    "Adrenaline": {
+      "tier": "B",
+      "pick": 7.7,
+      "games": 4284,
+      "zh": "当所有发电机修理完成后，如果在濒死或受伤状态下，可以立刻治疗。随后，无视疲劳状态： ·你将获得50%急速状态，持续4秒。 ·你将获得疲劳状态，持续40秒。",
+      "en": "When all Generators are completed, if you are downed or injured, heal instantly. Then, ignoring Exhausted: You gain 50% Haste for 4s. You gain Exhausted for 40s."
+    },
+    "Aftercare": {
+      "tier": "A",
+      "pick": 0.3,
+      "games": 174,
+      "zh": "你与至多3名逃生者在以下情况下可以看到彼此气场： ·被你从钩子上解救或从钩子上解救你。 ·被你治疗完成或对你治疗完成。 此效果持续到你被钩住为止。",
+      "en": "You and up to 3 Survivors see each other's Auras whenever: You unhook them, or they unhook you. You finish healing them, or they finish healing you. This effect lasts until you are hooked."
+    },
+    "Alert": {
+      "tier": "C",
+      "pick": 2.2,
+      "games": 1206,
+      "zh": "当杀手破坏木板、可破坏墙壁或发电机时： · 你会听见声音提示。 · 你能看到该杀手气场，持续5秒。",
+      "en": "Whenever the Killer breaks a Pallet or Breakable Wall, or damages a Generator: You hear a sound cue. You see their Aura for 5s."
+    },
+    "Any Means Necessary": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 741,
+      "zh": "在扔下的木板旁，长按E3秒可以重置木板。 你能看到扔下木板的气场。",
+      "en": "While next to a Dropped Pallet, use Activatable Button1 for 3s to reset it. You see the Auras of Dropped Pallets."
+    },
+    "Appraisal": {
+      "tier": "B",
+      "pick": 0.7,
+      "games": 404,
+      "zh": "对局开始时，你获得4层印记。 消耗1层印记可以翻找一个空箱子，每个箱子至多2次。 你翻找箱子的速度加快80%。",
+      "en": "When the trial starts, you earn 4 Tokens. Spend 1 Token to rummage an empty Chest, up to 2 times per Chest. You rummage Chests 80% faster."
+    },
+    "Autodidact": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 735,
+      "zh": "对局开始时，你拥有0层印记，至多5层，治疗时普通检定成功获得的进度减少15%。 不使用医疗箱治疗时： ·每次普通检定成功，获得1层印记。 ·每次普通检定成功，每层印记给予你15%额外进度。 ·你无法触发完美检定。",
+      "en": "You start the trial with 0 Tokens, up to 5, and your good basic healing Skill Checks give 15% less progress. While healing another Survivor without a Med-Kit: Whenever you hit a basic Skill Check, you earn 1 token. Whenever you hit a basic Skill Check, for each Token, you gain 15% more progress. You cannot get great basic Skill Checks."
+    },
+    "Background Player": {
+      "tier": "D",
+      "pick": 3.3,
+      "games": 1828,
+      "zh": "当杀手捡起其他逃生者时，在接下来的10秒内，如果你开始奔跑： ·获得50%急速状态，持续5秒。 ·受到疲劳状态影响，持续20秒。",
+      "en": "Whenever the Killer picks-up another Survivor, for the next 10s, when you start running: Gain 50% Haste for 5s. Gain Exhausted for 20s."
+    },
+    "Balanced Landing": {
+      "tier": "A",
+      "pick": 5,
+      "games": 2771,
+      "zh": "当你从1.2米以上高度坠落时： · 获得50%急速状态，持续3秒。 · 受到疲劳状态影响，持续40秒。 · 硬直时间缩短75%。 · 落地后的呻吟声降低100%。",
+      "en": "Whenever you fall from at least 1.25m: You gain 50% Haste for 3s. You gain Exhausted for 40s. Your stagger is 75% shorter. Your Grunts from falling are 100% quieter."
+    },
+    "Better than New": {
+      "zh": "完成治疗另一名逃生者后，直到该逃生者受到伤害之前： ·该逃生者祝福和净化图腾的速度加快50%。 ·该逃生者治疗的速度加快50%。 ·该逃生者解锁箱子的速度加快50%。",
+      "en": "Whenever you finish healing another Survivor, until they take damage: They bless and cleanse Totems 50% faster. They heal 50% faster. They unlock Chests 50% faster."
+    },
+    "Bite the Bullet": {
+      "tier": "C",
+      "pick": 0.6,
+      "games": 317,
+      "zh": "治疗期间，你与被治疗的逃生者不会发出噪音或痛苦呻吟声。普通检定失败时： ·仅失去1%进度。 ·杀手不会收到提示。",
+      "en": "While healing, you and the healed Survivor make no noises or Grunts of Pain. Whenever you miss a basic Skill Check: You lose only 1% progress. The Killer is not alerted."
+    },
+    "Blast Mine": {
+      "tier": "B",
+      "pick": 4.9,
+      "games": 2741,
+      "zh": "修理发电机进度达到40%后，在发电机旁，按下F可以设置陷阱，有效时间为120秒。在此期间，所有逃生者可以看到该发电机的气场。 当杀手破坏此台发电机时，会发生爆炸，随后： ·杀手会被击晕4秒。 ·附近所有看向爆炸的人将被致盲。",
+      "en": "After repairing 40% of Generators, while next to a Generator, use Activatable Button2 to trap it for 120s. All Survivors see that Generator's Aura for that time. When the Killer damages that Generator, the trap explodes, then: They are stunned for 4s. Everyone nearby looking at the detonation is blinded."
+    },
+    "Blood Pact": {
+      "zh": "当你不是血祭品时： ·当你或血祭品受伤时，你们能看到彼此的气场。 ·每当你完成对血祭品的治疗，或血祭品完成对你的治疗，并且你们相距不超过16米时，你们都会获得7%急速状态。 当你是血祭品时，如果你被钩住，另一名逃生者会成为血祭品。 对局开始时，你成为血祭品的概率较低。",
+      "en": "While you are not the Obsession: While you or the Obsession are injured, you see each other's Auras. Whenever you finish healing the Obsession, or they finish healing you, while within 16m of each other, you both gain 7% Haste. While you are the Obsession, if you are hooked, another Survivor becomes the Obsession. When the trial starts, you are less likely to be the Obsession."
+    },
+    "Blood Rush": {
+      "zh": "直到所有发电机修理完成前，每当你被解救，在接下来的60秒内，在疲劳状态下按E可以立即从疲劳状态恢复。 执行醒目动作后，此技能失效。",
+      "en": "Until all Generators are completed, whenever you are unhooked, for the next 60s, while Exhausted, use Activatable Button1 to lose Exhausted instantly. This is disabled by conspicuous actions."
+    },
+    "Boil Over": {
+      "tier": "D",
+      "pick": 2.4,
+      "games": 1356,
+      "zh": "被杀手搬运时： ·当杀手从1.2米以上高处坠落时，你获得33%当前扭动进度。 ·你的扭动效果增强80%。 ·杀手无法看到16米范围内钩子的气场。",
+      "en": "While carried, you struggle more strongly, hide nearby hook auras and gain wiggle progress when the Killer drops from a height."
+    },
+    "Bond": {
+      "tier": "B",
+      "pick": 7.5,
+      "games": 4188,
+      "zh": "在36米范围内，你可以看到其他逃生者的气场。",
+      "en": "Within 36m, you see other Survivors' Auras."
+    },
+    "Boon: Circle of Healing": {
+      "tier": "B",
+      "pick": 2.1,
+      "games": 1162,
+      "zh": "在图腾旁，按下E可施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。 恩赐图腾有效范围内的逃生者： ·不使用医疗箱治疗时，治疗他人速度加快100%。 ·受伤时，其气场对其他逃生者可见。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: While healing without a Med-Kit, they heal others 100% faster. While injured, other Survivors see their Aura."
+    },
+    "Boon: Dark Theory": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 208,
+      "zh": "在图腾旁，按下E可施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。 恩赐图腾范围内的逃生者获得3%急速状态。此效果将在离开恩赐图腾范围4秒后结束。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range gain 3% Haste. When leaving the range, this ends after 4s."
+    },
+    "Boon: Exponential": {
+      "tier": "B",
+      "pick": 1.8,
+      "games": 1024,
+      "zh": "在图腾旁，按下E可施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。 恩赐图腾范围内的濒死逃生者： ·恢复速度加快100%。 ·可以完全恢复。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Downed Survivors within the Boon's range: Recover 100% faster. Can fully recover."
+    },
+    "Boon: Shadow Step": {
+      "tier": "A",
+      "pick": 2.1,
+      "games": 1187,
+      "zh": "在图腾旁，按下E可施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。恩赐图腾有效范围内的逃生者： ·不会留下血丝划痕。 ·气场对杀手不可见。 此效果将在离开恩赐图腾范围4秒后结束。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: Leave no Scratch Marks. Their Auras cannot be seen by the Killer. When leaving the range, this ends after 4s."
+    },
+    "Borrowed Time": {
+      "tier": "C",
+      "pick": 0.7,
+      "games": 374,
+      "zh": "当你解救一名逃生者时： ·该逃生者的脱钩坚忍状态额外持续10秒。 ·该逃生者的脱钩急速额外持续10秒。",
+      "en": "Whenever you unhook a Survivor: They retain their unhook Endurance for 10s longer. They retain their unhook Haste for 10s longer."
+    },
+    "Botany Knowledge": {
+      "tier": "A",
+      "pick": 5.1,
+      "games": 2810,
+      "zh": "治疗速度加快50%。",
+      "en": "You heal 50% faster."
+    },
+    "Breakdown": {
+      "tier": "C",
+      "pick": 0.3,
+      "games": 152,
+      "zh": "每当你被解救时： ·钩子损坏，将在180秒后修复。 ·你能看到杀手气场，持续6秒。",
+      "en": "Whenever you are unhooked: The Hook breaks, then is repaired after 180s. You see the Killer's Aura for 6s."
+    },
+    "Breakout": {
+      "tier": "D",
+      "pick": 1.9,
+      "games": 1065,
+      "zh": "在被搬运的逃生者附近5米范围内： · 你获得10%急速状态。 · 被搬运的逃生者扭动速度加快25%。",
+      "en": "Within 5m of a carried Survivor: You gain 10% Haste. The carried Survivor wiggles 25% faster."
+    },
+    "Buckle Up": {
+      "zh": "治疗濒死的逃生者时，你们双方都可以看见杀手的气场。 每当你完成对该濒死逃生者的治疗或完全恢复时： ·该逃生者获得50%急速状态，持续5秒。 ·该逃生者不会留下血丝划痕，持续5秒。",
+      "en": "While healing a downed Survivor, you both see the Killer's Aura. Whenever you finish healing a downed Survivor or fully recover: The Survivor gains 50% Haste for 5s. The Survivor leaves no Scratch Marks for 5s."
+    },
+    "Built to Last": {
+      "tier": "B",
+      "pick": 2.9,
+      "games": 1602,
+      "zh": "持有耐久度耗尽的道具，在储物柜中躲藏10秒后，耐久度可恢复99%。 每次以此方式恢复的道具，恢复耐久度就减少33%。",
+      "en": "While holding a depleted item, after hiding in a Locker for 10s, it is recharged to 99%. Each time you recharge an item this way, it recharges 33% fewer Charges."
+    },
+    "Calm Spirit": {
+      "tier": "C",
+      "pick": 1.3,
+      "games": 703,
+      "zh": "你不会惊扰乌鸦或发出尖叫声。 你祝福和净化图腾时、解锁箱子时不会发出声响，并且速度加快25%",
+      "en": "You do not scare Crows or scream. You bless and cleanse Totems, and unlock Chests silently, and 25% faster."
+    },
+    "Chemical Trap": {
+      "tier": "C",
+      "pick": 1.1,
+      "games": 586,
+      "zh": "修理发电机进度达到20%后，在扔下的木板旁，按下F可以设置陷阱，有效时间为60秒。在此期间，所有逃生者可以看到该木板的气场。 当杀手破坏该木板时，会发生爆炸，杀手会受到50%减速状态影响，持续4秒。",
+      "en": "After repairing 20% of Generators, while next to a Dropped Pallet, use Activatable Button2 to trap it for 60s. All Survivors see that Pallet's Aura for that time. When the Killer breaks that Pallet, the trap explodes and they gain 50% Hindered for 4s."
+    },
+    "Clairvoyance": {
+      "tier": "A",
+      "pick": 0.3,
+      "games": 192,
+      "zh": "当你祝福或净化图腾且未持有道具时，按下M2，在至多12秒内，在64米范围内： ·看见箱子的气场。 ·看见出口大门开关的气场。 ·看见发电机的气场。 ·看见地道的气场。 ·看见钩子的气场。",
+      "en": "Whenever you bless or cleanse a Totem, while not holding an item, use Use Item to, for up to 12s and within 64m: See the Auras of Chests. See the Auras of Exit Gate Switches. See the Auras of Generators. See the Aura of the Hatch. See the Auras of Hooks."
+    },
+    "Corrective Action": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 139,
+      "zh": "对局开始时，你获得3层印记，至多5层。 每次当你完成完美检定，你会获得1层印记。 当其他逃生者检定失败时，消耗1层印记： ·可以将检定失败转化为检定成功。 ·该逃生者气场会对你显示6秒。",
+      "en": "When the trial starts, you earn 3 Tokens, up to 5. Whenever you hit a great basic Skill Check, earn 1 Token. Whenever another Survivor misses a basic Skill Check, spend 1 Token: The missed Skill Check becomes a good Skill Check. You see that Survivor's Aura for 6s."
+    },
+    "Counterforce": {
+      "tier": "A",
+      "pick": 0.4,
+      "games": 230,
+      "zh": "对局开始时，你获得1层印记。 每当你净化图腾，获得1层印记。随后，你将能看到距离最远图腾的气场，持续14秒。 每层印记会使你净化图腾的速度加快25%。",
+      "en": "When the trial starts, you earn 1 Token. Whenever you cleanse a Totem, earn 1 Token, then, you see the Aura of the farthest Totem for 14s. For each Token, you cleanse Totems 25% faster."
+    },
+    "Cut Loose": {
+      "zh": "被杀手追逐期间，当你进行中速或快速翻越时： ·6秒内中速和快速翻越不会发出声音， ·在此期间完成中速或快速翻越，会重置计时器。 冷却时间：45秒。",
+      "en": "While chased by the Killer, whenever you medium or fast-vault: For up to 6s, your medium and fast vaults are silent. During that time, whenever you medium or fast-vault, the timer is reset. Cooldown: 45s."
+    },
+    "Dance with Me": {
+      "tier": "C",
+      "pick": 1.4,
+      "games": 769,
+      "zh": "当你快速离开储物柜、中速翻越或快速翻越时，不会留下血丝划痕，持续5秒。冷却时间：15秒。",
+      "en": "Whenever you fast-exit a Locker, medium-vault, or fast-vault, you leave no Scratch Marks for 5s. Cooldown: 15s."
+    },
+    "Dark Sense": {
+      "tier": "B",
+      "pick": 3.3,
+      "games": 1848,
+      "zh": "当对局开始时，或有一台发电机修理完成后，你获得1层印记，至多5层。 当杀手在你附近20米范围内，消耗1层印记。随后，在接下来的15秒内： ·32米范围内木板和窗户的气场对你可见。 ·其他逃生者气场对你可见。 ·杀手气场对你可见。",
+      "en": "When the trial starts, and after a Generator is completed, you earn 1 Token, up to 5. When the Killer gets within 20m of you, spend 1 Token. Then, for the next 15s: You see the Auras of Pallets and Windows within 32m. You see the Auras of other Survivors. You see the Killer's Aura."
+    },
+    "Dead Hard": {
+      "tier": "A",
+      "pick": 19,
+      "games": 10569,
+      "zh": "每当你被救下钩子，在受伤状态下奔跑时，使用E： · 获得坚忍状态，持续0.5秒。 · 受到疲劳状态影响，持续40秒。",
+      "en": "Whenever you are unhooked, while injured and running, use Activatable Button1: You gain Endurance for 0.5s. You gain Exhausted for 40s."
+    },
+    "Deception": {
+      "tier": "C",
+      "pick": 2.4,
+      "games": 1310,
+      "zh": "当你试图快速进入储物柜时： ·你不会进入储物柜。 ·杀手会收到提示。 ·你在接下来的5秒内不会留下血丝划痕。 冷却时间：15秒。",
+      "en": "Whenever you attempt to fast-enter a Locker: You do not enter the Locker. The Killer is alerted. You leave no Pools of Blood for 5s. You leave no Scratch Marks for 5s. Cooldown: 15s."
+    },
+    "Will to Live": {
+      "tier": "S",
+      "pick": 19.1,
+      "games": 10590,
+      "zh": "直到所有发电机修理完成前，每当你被解救，在接下来的60秒内：当杀手捡起你时，每场对局一次，成功完成一次特殊检定： · 击晕杀手4秒。 · 成为血祭品。 此效果在执行醒目动作后失效。对局开始时，你更有可能成为血祭品。",
+      "en": "Until all Generators are completed, whenever you are unhooked, for the next 60s: when the Killer picks you up, once per trial, hit a Special Skill check: Stun the Killer for 4s. Become the Obsession. This is disabled by conspicuous actions. At the start of the trial, you are more likely to be the Obsession."
+    },
+    "Deja Vu": {
+      "tier": "B",
+      "pick": 22.1,
+      "games": 12278,
+      "zh": "你能看到相互距离最近的3台发电机气场，修理速度加快6%。",
+      "en": "You see the Auras of the 3 Generators closest to each other and repair them 6% faster."
+    },
+    "Deliverance": {
+      "tier": "A",
+      "pick": 1.8,
+      "games": 1020,
+      "zh": "每场对局一次，安全解救一名逃生者后，你可以解救自己。当你以此方式解救自己时，你将受到不治状态影响，持续120秒。",
+      "en": "Once per trial, when you safely unhook another Survivor, you can unhook yourself. When you unhook yourself this way, you gain Broken for 120s."
+    },
+    "Desperate Measures": {
+      "tier": "A",
+      "pick": 1.1,
+      "games": 606,
+      "zh": "每名受伤、濒死或被钩住的逃生者会使： ·你的治疗速度加快20%。 ·你的解救速度加快20%。",
+      "en": "For each injured, downed, or hooked Survivor: You heal 20% faster. You unhook 20% faster."
+    },
+    "Detective's Hunch": {
+      "tier": "C",
+      "pick": 0.2,
+      "games": 108,
+      "zh": "每当有发电机修理完成时，持续20秒，在64米范围内： · 你能看见箱子的气场。 · 你能看见发电机的气场。 · 你能看见图腾的气场。",
+      "en": "Whenever a Generator is completed, for 20s, within 64m of you: You see the Auras of Chests. You see the Auras of Generators. You see the Auras of Totems."
+    },
+    "Distortion": {
+      "tier": "A",
+      "pick": 1.7,
+      "games": 948,
+      "zh": "对局开始时和被追逐15秒后，你会获得1层印记，至多2层。 非濒死状态下，每当杀手会看见你的气场时，消耗1层印记。随后，在接下来的12秒内： ·杀手不会看见你的气场。 ·你不会留下血丝划痕。",
+      "en": "When the trial starts, and after being chased for 15s, you earn 1 Token, up to 2. While not downed, whenever the Killer attempts to see your Aura, spend 1 Token. Then, for the next 12s: The Killer cannot see your Aura. You leave no Scratch Marks."
+    },
+    "Diversion": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 334,
+      "zh": "在杀手恐惧范围内躲藏20秒后，蹲伏不动，使用E键可以将石子扔出20米： ·杀手会收到提示。 ·石子会留下血丝划痕。",
+      "en": "After hiding for 20s within the Killer's Terror Radius, while crouched and idle, use Activatable Button1 to throw a pebble 20m away: The Killer is alerted. The pebble leaves Scratch Marks."
+    },
+    "Dramaturgy": {
+      "tier": "A",
+      "pick": 3.1,
+      "games": 1730,
+      "zh": "健康状态下，奔跑时，按下E： ·你获得25%急速状态，持续2秒。 ·你受到疲劳状态影响，持续40秒。 随后，随机发生以下其中一项： ·你获得25%急速状态，持续2秒。 ·你受到危险状态影响，持续12秒。 ·随机获取一件附带随机附加品的道具 ·尖叫但无事发生。 同一效果不会连续发生两次。",
+      "en": "While healthy and running, use Activatable Button1: You gain 25% Haste for 2s. You gain Exhausted for 40s. Then, one happens at random: You gain 25% Haste for 2s. You gain Exposed for 12s. You gain a random rare item with random add-ons. You scream, but nothing happens. The same effect cannot happen twice in a row."
+    },
+    "Empathic Connection": {
+      "tier": "A",
+      "pick": 1,
+      "games": 543,
+      "zh": "你治疗其他逃生者的速度加快40%。 受伤的逃生者能看到你的气场。",
+      "en": "You heal other Survivors 40% faster. Injured Survivors see your Aura."
+    },
+    "Empathy": {
+      "tier": "C",
+      "pick": 2.2,
+      "games": 1233,
+      "zh": "你能看到128米范围内受伤逃生者的气场。",
+      "en": "Within 128m, you see the Auras of injured Survivors."
+    },
+    "Fast Track": {
+      "tier": "B",
+      "pick": 0.7,
+      "games": 401,
+      "zh": "每当解救其他逃生者时，你获得1层印记，至多3层。 修理期间，当你完成完美普通检定时，消耗所有印记。 每层印记会使发电机获得5%进度。",
+      "en": "Whenever you unhook another Survivor, you earn 1 Token, up to 3. While repairing, whenever you hit a great basic Skill Check, spend all Tokens. For each Token spent, the Generator gains 5% permanent progress."
+    },
+    "Flashbang": {
+      "tier": "D",
+      "pick": 2.6,
+      "games": 1433,
+      "zh": "修理发电机进度达到40%后，藏在储物柜中，按下E即可制作一枚闪光弹。 使用闪光弹时： ·附近所有看向爆炸的人将被致盲。 ·杀手会收到提示。",
+      "en": "After repairing 40% of Generators, while hiding in a Locker, use Activatable Button1 to craft a Flashbang. When you use the Flashbang: Everyone nearby looking at the detonation is blinded. The Killer is alerted."
+    },
+    "Flip-Flop": {
+      "tier": "D",
+      "pick": 1.3,
+      "games": 737,
+      "zh": "濒死状态下，当被杀手捡起时，你恢复进度的50%将会增加为扭动进度，至多为扭动进度的50%。",
+      "en": "While downed, whenever the Killer picks you up, 50% of your recovery progress is added to your wiggle progress, up to 50%."
+    },
+    "Fogwise": {
+      "tier": "B",
+      "pick": 1.9,
+      "games": 1064,
+      "zh": "修理期间，每一次完成完美检定时，杀手气场将对你显示6秒。",
+      "en": "While repairing, whenever you hit a great basic Skill Check, you see the Killer's Aura for 6s."
+    },
+    "For the People": {
+      "tier": "C",
+      "pick": 0.9,
+      "games": 488,
+      "zh": "健康状态下，不使用医疗箱治疗其他逃生者时，按E可立即完成治疗： ·你会受伤。 ·你会受到不治状态影响，持续60秒。 ·你会成为血祭品。 对局开始时，你成为血祭品的概率较低。",
+      "en": "While healthy and healing another Survivor without a Med-Kit, use Activatable Button1 to heal them instantly: You take damage. You gain Broken for 60s. You become the Obsession. When the trial starts, you are less likely to be the Obsession."
+    },
+    "Friendly Competition": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 190,
+      "zh": "与至少1名其他逃生者共同修理完成一台发电机后，完成此台发电机的逃生者修理速度加快10%，持续90秒。",
+      "en": "Whenever you finish repairing a Generator with at least 1 other Survivor, Survivors who finished repairing it repair 10% faster for 90s."
+    },
+    "Babysitter": {
+      "tier": "A",
+      "pick": 0.8,
+      "games": 432,
+      "zh": "解救逃生者后： ·该逃生者获得10%急速状态，持续30秒。 ·该逃生者不会留下血泊，持续30秒。 ·该逃生者不会留下血丝划痕，持续30秒。 ·你能看见杀手的气场，持续8秒。",
+      "en": "Whenever you unhook a Survivor: They gain 10% Haste for 30s. They leave no Pools of Blood for 30s. They leave no Scratch Marks for 30s. You see the Killer's Aura for 8s."
+    },
+    "Head On": {
+      "tier": "D",
+      "pick": 4.7,
+      "games": 2583,
+      "zh": "在储物柜躲藏3秒后，如果杀手在附近2.5米范围内，快速离开储物柜会将杀手击晕3秒，随后你将受到疲劳状态影响，持续40秒。",
+      "en": "After hiding in a Locker for 3s, fast-exit to stun the Killer for 3s if they are within 2.5m, then gain Exhausted for 40s."
+    },
+    "Hope": {
+      "tier": "B",
+      "pick": 1.6,
+      "games": 890,
+      "zh": "当所有发电机修理完成后，你将获得5%急速状态。",
+      "en": "When all Generators are completed, you gain 5% Haste."
+    },
+    "Hyperfocus": {
+      "tier": "B",
+      "pick": 8,
+      "games": 4439,
+      "zh": "修理期间，完成完美检定，你会获得1层印记，至多6层。 每层印记会使普通检定： ·出现频率增加4%。 ·检定光标速度增加4%。 ·完成完美检定后获得的进度增加30%。 如果普通检定失败、完成成功检定或停止修理，失去所有印记。",
+      "en": "Whenever you hit a great basic Skill Check, you earn 1 Token, up to 6. For each Token, basic Skill Checks: Appear 4% more often. Spin 4% faster. Whenever you hit a great, give 30% more progress. Whenever you miss a basic Skill Check, hit a good Skill Check, or stop healing or repairing, lose all Tokens."
+    },
+    "Inner Focus": {
+      "tier": "C",
+      "pick": 0.3,
+      "games": 153,
+      "zh": "每次当杀手伤害其他逃生者时，你能看到杀手的气场，持续10秒。 你能看到其他逃生者的血丝划痕。",
+      "en": "Whenever the Killer damages another Survivor, you see the Killer's Aura for 10s. You see other Survivors' Scratch Marks."
+    },
+    "Inner Strength": {
+      "tier": "B",
+      "pick": 2.3,
+      "games": 1258,
+      "zh": "净化图腾时，在受伤且非不治状态下，在储物柜中躲藏8秒后，你将立刻恢复健康。",
+      "en": "Whenever you cleanse a Totem, while injured and not Broken, after hiding in a Locker for 8s, you become healthy instantly."
+    },
+    "Iron Will": {
+      "tier": "B",
+      "pick": 9.6,
+      "games": 5319,
+      "zh": "受伤且非疲劳状态时，你的痛苦呻吟声降低100%。",
+      "en": "While injured and not Exhausted, your Grunts of Pain are 100% quieter."
+    },
+    "Kindred": {
+      "tier": "B",
+      "pick": 5.8,
+      "games": 3214,
+      "zh": "当你被钩住时，所有逃生者能看到彼此气场。如果杀手在你附近16米范围内，所有逃生者能看到杀手气场。 当另一名逃生者被钩住时，你能看到其他逃生者气场。如果杀手在被钩住逃生者附近16米范围内，你能看到杀手气场。",
+      "en": "While you are hooked, all Survivors see each others' Auras. While the Killer is within 16m, all Survivors sees the Killer's Aura. While another Survivor is hooked, you see the Auras of other Survivors. While the Killer is within 16m of the hooked Survivor, you see the Killer's Aura."
+    },
+    "Camaraderie": {
+      "zh": "当你被钩住并且正在挣扎时，如果有逃生者在你附近16米范围内，计时器会暂停34秒。",
+      "en": "While you are struggling on Hook, when another Survivor gets within 16m, the timer is paused for 34s."
+    },
+    "Leader": {
+      "tier": "B",
+      "pick": 1.2,
+      "games": 662,
+      "zh": "在你附近10米范围内，其他逃生者： ·净化图腾速度加快30%。 ·治疗速度加快30%。 ·开启出口大门速度加快30%。 ·破坏钩子速度加快30%。 ·解救逃生者速度加快30%。 ·解锁箱子速度加快30%。 此效果会在其他逃生者离开此范围20秒后结束。",
+      "en": "Within 10m of you, other Survivors: Cleanse Totems 30% faster. Heal 30% faster. Open Exit Gates 30% faster. Sabotage Hooks 30% faster. Unhook Survivors 30% faster. Unlock Chests 30% faster. After they leave your range, this ends after 20s."
+    },
+    "Left Behind": {
+      "tier": "B",
+      "pick": 1.5,
+      "games": 855,
+      "zh": "当所有其他逃生者都死亡时，当你距离地道32米以内时，其气场对你可见。",
+      "en": "When all other Survivors are dead, while within 32m of the Hatch, you see its Aura."
+    },
+    "Light-Footed": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 231,
+      "zh": "健康状态下，奔跑时，杀手不会听到你的脚步声。 每当你进行快速动作时，该技能进入冷却，冷却时间：10秒。",
+      "en": "While healthy and running, your footsteps are silent to the Killer. Whenever you do a fast-action, cooldown: 10s."
+    },
+    "Lightweight": {
+      "tier": "C",
+      "pick": 2.2,
+      "games": 1224,
+      "zh": "你的血丝划痕消失速度加快5秒并且更加分散。",
+      "en": "Your Scratch Marks disappear 5s faster and appear more spread out."
+    },
+    "Lithe": {
+      "tier": "B",
+      "pick": 24.7,
+      "games": 13737,
+      "zh": "当你进行中速或快速翻越时： ·获得50%急速状态，持续3秒。 ·获得疲劳状态，持续40秒。",
+      "en": "Whenever you medium or fast-vault: You gain 50% Haste for 3s. You gain Exhausted for 40s."
+    },
+    "Low Profile": {
+      "zh": "当所有其他逃生者处于濒死或上钩状态时，在90秒内： ·你不会发出痛苦呻吟声。 ·你不会留下血泊。 ·你不会留下血丝划痕。",
+      "en": "When all other Survivors are downed or hooked, for 90s: You make no Grunts of Pain. You leave no Pools of Blood. You leave no Scratch Marks."
+    },
+    "Lucky Break": {
+      "tier": "C",
+      "pick": 1.6,
+      "games": 903,
+      "zh": "受伤状态下，至多60秒： ·你不会留下血泊 ·你不会留下血丝划痕。 每治疗其他逃生者1秒，技能持续时间就延长1秒。",
+      "en": "While injured, for up to 60s: You leave no Pools of Blood. You leave no Scratch Marks. For each second spent healing another Survivor, recharge the duration by 1s."
+    },
+    "Lucky Star": {
+      "zh": "藏于储物柜内时，你不会发出痛苦呻吟声。 当你离开储物柜时，在30秒内： ·你能看到距离最近的发电机气场。 ·你能看到其他逃生者气场。 ·你不会发出痛苦呻吟声。 ·你不会留下血泊。 冷却时间：25秒。",
+      "en": "While hiding in a Locker, you make no Grunts of Pain. Whenever you exit a Locker, for 30s: You see the Aura of the closest Generator. You see the Auras of other Survivors. You make no Grunts of Pain. You leave no Pools of Blood. Cooldown: 25s."
+    },
+    "Made for This": {
+      "tier": "A",
+      "pick": 2.7,
+      "games": 1487,
+      "zh": "受伤状态下，当你完成治疗其他逃生者时，你将获得坚忍状态，持续10秒。 受到深度伤口状态影响时，你将获得3%急速状态。",
+      "en": "While injured, whenever you finish healing another Survivor, you gain Endurance for 10s. While you are running and have Deep Wound, you gain 3% Haste."
+    },
+    "Mettle of Man": {
+      "tier": "D",
+      "pick": 0.7,
+      "games": 387,
+      "zh": "承受3次保护攻击后，受伤状态下，杀手下一次攻击不会使你陷入濒死状态。直到你下次进入濒死状态。 恢复健康后，如果你距离杀手超过16米，杀手将能够看见你的气场。 对局开始时，你更有可能成为血祭品。",
+      "en": "After taking 3 protection hits, while injured and until you go down, the next time you would be downed by the Killer, take no damage instead. When you become healthy, while you are at least 16m from the Killer, they see your Aura. When the trial starts, you are more likely to be the Obsession."
+    },
+    "No Mither": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 191,
+      "zh": "对局开始时，你会受伤，随后： ·受到不治状态影响。 ·不会留下血泊。 ·痛苦呻吟声降低100%。 ·恢复速度加快25%。 ·可以完全恢复。",
+      "en": "When the trial starts, you become injured, then: You gain Broken. Your Grunts of Pain are 100% quieter. You leave no Pools of Blood. You recover 25% faster. You can fully recover."
+    },
+    "No One Left Behind": {
+      "tier": "C",
+      "pick": 0.9,
+      "games": 526,
+      "zh": "当所有发电机完成修理后： ·你治疗其他逃生者的速度加快100%。 ·你解救其他逃生者的速度加快100%。 ·当你解救一名逃生者时，该逃生者获得的急速状态增加10%。 ·你能够看到所有其他逃生者的气场。",
+      "en": "When all Generators are completed: You heal other Survivors 100% faster. You unhook other Survivors 100% faster. Whenever you unhook a Survivor, they gain 10% more Haste. You see the Auras of other Survivors."
+    },
+    "Bound by Obsession": {
+      "tier": "C",
+      "pick": 1.2,
+      "games": 671,
+      "zh": "当你成为血祭品时，每30秒，杀手能看到你的气场4秒。 当杀手看到你的气场时： ·你能看到杀手气场。 ·祝福和净化图腾速度加快10%。 ·治疗速度加快10%。 ·修理速度加快10%。 对局开始时，你更有可能成为血祭品。",
+      "en": "While you are the Obsession, every 30s, the Killer sees your Aura for 4s. While the Killer sees your Aura: You see their Aura. You bless and cleanse Totems 10% faster. You heal 10% faster. You repair 10% faster. When the trial starts, you are more likely to be the Obsession."
+    },
+    "Off the Record": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 706,
+      "zh": "直到所有发电机修理完成前，每当你被解救，在接下来的40秒内： ·你获得坚忍状态。 ·你的痛苦呻吟声降低100%。 ·杀手无法看见你的气场。",
+      "en": "Until all Generators are completed, whenever you are unhooked, for the next 40s: You gain Endurance. Your Grunts of Pain are 100% quieter. The Killer cannot see your Aura."
+    },
+    "Open-Handed": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 348,
+      "zh": "所有逃生者能够看到的气场范围扩大16米。",
+      "en": "All Survivors see Auras that have a range from 16m farther."
+    },
+    "Overcome": {
+      "tier": "B",
+      "pick": 1.7,
+      "games": 949,
+      "zh": "当你受伤时： ·你的速度加成会延长2秒。 ·你会受到疲劳状态影响，持续40秒。",
+      "en": "Whenever you take damage: You retain your speed boost for 2s longer. You gain Exhausted for 40s."
+    },
+    "Overzealous": {
+      "tier": "B",
+      "pick": 0.8,
+      "games": 463,
+      "zh": "每当你祝福或净化图腾，直到你受伤之前，你的修理速度加快10%。如果该图腾是厄咒图腾，此加成翻倍。",
+      "en": "Whenever you bless or cleanse a Totem, until you take damage, you repair 10% faster. If that Totem was a Hex Totem, the effect is doubled."
+    },
+    "Parental Guidance": {
+      "tier": "B",
+      "pick": 0.5,
+      "games": 271,
+      "zh": "每当你击晕杀手，在7秒内： ·你不会发出痛苦呻吟声。 ·你不会留下血泊。 ·不会留下血丝划痕。",
+      "en": "Whenever you stun the Killer, for 7s: You make no Grunts of Pain. You leave no Pools of Blood. You leave no Scratch Marks."
+    },
+    "Pharmacy": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 163,
+      "zh": "每次解锁箱子时，箱内包含一个稀有医疗箱。 你解锁和翻找箱子的速度加快125%。 每个箱子可以翻找1次。 解锁箱子的噪音范围缩小12米。",
+      "en": "Whenever you unlock a Chest, it will contain a rare Med-Kit. You unlock and rummage Chests 125% faster. You can rummage each Chest 1 time. The range at which the Killer hears you unlocking Chests is 12m shorter."
+    },
+    "Plot Twist": {
+      "tier": "S",
+      "pick": 4.8,
+      "games": 2667,
+      "zh": "受伤状态下，在静止蹲伏情况下，按下F无声进入濒死状态。 当以此方式进入濒死状态后，每局生效一次： ·你不会发出痛苦呻吟声。 ·你不会留下血泊。 ·你的恢复速度加快25%。 ·你可以完全恢复。 当以此方式恢复后： ·你获得50%急速状态，持续4秒。 ·你将立即被治愈。 当所有发电机修理完成后，你可以再次使用此技能。",
+      "en": "While injured, crouched and idle, use Activatable Button2 to be downed silently. While downed this way, once per trial: You make no Grunts of Pain. You leave no Pools of Blood. You recover 25% faster. You can fully recover. Whenever you recover this way: You gain 50% Haste for 4s. You are healed instantly. When all Generators are completed, you can use this ability once again."
+    },
+    "Plunderer's Instinct": {
+      "tier": "A",
+      "pick": 1.4,
+      "games": 777,
+      "zh": "你可以看到箱子和道具的气场。 打开箱子的速度加快200%。 开启箱子时，从箱子中获得更高稀有度道具的几率增加50%。",
+      "en": "You see the Aura of Chests and items. You unlock Chests 200% faster. Whenever you unlock a Chest you are 50% more likely to find an Item of higher rarity."
+    },
+    "Poised": {
+      "tier": "C",
+      "pick": 1.2,
+      "games": 657,
+      "zh": "首次开始修理每台发电机时，你会看见杀手的气场，持续8秒。 每当一台发电机修理完成时，你在30秒内不会留下血丝划痕。",
+      "en": "The first time you start repairing each Generator, you see the Killer's Aura for 8s. Whenever a Generator is completed, you leave no Scratch Marks for 30s."
+    },
+    "Potential Energy": {
+      "tier": "D",
+      "pick": 1.4,
+      "games": 791,
+      "zh": "修理期间，按下F获得印记而不是修理进度，至多20层。 当你拥有至少1层印记后，按下F消耗所有印记，每层印记可获得1%进度。 当你受伤时，失去所有印记。",
+      "en": "While repairing, use Activatable Button2 to earn Tokens instead of progress, up to 20 Tokens. While you have at least 1 Token, Activatable Button2 to spend all Tokens and gain 1% progress for each Token spent. Whenever you take damage, lose all Tokens."
+    },
+    "Power Struggle": {
+      "tier": "D",
+      "pick": 1.1,
+      "games": 590,
+      "zh": "被杀手搬运时，当你达到至少15%扭动进度且在直立木板旁边时，你可以扔下木板击晕杀手。 濒死状态下，你能看到直立木板的气场。",
+      "en": "While carried by the Killer, while you have at least 15% wiggle and next to an Upright Pallet, you can drop it to stun the Killer. While downed, you see the Auras of Upright Pallets."
+    },
+    "Premonition": {
+      "tier": "B",
+      "pick": 1.2,
+      "games": 663,
+      "zh": "未被杀手追逐时，在距离杀手32米范围内看向其方向： ·你会收到提示。 ·你会看到杀手气场，持续3秒。 冷却时间：45秒",
+      "en": "While not chased by the Killer, whenever you look in the Killer’s direction within 32m: You are notified. You see the Killer's Aura for 3s. Cooldown: 45s."
+    },
+    "Prove Thyself": {
+      "tier": "C",
+      "pick": 5.4,
+      "games": 3015,
+      "zh": "在你附近4米范围内每有一名逃生者，所有逃生者的修理速度就加快10%。",
+      "en": "For each other Survivor within 4m of you, all Survivors repair 10% faster."
+    },
+    "Quick and Quiet": {
+      "tier": "C",
+      "pick": 3.9,
+      "games": 2180,
+      "zh": "藏入储物柜或翻越时不会发出声响，杀手不会收到提示。冷却时间：15秒。",
+      "en": "You hide in Lockers and vault silently. The Killer is not alerted. Cooldown: 15s."
+    },
+    "Quick Gambit": {
+      "tier": "B",
+      "pick": 1.2,
+      "games": 670,
+      "zh": "被杀手追逐期间： ·你能看到其他逃生者的气场。 ·其他逃生者修理速度加快5%。 当你受伤时，此技能进入冷却，冷却时间：40秒。",
+      "en": "While chased by the Killer: You see the Auras of other Survivors. Other Survivors repair 5% faster. Whenever you take damage, cooldown: 40s."
+    },
+    "Reactive Healing": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 149,
+      "zh": "受伤状态下，如果有另一名逃生者在你附近32米范围内受到伤害，你将获得剩余治疗进度的50%。",
+      "en": "While injured, whenever another Survivor within 32m of you takes damage, you gain 50% missing healing progress."
+    },
+    "Reassurance": {
+      "tier": "B",
+      "pick": 0.7,
+      "games": 398,
+      "zh": "每次被钩住时只能触发一次，在被钩住的逃生者附近6米范围内，按下F即可暂停献祭进度30秒。",
+      "en": "Once per Hook State, while within 6m of a hooked Survivor, use Activatable Button2 to stop the sacrifice progress for 30s."
+    },
+    "Red Herring": {
+      "zh": "修理发电机至少1秒后，你就能看见它的气场。 进入储物柜时，此台发电机会对杀手发出提示。冷却时间：15秒。",
+      "en": "After you repair a Generator for at least 1s, you see its Aura. When you hide in a Locker, the Killer is alerted to the Generator. Cooldown: 15s."
+    },
+    "Second Wind": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 343,
+      "zh": "为逃生者治疗1层健康状态后，非不治状态下，当你被救下钩子时，你将受到不治状态影响。 20秒后，如果处于非濒死状态下，你将立即获得治疗。",
+      "en": "After you heal 1 Survivor, while not Broken, when you are unhooked, you gain Broken. After 20s, if you are not downed, you are instantly healed."
+    },
+    "Repressed Alliance": {
+      "tier": "B",
+      "pick": 0.2,
+      "games": 120,
+      "zh": "修理发电机30秒后，独自修理时，按E可封锁此台发电机15秒。",
+      "en": "After repairing Generators for 30s, while repairing a Generator alone, use Activatable Button1 to block that generator for 15s."
+    },
+    "Residual Manifest": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 326,
+      "zh": "每当你致盲杀手时，杀手会受到障目状态影响，持续30秒。 你可以翻找1次箱子。首次翻找时，一定会获得一个罕见手电筒。",
+      "en": "Whenever you blind the Killer, they gain Blindness for 30s. You can rummage Chests 1 time. The first time you rummage a Chest, it will contain an uncommon Flashlight."
+    },
+    "Resilience": {
+      "tier": "B",
+      "pick": 21.7,
+      "games": 12038,
+      "zh": "受伤状态下： ·祝福和净化图腾速度加快9%。 ·治疗速度加快9%。 ·开启出口大门速度加快9%。 ·修理速度加快9%。 ·破坏钩子速度加快9%。 ·解救逃生者速度加快9%。 ·解锁箱子速度加快9%。 ·翻越速度加快9%。",
+      "en": "While injured: You bless and cleanse Totems 9% faster. You heal 9% faster. You open Exit Gates 9% faster. You repair 9% faster. You sabotage Hooks 9% faster. You unhook Survivors 9% faster. You unlock chests 9% faster. You vault 9% faster."
+    },
+    "Resurgence": {
+      "tier": "A",
+      "pick": 7.8,
+      "games": 4305,
+      "zh": "每当你被救下钩子时，你会获得70%治疗进度。",
+      "en": "Whenever you are unhooked, you gain 70% healing progress."
+    },
+    "Rookie Spirit": {
+      "zh": "普通检定成功3次后，你可以看到回退发电机的气场。",
+      "en": "After you hit 3 basic repair Skill Checks, while a Generator is regressing, you see its Aura."
+    },
+    "Saboteur": {
+      "tier": "D",
+      "pick": 1.8,
+      "games": 1014,
+      "zh": "当另一名逃生者被杀手搬运时，在该逃生者被捡起位置附近56米范围内，你能看到钩子和天灾钩子的气场。 你可以破坏钩子。冷却时间：60秒。",
+      "en": "Within 56m of where another Survivor was picked-up by the Killer and is being carried, you see the Auras of Hooks and Scourge Hooks. You can sabotage Hooks. Cooldown: 60s."
+    },
+    "Scavenger": {
+      "tier": "S",
+      "pick": 1.1,
+      "games": 590,
+      "zh": "修理过程中，如果工具箱为空，完成完美检定，你将获得1层印记。 当你拥有5层印记时，消耗全部印记： ·工具箱立即填满耐久度。 ·你的修理速度减慢50%，持续30秒。 你可以翻找1次箱子。首次翻找时，一定会获得一个罕见工具箱。",
+      "en": "While repairing and while your Toolbox is empty, whenever you hit a great basic Skill Check, you earn 1 Token. When you have 5 Tokens, spend them all: Your Toolbox is recharged instantly. You repair 50% slower for 30s. You can rummage Chests 1 time. The first time you rummage a Chest, it will contain an uncommon Toolbox."
+    },
+    "Scene Partner": {
+      "tier": "C",
+      "pick": 1.4,
+      "games": 760,
+      "zh": "当你在杀手恐惧范围内，每当你看到杀手时： ·发出尖叫声，随后其气场对你显示6秒。 ·你有50%几率再次发出尖叫声。如果再次发出尖叫声，你可以再看到杀手气场2秒。 冷却时间：40秒",
+      "en": "While you are within the Killer's Terror Radius, whenever you look at them: Scream, then see the Killer's Aura for 6s. There is a 50% chance you will scream again. If you do, you see the Killer's Aura for 2s more. Cooldown: 40s."
+    },
+    "Fixated": {
+      "tier": "B",
+      "pick": 2.8,
+      "games": 1547,
+      "zh": "行走时，获得20%急速状态。 你能看见自己的血丝划痕。",
+      "en": "While walking, you gain 20% Haste. You see your own Scratch Marks."
+    },
+    "Self-Care": {
+      "tier": "B",
+      "pick": 3.5,
+      "games": 1917,
+      "zh": "你能以35%的速度治疗自己。",
+      "en": "You can heal yourself, but 65% slower."
+    },
+    "Self-Preservation": {
+      "tier": "S",
+      "pick": 1,
+      "games": 561,
+      "zh": "每当有其他逃生者被钩住时，你获得销声匿迹状态，持续15秒。",
+      "en": "Whenever another Survivor is hooked, you gain Elusive for 15s."
+    },
+    "Better Together": {
+      "tier": "C",
+      "pick": 0.2,
+      "games": 121,
+      "zh": "修理发电机期间： ·其他逃生者能看见该发电机的气场。 ·当杀手击倒逃生者时，你能看到所有逃生者的气场，持续30秒。",
+      "en": "While you are repairing a Generator: Other Survivors see that Generator's Aura. Whenever the Killer downs a Survivor, you see the Auras of all Survivors for 30s."
+    },
+    "Slippery Meat": {
+      "tier": "D",
+      "pick": 0.4,
+      "games": 244,
+      "zh": "其他逃生者解救你的速度加快75%。 每当你被解救，额外获得7%急速状态。",
+      "en": "Other Survivors unhook you 75% faster. Whenever you are unhooked, you gain 7% more Haste."
+    },
+    "Small Game": {
+      "tier": "B",
+      "pick": 1.1,
+      "games": 588,
+      "zh": "在图腾12米范围内时，其气场对你可见。",
+      "en": "Within 12m of a Totem, you see its Aura."
+    },
+    "Smash Hit": {
+      "tier": "C",
+      "pick": 1.8,
+      "games": 982,
+      "zh": "当你用木板击晕杀手时： ·你获得50%急速状态，持续4秒。 ·你受到疲劳状态影响，持续20秒。",
+      "en": "Whenever you Pallet-stun the Killer: You gain 50% Haste for 4s. You gain Exhausted for 20s."
+    },
+    "Down to the Last": {
+      "tier": "S",
+      "pick": 2.3,
+      "games": 1249,
+      "zh": "每当你被钩住或完成修理发电机时，你获得1层印记，至多6层。 每层印记会使其他逃生者打开出口大门速度加快10%。 当你是最后一名逃生者时，如果你至少拥有3层印记： ·可以解锁地道。 ·每层印记会使杀手无法看到你的气场10秒。",
+      "en": "Whenever you are hooked or complete a Generator, you earn 1 Token, up to 6. For each Token, other Survivors open Exit Gates 10% faster. When you are the last Survivor, if you have at least 3 Tokens: You can unlock the Hatch. For each Token, the Killer cannot see your Aura for 10s."
+    },
+    "Solidarity": {
+      "tier": "B",
+      "pick": 0.7,
+      "games": 408,
+      "zh": "受伤状态下，治疗另一名逃生者时，你也会以75%的速度获得治疗进度。",
+      "en": "While injured and healing another Survivor, you also gain healing progress at 75% speed."
+    },
+    "Soul Guard": {
+      "tier": "A",
+      "pick": 1.3,
+      "games": 728,
+      "zh": "受到厄咒诅咒时，你可以完全恢复。 完全恢复时，你获得坚忍状态，持续8秒。冷却时间：30秒。",
+      "en": "While hexed, you can fully recover. Whenever you fully recover, you gain Endurance for 8s. Cooldown: 30s."
+    },
+    "Spine Chill": {
+      "tier": "C",
+      "pick": 1.5,
+      "games": 852,
+      "zh": "40米范围内，当杀手看向你时： ·你会收到声音提示。 ·你无法发出尖叫声，持续12秒。 ·你翻越速度加快10%，持续12秒。 冷却时间：30秒",
+      "en": "Whenever the Killer looks at you within 40m: You are notified. You cannot scream for 12s. You vault 10% faster for 12s. Cooldown: 30s"
+    },
+    "Sprint Burst": {
+      "tier": "B",
+      "pick": 5.3,
+      "games": 2947,
+      "zh": "每当你开始奔跑： · 获得50%急速状态，持续2秒。 · 受到疲劳状态影响，持续40秒。",
+      "en": "Whenever you start running: You gain 50% Haste for 2s. You gain Exhausted for 40s."
+    },
+    "Stake Out": {
+      "tier": "C",
+      "pick": 0.8,
+      "games": 421,
+      "zh": "在杀手附近24米范围内躲藏15秒后，并且在其恐惧范围内，你获得1层印记，至多4层。 当你至少拥有1层印记时，普通检定会被特殊检定替代。 ·特殊检定成功会额外获得4%进度。 特殊检定成功或失败都会失去1层印记。",
+      "en": "After hiding for 15s within 24m of the Killer, while in their Terror Radius, you earn 1 Token, up to 4. While you have at least 1 Token, basic Skill Checks are replaced by special Skill Checks. Special Skill Checks grant +4% more progress. Whenever you hit or miss a special Skill Check, spend 1 Token."
+    },
+    "Streetwise": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 148,
+      "zh": "首次耗尽有耐久度的道具时，你能看到杀手的气场，持续8秒。 从箱子里获得道具时，其耐久度增加80%。",
+      "en": "The first time you deplete an item's Charges, you see the Killer's Aura for 8s. Whenever you loot an item from a Chest, it has 80% more Charges."
+    },
+    "Teamwork: Collective Stealth": {
+      "zh": "当其他逃生者对你完成治疗后，只要你们相距不超过16米，你们两人都不会留下血丝划痕。超过此距离4秒后，此效果结束。",
+      "en": "Whenever another Survivor finishes healing you, while within 16m of each other, you both leave no Scratch Marks. When either of you leaves the range, this ends after 4s."
+    },
+    "Teamwork: Power of Two": {
+      "zh": "完成治疗另一名逃生者后，如果你们相距不超过16米，你们两人都可获得5%急速状态。超过此距离4秒后，此效果结束。",
+      "en": "Whenever you finish healing another Survivor, while you stay within 16m of each other, you both gain 5% Haste. When either of you leaves the range, this ends after 4s."
+    },
+    "Technician": {
+      "tier": "D",
+      "pick": 1.2,
+      "games": 656,
+      "zh": "修理发电机时： ·修理发电机产生的噪音范围缩小16米。 ·普通检定失败时，发电机不会爆炸，而是额外损失2%进度。",
+      "en": "While repairing a Generator: The range of Generator repair noises is 16m shorter. Whenever you miss a basic Skill Check, the Generator does not explode, but loses 2% more progress."
+    },
+    "Tenacity": {
+      "tier": "C",
+      "pick": 1.2,
+      "games": 691,
+      "zh": "濒死状态下： ·你将获得50%急速状态。 ·你可以同时爬行和恢复。 ·你的痛苦呻吟声降低75%。",
+      "en": "While downed: You gain 50% Haste. You can crawl and recover at the same time. Your Grunts of Pain are 75% quieter. The Killer cannot see your Aura."
+    },
+    "This is Not Happening": {
+      "tier": "C",
+      "pick": 0.7,
+      "games": 372,
+      "zh": "普通检定的良好区域扩大200%。",
+      "en": "Good basic Skill Check zones are 200% bigger."
+    },
+    "Troubleshooter": {
+      "tier": "B",
+      "pick": 0.5,
+      "games": 252,
+      "zh": "被杀手追逐期间： ·你能够看到修理进度最高的发电机气场。 ·你扔下木板后，杀手气场对你显示6秒。 当杀手不再追逐，10秒后，此效果结束。",
+      "en": "While chased by the Killer: You see the Aura of the Generator with the most progress. Whenever you drop a Pallet, you see the Killer's Aura for 6s. When the Killer stops chasing you, this ends after 10s."
+    },
+    "Unbreakable": {
+      "tier": "B",
+      "pick": 7.6,
+      "games": 4219,
+      "zh": "每场对局一次，可以从濒死状态完全恢复。 濒死状态下，恢复速度加快35%。",
+      "en": "Once per trial, while downed by the Killer, you can fully recover. While downed, you recover 35% faster."
+    },
+    "Up the Ante": {
+      "zh": "每有一名存活的逃生者，所有逃生者就会获得3%运气加成。 所有逃生者可以尝试解救自己。",
+      "en": "For each other Survivor alive, all Survivors are 3% luckier. All Survivors can attempt to unhook themselves."
+    },
+    "Urban Evasion": {
+      "tier": "C",
+      "pick": 1.9,
+      "games": 1038,
+      "zh": "蹲伏时，获得100%急速状态。",
+      "en": "While crouched, you gain 100% Haste."
+    },
+    "Vigil": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 747,
+      "zh": "你附近16米范围内的所有逃生者从疲劳状态恢复速度加快30%。 此效果在逃生者离开范围15秒后结束。",
+      "en": "All Survivors within 16m of you lose Exhausted 30% faster. This effect ends 15s after they leave your range."
+    },
+    "Visionary": {
+      "zh": "你能看见32米范围内发电机的气场。 每当一台发电机完成修理，此技能进入冷却，冷却时间：16秒。",
+      "en": "Within 32m of you, you see the Auras of Generators. Whenever a Generator is completed, cooldown: 16s."
+    },
+    "Wake Up!": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 333,
+      "zh": "当所有发电机修理完成后： ·你能看到出口大门开关的气场。 ·开启出口大门期间，其他逃生者能看到你的气场。 ·你开启出口大门的速度加快10%，每有一名其他存活的逃生者，开启速度额外加快20%。",
+      "en": "When all Generators are completed: You see the Auras of Exit Gate Switches. While opening an Exit Gate, other Survivors see your Aura. You open Exit Gates 10% faster, and an additional 20% faster for each other Survivor alive."
+    },
+    "We'll Make It": {
+      "tier": "B",
+      "pick": 5.8,
+      "games": 3229,
+      "zh": "解救一名逃生者后，你治疗他人的速度加快100%，持续90秒。",
+      "en": "Whenever you unhook a Survivor, for 90s, you heal other Survivors 100% faster."
+    },
+    "We're Gonna Live Forever": {
+      "tier": "A",
+      "pick": 5.4,
+      "games": 3022,
+      "zh": "治疗濒死逃生者时治疗速度加快100%。 结束治疗濒死逃生者时，被治疗的逃生者获得坚忍状态，持续10秒。冷却时间：30秒。",
+      "en": "You heal downed Survivors 100% faster. Whenever you finish healing a downed Survivor, they gain Endurance for 10s. Cooldown: 30s."
+    },
+    "Windows of Opportunity": {
+      "tier": "D",
+      "pick": 4.2,
+      "games": 2353,
+      "zh": "你可以看到24米范围内窗户的气场。 翻越窗户速度加快10%。 每当你翻越窗户，冷却时间：30秒。",
+      "en": "Reveals nearby windows and boosts vault speed. Vaulting a window triggers a cooldown."
+    },
+    "Wiretap": {
+      "tier": "A",
+      "pick": 1.1,
+      "games": 629,
+      "zh": "修理发电机进度达到40%后，在发电机旁，按下F可以设置陷阱，有效时间为120秒或直到杀手破坏该发电机。在此期间，所有逃生者可以看到该发电机的气场。 当杀手在该发电机附近14米范围内时，所有逃生者可以看到杀手的气场。",
+      "en": "After repairing 40% of Generators, while next to a Generator, use Activatable Button2 to trap it for 120s or until the Killer damages that Generator. All Survivors see that Generator's Aura for that time. While the Killer is within 14m of that Generator, all Survivors see the Killer's Aura."
+    },
+    "A Nurse's Calling": {
+      "tier": "C",
+      "pick": 6.1,
+      "games": 501,
+      "zh": "你可以看见32米范围内正在治疗或被治疗的逃生者气场。",
+      "en": "Within 32m of Survivors who are healing or being healed, you see their Auras."
+    },
+    "Agitation": {
+      "tier": "A",
+      "pick": 4,
+      "games": 327,
+      "zh": "搬运逃生者时： ·你获得18%急速状态。 ·你的恐惧范围增加12米。",
+      "en": "While carrying a Survivor: You gain 18% Haste. Your Terror Radius is 12m larger."
+    },
+    "Alien Instinct": {
+      "zh": "每当你钩住一名逃生者时，距离最远的受伤逃生者： · 受到浑然不觉状态影响，持续60秒。 · 其气场对你显示8秒。",
+      "en": "Whenever you hook a Survivor, the farthest injured Survivor: Gains Oblivious for 60s. You see their Aura for 8s."
+    },
+    "Awakened Awareness": {
+      "zh": "搬运逃生者时，你能看到附近20米范围内其他逃生者的气场。",
+      "en": "While carrying a Survivor, within 20m of you, you see the Auras of other Survivors."
+    },
+    "Bamboozle": {
+      "tier": "C",
+      "pick": 6.7,
+      "games": 550,
+      "zh": "当你翻越一扇窗户后，该窗户将对逃生者封锁16秒。 你的普通翻越速度增加15%。 此效果只能同时封锁1处窗户。",
+      "en": "Whenever you vault a Window, it is blocked for Survivors for 16s. You basic-vault Windows 15% faster. Only 1 Window can be blocked at a time."
+    },
+    "Barbecue & Chili": {
+      "tier": "B",
+      "pick": 11.4,
+      "games": 934,
+      "zh": "每当你钩住一名逃生者时，你能够看到距离该逃生者40米以上所有逃生者的气场，持续5秒。",
+      "en": "Whenever you hook a Survivor, for 5s, you see the Auras of all Survivors who are at least 40m away from the hooked Survivor."
+    },
+    "Beast of Prey": {
+      "zh": "获得杀戮欲望后，你将获得无法侦测状态，持续40秒。",
+      "en": "Whenever you gain Bloodlust, gain Undetectable for 40s."
+    },
+    "Bitter Murmur": {
+      "tier": "C",
+      "pick": 1.6,
+      "games": 133,
+      "zh": "每当一台发电机修理完成，你会看到该发电机附近20米范围内逃生者的气场，持续10秒。 当所有发电机修理完成后，你会看到所有逃生者气场，持续20秒。",
+      "en": "Whenever a Generator is completed, you see the Auras of Survivors within 20m of it for 10s. When all Generators are completed, you see the Auras of all Survivors for 20s."
+    },
+    "Blood Echo": {
+      "zh": "每当你钩住一名逃生者时，30秒内，所有受伤逃生者： ·受到疲劳状态影响。 ·受到出血状态影响。",
+      "en": "Whenever you hook a Survivor, for 30s, all injured Survivors: Gain Exhausted. Gain Hemorrhage."
+    },
+    "Blood Warden": {
+      "tier": "C",
+      "pick": 2.9,
+      "games": 234,
+      "zh": "当有一扇出口大门开启时，钩住一名逃生者，两扇大门将被封锁60秒，每场对局限用一次。 你能看到出口大门区域逃生者的气场。",
+      "en": "When an Exit Gate is opened, once per trial, when you hook a Survivor, both Exits are blocked for 60s. You see the Auras of Survivors within Exit Thresholds."
+    },
+    "Bloodhound": {
+      "zh": "血泊更明显，且留存时间延长4秒。",
+      "en": "Pools of Blood are brighter and last 4s longer."
+    },
+    "Brutal Strength": {
+      "tier": "B",
+      "pick": 6.4,
+      "games": 525,
+      "zh": "对木板、可破坏墙壁和发电机进行普通破坏的速度加快20%。",
+      "en": "You basic-break Pallets and Breakable Walls, and damage Generators 20% faster."
+    },
+    "Call of Brine": {
+      "tier": "A",
+      "pick": 1.4,
+      "games": 113,
+      "zh": "每当你破坏一台发电机时，该发电机回退速度加快50%，持续90秒。 在此期间，每当有逃生者修理此台发电机时完成一次良好的普通检定，你将会收到提示。",
+      "en": "Whenever you damage a Generator, it regresses 50% faster for 90s. For that time, whenever a Survivor hits a good basic Skill Check while repairing that Generator, you are alerted."
+    },
+    "Cruel Limits": {
+      "zh": "每当一台发电机修理完成 ·你能看到所有窗户的气场，持续30秒。 ·所有窗户对逃生者封锁30秒。",
+      "en": "Whenever a Generator is completed: You see the Auras of all Windows for 30s. All Windows are blocked for Survivors for 30s."
+    },
+    "Corrupt Intervention": {
+      "tier": "B",
+      "pick": 19.1,
+      "games": 1566,
+      "zh": "对局开始时，离你最远的3台发电机将被封锁120秒，或直到一名逃生者被击倒。",
+      "en": "When the trial starts, the 3 farthest Generators from you are blocked for 120s, or until you down a Survivor."
+    },
+    "Coulrophobia": {
+      "zh": "处于你的恐惧范围内的逃生者： ·治疗速度减慢30% ·治疗时，普通检定转动速度增加50%。",
+      "en": "Survivors within your Terror Radius: Heal 30% slower. While healing, basic Skill Checks spin 50% faster."
+    },
+    "Coup de Grace": {
+      "zh": "每有一台发电机修理完成，获得2层印记，至多5层。 突进攻击时，消耗1层印记，突进攻击距离增加80%。",
+      "en": "Whenever a Generator is completed, you earn 2 Tokens, up to 5. Whenever you lunge-attack, spend 1 Token to make it 80% longer."
+    },
+    "Dark Devotion": {
+      "zh": "当血祭品受到伤害时，45秒内： ·恐惧范围为40米。 ·恐惧范围转移至你的血祭品。 ·你获得无法侦测状态。",
+      "en": "Whenever the Obsession takes damage, for 45s: Your Terror Radius is set to 40m. The Obsession has your Terror Radius. You gain Undetectable."
+    },
+    "Darkness Revealed": {
+      "tier": "B",
+      "pick": 1.4,
+      "games": 117,
+      "zh": "当你搜索储物柜时，储物柜附近8米范围内逃生者气场对你显示8秒。冷却时间：30秒。",
+      "en": "Whenever you search a Locker, you see the Auras of Survivors within 8m of Lockers for 8s. Cooldown: 30s."
+    },
+    "Dead Man's Switch": {
+      "tier": "B",
+      "pick": 5.7,
+      "games": 471,
+      "zh": "钩住一名逃生者后，当下一次有逃生者停止修理发电机2秒时，该发电机将被封锁40秒。冷却时间：40秒。",
+      "en": "Whenever you hook a Survivor, the next time any Survivor stops repairing a Generator for more than 2s, it is blocked for 40s. Cooldown: 40s."
+    },
+    "No Holds Barred": {
+      "tier": "A",
+      "pick": 6.9,
+      "games": 563,
+      "zh": "每当一台发电机修理完成时，修理进度最高的发电机将被封锁25秒。",
+      "en": "Whenever a Generator is completed, the Generator with the most progress is blocked for 25s."
+    },
+    "Deathbound": {
+      "zh": "当逃生者结束治疗另一名逃生者时，治疗者会发出尖叫声。随后，在治疗者受到伤害之前，治疗者与被治疗者之间距离超过4米时： ·治疗者受到浑然不觉状态影响。 ·治疗者能看到被治疗者的气场。 一次仅对一名逃生者生效。",
+      "en": "Whenever a Survivor finishes healing another, the healer screams. Then, until the healer takes damage, while they are at least 4m away from the healed Survivor: The healer gains Oblivious. The healer sees the healed Survivor's Aura. This can only apply to one Survivor at a time."
+    },
+    "Deerstalker": {
+      "tier": "A",
+      "pick": 2.5,
+      "games": 207,
+      "zh": "每30秒，向追逐时间最短的逃生者显示你的气场，持续4秒。 当逃生者看到你的气场时，你也会看到该逃生者的气场。",
+      "en": "Every 30s, the Survivor with the least time in chase sees your Aura for 4s. While a Survivor sees your Aura, you see their Aura."
+    },
+    "Discordance": {
+      "tier": "B",
+      "pick": 2.7,
+      "games": 225,
+      "zh": "至少2名逃生者在距离你128米范围内修理同一台发电机时，你会收到提示。 当有至少2名逃生者修理该发电机时，其气场对你可见。当修理人数少于2人时，此效果在4秒后结束。",
+      "en": "Within 128m of you, whenever a Generator is being repaired by at least 2 Survivors, you are alerted. While that Generator is being repaired by at least 2 Survivors, you see its Aura. When it is no longer being repaired by at least 2 Survivors, this ends after 4s."
+    },
+    "Dissolution": {
+      "zh": "逃生者受到普通攻击伤害3秒后，15秒内，当逃生者下一次在你的恐惧范围内快速翻越木板时，木板将会被破坏。",
+      "en": "3s after a Survivor takes damage from a basic-attack, for 15s, the next time a Survivor fast-vaults a Pallet while within your Terror Radius, it is destroyed."
+    },
+    "Distressing": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 106,
+      "zh": "在你恐惧范围内的逃生者修理发电机速度减慢8%。 你的恐惧范围扩大30%。",
+      "en": "Survivors within your Terror Radius repair 8% slower. Your Terror Radius is 30% larger."
+    },
+    "Dragon's Grip": {
+      "zh": "每当你破坏一台发电机时，在接下来的30秒内，首位修理该发电机的逃生者： · 发出尖叫声。随后你会收到其位置提示，持续4秒。 · 受到危险状态影响，持续60秒。 冷却时间：30秒。",
+      "en": "Whenever you damage a Generator, for the next 30s, the first Survivor that repairs that Generator: They scream, then you are alerted to their position for 4s. They gain Exposed for 60s. Cooldown: 30s."
+    },
+    "Cull the Weak": {
+      "zh": "每次钩住非血祭品时，你将获得1层印记。 如果血祭品还存活，每层印记会使： ·其他逃生者治疗速度减慢3%。 ·其他逃生者修理速度减慢3%。 ·其他逃生者破坏钩子速度减慢3%。 血祭品： ·治疗他人速度加快33%。 ·解救他人速度加快33%。",
+      "en": "Whenever you hook a Survivor that is not the Obsession, earn 1 token. While the Obsession is alive, for each Token: Other Survivors heal 3% slower. Other Survivors repair 3% slower. Other Survivors sabotage Hooks 3% slower. The Obsession: Heals other Survivors 33% faster. Unhooks other Survivors 33% faster."
+    },
+    "Enduring": {
+      "tier": "C",
+      "pick": 3.4,
+      "games": 278,
+      "zh": "没有搬运逃生者时，如果被击晕，眩晕持续时间缩短50%。",
+      "en": "While not carrying a Survivor, Pallet-stuns are 50% shorter."
+    },
+    "Eruption": {
+      "tier": "B",
+      "pick": 10.4,
+      "games": 853,
+      "zh": "当有逃生者被击倒时，此前所有被你破坏的发电机： ·爆炸，失去10%进度并开始回退。 ·正在修理发电机的逃生者发出尖叫声，其气场对你显示12秒。 冷却时间：30秒。",
+      "en": "Whenever you damage a Generator, when you down a Survivor, all Generators damaged this way: Explode, lose 10% progress and start regressing. Survivors repairing them scream, then you see their Auras for 12s. Cooldown: 30s."
+    },
+    "Mindbreaker": {
+      "zh": "当逃生者正在修理发电机时： ·受到障目状态影响。 ·受到疲劳状态影响。 停止修理发电机5秒后，此效果结束。",
+      "en": "While Survivors are repairing a Generator: They gain Blindness. They gain Exhausted. When they stop repairing a Generator, this ends after 5s."
+    },
+    "Fire Up": {
+      "tier": "B",
+      "pick": 3,
+      "games": 245,
+      "zh": "每当有一台发电机完成修理，就会获得1层印记，至多5层。 每层印记会使： ·你普通破坏木板和可破坏墙壁的速度加快8%。 ·你破坏发电机的速度加快8%。 ·你拉起和放下逃生者的速度加快8%。 ·你普通翻越窗户的速度加快8%。",
+      "en": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: You basic-break Pallets and Breakable Walls 8% faster. You damage Generators 8% faster. You pick-up and drop Survivors 8% faster. You basic-vault Windows 8% faster."
+    },
+    "Forced Hesitation": {
+      "zh": "当你击倒逃生者后，在该逃生者附近16米范围内的其他逃生者会受到20% 减速状态影响，持续10秒。冷却时间：30秒。",
+      "en": "Whenever you down a Survivor, other Survivors within 16m of the downed Survivor gain 20% Hindered for 10s. Cooldown: 30s."
+    },
+    "Forced Penance": {
+      "zh": "承受保护攻击的逃生者会受到不治状态影响，持续80秒。",
+      "en": "Whenever a Survivor takes a protection hit, they gain Broken for 80s."
+    },
+    "Franklin's Demise": {
+      "tier": "B",
+      "pick": 1.2,
+      "games": 101,
+      "zh": "当你使用普通攻击伤害逃生者时，该逃生者会掉落道具。 64米范围内，你能够看到掉落道具的气场。",
+      "en": "Whenever you damage a Survivor with a basic-attack, they drop their item. Within 64m, you see the Auras of dropped items."
+    },
+    "Furtive Chase": {
+      "tier": "B",
+      "pick": 1.7,
+      "games": 143,
+      "zh": "当你钩住血祭品时： ·你将获得10%急速状态，持续18秒。 ·你将获得无法侦测状态，持续18秒。 当血祭品被解救后，解救者会成为新的血祭品。",
+      "en": "Whenever you hook the Obsession: You gain 10% Haste for 18s. You gain Undetectable for 18s. Whenever the Obsession is unhooked, the Survivor who unhooked them becomes the Obsession."
+    },
+    "Game Afoot": {
+      "zh": "追逐血祭品时，普通破坏木板、可破坏墙壁或发电机后，你会获得10%急速状态，持续10秒。 使用普通攻击命中累计追逐时间最长的逃生者时，该逃生者成为血祭品。",
+      "en": "While chasing the Obsession, whenever you basic-break Pallets or Breakable Walls, or damage Generators, you gain 10% Haste for 10s. Whenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession."
+    },
+    "Gearhead": {
+      "tier": "B",
+      "pick": 1.9,
+      "games": 159,
+      "zh": "每当有逃生者受到伤害，在接下来的30秒内，正在修理发电机的逃生者完成成功普通检定后，其气场将对你显示8秒。",
+      "en": "Whenever a Survivor takes damage, for the next 30s, whenever a Survivor repairing a Generator hits a good basic Skill Check, you see their Aura for 8s."
+    },
+    "Genetic Limits": {
+      "zh": "每当有逃生者受到伤害，该逃生者会受到疲劳状态影响，持续8秒。",
+      "en": "Whenever a Survivor takes damage, they gain Exhausted for 8s."
+    },
+    "Grim Embrace": {
+      "tier": "B",
+      "pick": 8.2,
+      "games": 675,
+      "zh": "每当一名逃生者首次被钩住时，你获得1层印记。 距离被钩住的逃生者16米以上时，封锁所有发电机10秒。 拥有4层印记、并且距离被钩住的逃生者16米以上时： · 所有发电机封锁40秒。 · 血祭品气场对你显示10秒。",
+      "en": "Whenever you Hook a Survivor for the first time, earn 1 Token. When you move 16m away from the hooked Survivor, all Generators are blocked for 10s. When you have 4 Tokens, when you move 16m away from the hooked Survivor: All Generators are blocked for 40s. You see the Obsession's Aura for 10s."
+    },
+    "Hex: Blood Favor": {
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 每当有健康逃生者受到你的普通攻击伤害时，其附近32米范围内未被放倒的木板会被封锁15秒。",
+      "en": "When the trial starts, a Dull Totem ignites. Whenever a healthy Survivor becomes injured by your basic-attack, Upright Pallets within 32m of them are blocked for 15s."
+    },
+    "Hex: Crowd Control": {
+      "zh": "首次有逃生者进行中速或快速翻越时，一处晦暗图腾将被点亮。 最后6处有逃生者进行过中速或快速翻越的窗口会被封锁。 你普通翻越被封锁窗户的速度加快15%。 你能看到附近24米范围内被封锁窗户的气场。",
+      "en": "The first time a Survivor medium or fast-vaults a Window, a Dull Totem ignites. The last 6 Windows Survivors medium or fast-vault are blocked. You basic-vault blocked Windows 15% faster. You see the Auras of blocked Windows within 24m."
+    },
+    "Hex: Devour Hope": {
+      "tier": "B",
+      "pick": 1.6,
+      "games": 131,
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 距离你24米以上的逃生者被解救时，获得1层印记，至多5层： · 2层印记 | 钩住逃生者10秒后，获得5%急速状态。 · 3层印记 | 逃生者受到危险状态影响。 · 5层印记 | 可以亲手处决濒死的逃生者。",
+      "en": "When the trial starts, a Dull Totem ignites. Whenever a Survivor is unhooked while you are at least 24m away, earn 1 Token, up to 5: 2 Tokens | 10s after hooking a Survivor, gain 5% Haste for 10s. 3 Tokens | Survivors gain Exposed. 5 Tokens | You can Kill downed Survivors."
+    },
+    "Hex: Face the Darkness": {
+      "zh": "每当你伤害一名逃生者时，该逃生者会受到诅咒，一处晦暗图腾将被点亮。 每间隔25秒，在你恐惧范围之外的其他逃生者会发出尖叫声，随后暴露气场，持续2秒。 当受到诅咒的逃生者被击倒或恢复健康状态，厄咒图腾熄灭。",
+      "en": "Whenever you damage a Survivor, they are hexed and a Dull Totem ignites. Every 25s, other Survivors not within your Terror Radius scream, then you see their Auras for 2s. When the hexed Survivor is downed or becomes healthy, the Hex Totem is extinguished."
+    },
+    "Hex: Haunted Grounds": {
+      "zh": "对局开始时，2处晦暗图腾将被点亮。 当一处厄咒图腾被祝福或净化时： ·所有逃生者受到危险状态影响，持续60秒。 ·另一处图腾熄灭。",
+      "en": "When the trial starts, 2 Dull Totems ignite. When either of those Hex Totems is blessed or cleansed: All Survivors gain Exposed for 60s. The other Totem is extinguished."
+    },
+    "Hex: Huntress Lullaby": {
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 每当你钩住逃生者时，获得1层印记。每层印记会使普通检定预警声音与检定的间隔缩短，并且成功区域更小。 拥有5层印记时，普通检定没有预警。 逃生者每一次普通检定失败会使其失去6%进度。",
+      "en": "When the trial starts, a Dull Totem ignites. Whenever you hook a Survivor, earn 1 Token. For each Token, Basic Skill Check warnings appear later and good success zones are smaller. While you have 5 Tokens, Basic Skill Check warnings don't appear. Whenever a Survivor misses a basic Skill Check, they lose 6% more progress."
+    },
+    "Hex: No one Escapes Death": {
+      "tier": "A",
+      "pick": 4.7,
+      "games": 384,
+      "zh": "当所有发电机修理完成后，一处暗晦图腾将被点亮： ·逃生者受到危险状态影响。 ·你获得4%急速状态。 4米范围内，逃生者可以看到厄咒图腾的气场，此范围将在30秒内扩大至24米。",
+      "en": "When all Generators are completed, a Dull Totem ignites: Survivors gain Exposed. You gain 4% Haste. Within 4m, Survivors see the Hex Totem's Aura, expanding to 24m over 30s."
+    },
+    "Hex: Pentimento": {
+      "zh": "你能看到被净化图腾的气场，并将其复燃一次。 16米范围内，逃生者能看到被复燃图腾的气场。 当一个图腾被复燃时，逃生者的治疗和修理速度减慢20%，每多一个图腾被复燃，再额外降低3%。 当5个图腾同时都被复燃时，所有图腾将被封锁。",
+      "en": "You see the Auras of cleansed Totems, and can rekindle each once. Within 16m, Survivors see the Auras of Rekindled Totems. While a Totem is rekindled, Survivors heal and repair 20% slower, plus 3% for each additional Rekindled Totem. When all 5 Totems are rekindled at once, they are blocked."
+    },
+    "Hex: Fortune's Fool": {
+      "tier": "B",
+      "pick": 3.9,
+      "games": 321,
+      "zh": "每名逃生者首次被钩住时，该逃生者会受到诅咒，一处晦暗图腾将被点亮。 在接下来的90秒内，厄咒图腾对其他逃生者不可见。 受到诅咒的逃生者： ·受到浑然不觉状态影响。 ·可以看到16米范围内厄咒图腾气场。",
+      "en": "The first time you hook each Survivor, they are hexed and a Dull Totem ignites. For 90s, the Hex Totem is blocked to other Survivors. The hexed Survivors: Gain Oblivious. Within 16m of the Hex Totem, they see its Aura."
+    },
+    "Hex: Retribution": {
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 当逃生者开始祝福或净化图腾时，将受到浑然不觉状态影响，持续60秒。 当有厄咒图腾被祝福或净化时，所有逃生者气场将对你显示20秒。",
+      "en": "When the trial starts, a Dull Totem ignites. Whenever a Survivor starts blessing or cleansing a Totem, they gain Oblivious for 60s. Whenever a Hex Totem is blessed or cleansed, you see the Auras of all Survivors for 20s."
+    },
+    "Hex: Ruin": {
+      "tier": "A",
+      "pick": 7.7,
+      "games": 630,
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 发电机没有被修理时，会以150%速度回退。",
+      "en": "When the trial starts, a Dull Totem ignites. While a Generator is not being repaired, it regresses at 150% speed."
+    },
+    "Hex: The Third Seal": {
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 伤害逃生者会使其受到障目效果影响。 此效果最多可对4名逃生者生效。",
+      "en": "When the trial starts, a Dull Totem ignites. Whenever you damage a Survivor with a basic or special-attack, they gain Blindness. This applies for up to 4 Survivors."
+    },
+    "Hex: Thrill of the Hunt": {
+      "zh": "首次钩住一名逃生者时，一处晦暗图腾将被点亮。 钩住一名逃生者时，场上每存在一处点亮的厄咒图腾，所有厄咒图腾会被封锁6秒。",
+      "en": "The first time you hook a Survivor, a Dull Totem ignites. When you hook a Survivor, block all Hex Totems for 6s for each lit Hex Totem."
+    },
+    "Hex: Undying": {
+      "tier": "B",
+      "pick": 3.6,
+      "games": 296,
+      "zh": "对局开始时，一处晦暗图腾将被点亮。 当其它厄咒图腾被祝福或净化时，该图腾将会取代这个厄咒图腾，并保留其拥有的所有印记。 你能看到晦暗图腾附近4米范围内逃生者气场。",
+      "en": "When the trial starts, a Dull Totem ignites. When another Hex Totem is blessed or cleansed, it replaces this one and keeps any Tokens it had. You see the Auras of Survivors within 4m of Dull Totems."
+    },
+    "Hoarder": {
+      "zh": "对局开始时，额外生成2个箱子。 64米范围内逃生者解锁箱子或拾取道具时，你会收到提示。",
+      "en": "When the trial starts, 2 more Chests appear. Whenever a Survivor picks-up an Item or starts unlocking a Chest within 64m of you, you are alerted."
+    },
+    "Hubris": {
+      "zh": "被逃生者击晕后，该逃生者将受到危险状态影响，持续30秒。冷却时间：20秒。",
+      "en": "Whenever you are stunned by a Survivor, they gain Exposed for 30s. Cooldown: 20s."
+    },
+    "Hysteria": {
+      "zh": "当有健康逃生者受伤时，所有受伤逃生者会受到浑然不觉状态影响，持续40秒。冷却时间：20秒。",
+      "en": "Whenever a healthy Survivor becomes injured, all injured Survivors gain Oblivious for 40s. Cooldown: 20s."
+    },
+    "I'm All Ears": {
+      "tier": "B",
+      "pick": 2.5,
+      "games": 201,
+      "zh": "每当逃生者在你附近48米范围内快速进入储物柜、快速离开储物柜、进行中速或快速翻越时，你会看到该逃生者气场，持续8秒。冷却时间：30秒。",
+      "en": "Whenever a Survivor fast-enters or fast-exits a Locker, or medium or fast-vaults within 48m of you, you see their Aura for 8s. Cooldown: 30s."
+    },
+    "Infectious Fright": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 106,
+      "zh": "当逃生者被击倒时，位于你恐惧范围内的逃生者会发出尖叫声，你会收到提示，持续6秒。",
+      "en": "Whenever a Survivor is downed, Survivors within your Terror Radius scream and you are alerted for 6s."
+    },
+    "Insidious": {
+      "zh": "闲置2秒后，你将获得无法侦测状态。开始行动8秒后结束。",
+      "en": "After being idle for 2s, gain Undetectable. Whenever you act, this ends after 8s."
+    },
+    "Iron Grasp": {
+      "tier": "B",
+      "pick": 1.7,
+      "games": 141,
+      "zh": "搬运逃生者时： ·逃生者扭动速度减慢12%。 ·逃生者扭动强度降低75%。",
+      "en": "While carrying a Survivor: They wiggle 12% slower. Their wiggle is 75% weaker."
+    },
+    "Iron Maiden": {
+      "zh": "当有逃生者离开储物柜时： ·该逃生者受到危险状态影响，持续30秒。 ·该逃生者发出尖叫声，其位置对你显示4秒。 你打开储物柜的速度加快50%。",
+      "en": "Whenever a Survivor exits a Locker: They gain Exposed for 30s. They scream, then you are alerted to their location for 4s. You open Lockers 50% faster."
+    },
+    "Surge": {
+      "tier": "B",
+      "pick": 6.8,
+      "games": 558,
+      "zh": "使用普通攻击击倒逃生者时，附近32米范围内的发电机会爆炸，失去8%进度并开始回退。",
+      "en": "Whenever you down a Survivor with a basic-attack, Generators within 32m: Explode, lose 8% progress and start regressing. Survivor repairing them scream."
+    },
+    "Knockout": {
+      "zh": "当逃生者扔下木板，在接下来的6秒内，如果该逃生者距离该木板10米以上，就会受到20% 减速状态影响，持续4秒。 如果木板破损，效果提前结束。",
+      "en": "Whenever a Survivor drops a Pallet, for the next 6s, if they move 10m away from it, they gain 20% Hindered for 4s. This ends early if the Pallet is broken."
+    },
+    "Lethal Pursuer": {
+      "tier": "C",
+      "pick": 15.3,
+      "games": 1257,
+      "zh": "对局开始时，所有逃生者气场对你可见，持续9秒。 每当有逃生者气场向你显示一段时间，这段时间将被延长2秒。",
+      "en": "When the trial starts, you see the Auras of all Survivors for 9s. Whenever you see a Survivor's Aura for a duration, it is 2s longer."
+    },
+    "Leverage": {
+      "zh": "当逃生者进行解救动作时，其治疗速度减慢30%，持续60秒。",
+      "en": "Whenever a Survivor unhooks another or themselves, they heal 30% slower for 60s."
+    },
+    "Lightborn": {
+      "tier": "C",
+      "pick": 4,
+      "games": 324,
+      "zh": "每当有逃生者试图致盲你时，你会看到对方气场，持续10秒。 你不会被致盲。",
+      "en": "Whenever a Survivor attempts to blind you, you see their Aura for 10s. You cannot be blinded."
+    },
+    "Machine Learning": {
+      "tier": "B",
+      "pick": 1.7,
+      "games": 137,
+      "zh": "每当你破坏一台发电机时，该发电机进入侵入状态。 当被侵入的发电机修理完成时： ·你获得8%急速状态，持续60秒。 ·你获得无法侦测状态，持续60秒。 ·其它发电机移除侵入状态。 同一时间至多3台发电机处于侵入状态。",
+      "en": "Whenever you damage a Generator, it becomes compromised. When any compromised Generator is completed by Survivors: You gain 8% Haste for 60s. You gain Undetectable for 60s. Other Generators lose compromised. Up to 3 Generators can be compromised at a time."
+    },
+    "Mad Grit": {
+      "zh": "搬运逃生者时： · 每次普通攻击落空，冷却时间缩短100%。 · 每次普通攻击伤害逃生者后，当前搬运的逃生者在4秒内扭动不会获得进度。",
+      "en": "While carrying a Survivor: Whenever you miss a basic-attack, your cooldown is 100% shorter. Whenever you damage a Survivor with a basic attack, the carried Survivor gains no wiggle progress for 4s."
+    },
+    "Make Your Choice": {
+      "zh": "距离你32米范围以外有逃生者解救另一名逃生者或自行挣脱时： · 施救逃生者发出尖叫声。 · 施救逃生者受到危险状态影响，持续60秒。 冷却时间：60秒。",
+      "en": "Whenever a Survivor unhooks another or themselves while you are at least 32m away: They scream. They gain Exposed for 60s. Cooldown: 60s."
+    },
+    "Merciless Storm": {
+      "zh": "当发电机首次超过90%进度后：正在修理该发电机的逃生者将触发特殊检定，如果检定失败或停止修理，该发电机将会被封锁20秒。",
+      "en": "The first time each Generator has 90% progress: Survivors repairing it get special Skill Checks. If they miss one of these or stop repairing, that Generator is blocked for 20s."
+    },
+    "Monitor and Abuse": {
+      "zh": "追逐逃生者期间，你的恐惧范围扩大15%。 非追逐期间，你的恐惧范围缩小25%。",
+      "en": "While chasing a Survivor, your Terror Radius is 15% bigger. While not chasing a Survivor, your Terror Radius is 25% smaller."
+    },
+    "Nemesis": {
+      "tier": "A",
+      "pick": 1.8,
+      "games": 148,
+      "zh": "用储物柜或木板击晕你、致盲你的逃生者会成为血祭品。 每当逃生者成为血祭品时： ·受到浑然不觉状态影响，持续60秒。 ·其气场对你显示8秒。",
+      "en": "Whenever a Survivor blinds you, Locker-stuns or Pallet-stuns you, they become the Obsession. Whenever a Survivor becomes the Obsession: They gain Oblivious for 60s. You see their Aura for 8s."
+    },
+    "No Way Out": {
+      "tier": "B",
+      "pick": 4.7,
+      "games": 387,
+      "zh": "每名逃生者首次被钩住时，你获得1层印记。 所有发电机修理完成，当有逃生者开始开启出口大门时： ·出口大门开关将封锁12秒，每层印记会额外增加12秒。 ·你会收到提示。",
+      "en": "The first time you Hook each Survivor, you earn 1 Token. When all Generators are completed, when a Survivor starts opening an Exit Gate: It is blocked 12s, plus 12s for each Token. You are alerted."
+    },
+    "Nowhere to Hide": {
+      "tier": "C",
+      "pick": 11.2,
+      "games": 917,
+      "zh": "每当你破坏一台发电机时，你能看到该发电机24米范围内逃生者的气场，持续5秒。",
+      "en": "Whenever you damage a Generator, for 5s, you see the Auras of Survivors within 24m of it."
+    },
+    "Oppression": {
+      "tier": "A",
+      "pick": 2.2,
+      "games": 183,
+      "zh": "每当你破坏一台发电机时，至多4台其他发电机的进度同样开始回退。正在修理这些发电机的逃生者会触发一次特殊检定。冷却时间：35秒。",
+      "en": "Whenever you damage a Generator, up to 4 other Generators start regressing. Survivors repairing them get a special Skill Check. Cooldown: 35s."
+    },
+    "Overcharge": {
+      "tier": "A",
+      "pick": 1.3,
+      "games": 109,
+      "zh": "每当你破坏一台发电机时： · 其回退速度将在接下来的30秒内，由85%加快至130%。 · 下一位开始修理此台发电机的逃生者将会触发特殊检定。如果检定失败，则额外损失4%进度。",
+      "en": "Whenever you damage a Generator: Its regression speed will go from 85% to 130% over the next 30s. The next Survivor who starts repairing it gets a special Skill Check. If they miss it, they lose 4% more progress."
+    },
+    "Overwhelming Presence": {
+      "zh": "当逃生者在你附近32米范围内使用道具时，该逃生者将受到疲劳状态影响，持续15秒。 当有逃生者在你附近32米范围内受到疲劳状态影响时，你将会看到最近的疲劳状态的逃生者气场，持续4秒。冷却时间：25秒。",
+      "en": "Whenever a Survivor uses an item within 32m of you, they gain Exhausted for 15s. Whenever a Survivor within 32m of you gains Exhausted, you see the closest Exhausted Survivor's Aura for 4s. Cooldown: 25s."
+    },
+    "See How They Run": {
+      "tier": "B",
+      "pick": 1.4,
+      "games": 112,
+      "zh": "停止追逐血祭品后，你会获得1层印记，至多3层。冷却时间：10秒。 每层印记会使你获得5%急速状态。 每次发动攻击将消耗1层印记。",
+      "en": "Whenever you stop chasing the Obsession, you earn 1 Token, up to 3. Cooldown: 10s. For each Token, gain 5% Haste. Whenever you attack, lose 1 Token."
+    },
+    "Pop Goes the Weasel": {
+      "tier": "B",
+      "pick": 12.8,
+      "games": 1051,
+      "zh": "每当你钩住一名逃生者时，在接下来的45秒内，你破坏的发电机会爆炸并额外失去15%进度。",
+      "en": "Whenever you hook a Survivor, for the next 45s, when you damage a Generator, it explodes and loses 15% more progress."
+    },
+    "Predator": {
+      "zh": "当你停止追逐逃生者时，你会看到该逃生者的气场，持续4秒。冷却时间：40秒。",
+      "en": "When you stop chasing a Survivor, you see their Aura for 4s. Cooldown: 40s."
+    },
+    "Rancor": {
+      "zh": "每当一台发电机修理完成： ·你会收到所有逃生者位置提示，持续3秒。 ·血祭品能看到你的气场，持续3秒。 当所有发电机修理完成后： ·血祭品将受到危险状态影响。 ·你可以击杀血祭品。",
+      "en": "Whenever a Generator is completed: You are alerted to the position of all Survivors for 3s. The Obsession sees your Aura for 3s. When all Generators are completed: The Obsession gains Exposed. You can Kill the Obsession."
+    },
+    "Rapid Brutality": {
+      "tier": "B",
+      "pick": 3,
+      "games": 249,
+      "zh": "使用普通攻击伤害一名逃生者时，你将获得5%急速状态，持续10秒。 追逐逃生者时，你无法获得杀戮欲望。",
+      "en": "Whenever you damage a Survivor with a basic-attack, you gain 5% Haste for 10s. While chasing a Survivor, you cannot gain Bloodlust."
+    },
+    "Remember Me": {
+      "tier": "A",
+      "pick": 1.9,
+      "games": 160,
+      "zh": "血祭品每受到一次伤害，你就获得1层印记，至多5层。 每层印记会使非血祭品逃生者开启出口大门速度减慢30%。",
+      "en": "Whenever the Obsession takes damage, you earn 1 Token, up to 5. For each Token, Survivors who are not the Obsession open Exit Gates 30% slower."
+    },
+    "Keep Them Waiting": {
+      "tier": "A",
+      "pick": 3.4,
+      "games": 279,
+      "zh": "使用普通攻击伤害非血祭品逃生者，你会获得1层印记，至多8层。 每层印记会使你普通攻击冷却时间缩短5%。 当血祭品受到伤害时，失去2层印记。 当血祭品死亡后，无法获得印记。",
+      "en": "Whenever you damage a Survivor who is not the Obsession with a basic-attack, you earn 1 Token, up to 8. For each Token, your successful basic-attack cooldown is 5% shorter. Whenever the Obsession takes damage, lose 2 Tokens. While the Obsession is dead, you cannot earn Tokens."
+    },
+    "Scourge Hook: Floods of Rage": {
+      "tier": "B",
+      "pick": 1.8,
+      "games": 149,
+      "zh": "对局开始时，随机4处钩子将变为天灾钩子。 每当有逃生者从天灾钩子上被解救时，你将会看到其他逃生者的气场，持续7秒。",
+      "en": "When the trial starts, 4 random Hooks become Scourge Hooks. Whenever a Survivor is unhooked from a Scourge Hook, you see the Auras of other Survivors for 7s."
+    },
+    "Scourge Hook: Weeping Wounds": {
+      "tier": "B",
+      "pick": 4.2,
+      "games": 345,
+      "zh": "对局开始时，随机4处钩子将变为天灾钩子。 每当有逃生者从天灾钩子上被解救时： ·该逃生者受到出血状态影响，持续90秒。 ·该逃生者受到重伤状态影响，持续90秒。 ·被治疗后，直到再次受伤之前，治疗与修理速度减慢16%。",
+      "en": "When the trial starts, 4 random Hooks become Scourge Hooks. Whenever a Survivor is unhooked from a Scourge Hook: They gain Hemorrhage for 90s. They gain Mangled for 90s. When they are healed, until they take damage, they heal and repair 16% slower."
+    },
+    "Scourge Hook: Hangman's Trick": {
+      "zh": "对局开始时，随机4处钩子将变为天灾钩子。 搬运逃生者时，你会看到天灾钩子附近16米范围内逃生者的气场。 当逃生者开始破坏钩子时，你会收到提示。",
+      "en": "When the trial starts, 4 random Hooks become Scourge Hooks. While carrying a Survivor, you see the Auras of Survivors within 16m of Scourge Hooks. Whenever a Survivor starts sabotaging a Hook, you are alerted."
+    },
+    "Scourge Hook: Monstrous Shrine": {
+      "tier": "A",
+      "pick": 11.6,
+      "games": 952,
+      "zh": "对局开始时： ·随机4处钩子将变为天灾钩子。 ·地下室钩子将变为天灾钩子。 当你距离被天灾钩子钩住的逃生者24米以上时，所有无人修理的发电机将以200%速度回退。 当该逃生者不再被钩住，此效果将在30秒后结束。",
+      "en": "When the Trial starts: 4 random Hooks become Scourge Hooks. The Basement Hooks become Scourge Hooks. While you are at least 24m away from a Survivor on a Scourge Hook, any Generator that isn't being repaired regresses at 200% speed. When the Survivor is no longer hooked this effect ends in 30s."
+    },
+    "Scourge Hook: Pain Resonance": {
+      "tier": "A",
+      "pick": 38,
+      "games": 3114,
+      "zh": "对局开始时： ·随机4处钩子将变为天灾钩子。 ·你获得4层印记。 首次将每名逃生者挂上天灾钩子时，失去1层印记，当前最高修理进度的发电机： ·发生爆炸，失去20%进度并开始回退。 ·正在修理该发电机的逃生者发出尖叫声。",
+      "en": "When the trial starts: 4 random Hooks become Scourge Hooks. You earn 4 Tokens. The first time each Survivor is hooked on a Scourge Hook, spend 1 Token, then the Generator with the most progress: Explodes, loses 20% progress and starts regressing. Survivors repairing it scream."
+    },
+    "Septic Touch": {
+      "zh": "在你的恐惧范围内，有逃生者执行治疗动作时： ·该逃生者将受到障目状态影响。 停止治疗30秒后，此效果结束。",
+      "en": "While a Survivor within your Terror Radius is healing: They gain Blindness. They gain Exhausted. When they stop healing, this ends after 30s."
+    },
+    "Shadowborn": {
+      "zh": "当你被致盲时，获得10%急速状态，持续10秒。",
+      "en": "Whenever you are blinded, gain 10% Haste for 10s."
+    },
+    "Shattered Hope": {
+      "zh": "每当你熄灭一处恩赐图腾时，该图腾将被摧毁。 每当一处图腾被祝福、净化或摧毁： ·晦暗图腾被封锁20秒。 ·厄咒图腾被封锁20秒。 ·恩赐图腾气场对你显示20秒。",
+      "en": "Whenever you snuff a Boon Totem, it is destroyed. Whenever a Totem is blessed, cleansed or destroyed: Dull Totems are blocked for 20s. Hex Totems are blocked for 20s. See Boon Totems' Auras for 20s."
+    },
+    "Sloppy Butcher": {
+      "tier": "B",
+      "pick": 4.6,
+      "games": 376,
+      "zh": "每当你使用普通攻击伤害逃生者后： ·该逃生者受到出血状态影响，持续90秒。 ·还会受到重伤状态影响，持续90秒。 出血状态的逃生者治疗进度回退速度加快25%",
+      "en": "Basic attacks inflict Hemorrhage and Mangled, making it harder to heal."
+    },
+    "Spies from the Shadows": {
+      "tier": "B",
+      "pick": 1.9,
+      "games": 158,
+      "zh": "每当有逃生者在你附近40米范围内惊扰乌鸦，你会收到提示。冷却时间：3秒。",
+      "en": "Whenever a Survivor scares a Crow within 40m of you, you are alerted. Cooldown: 3s."
+    },
+    "Spirit Fury": {
+      "tier": "B",
+      "pick": 1.5,
+      "games": 124,
+      "zh": "破坏2个木板后，如果你被木板击晕，该木板将被摧毁。",
+      "en": "After you break 2 Pallets, when you are Pallet-stunned, the Pallet is destroyed."
+    },
+    "Starstruck": {
+      "zh": "搬运逃生者时，你恐惧范围内的其他逃生者会受到危险状态影响。此效果将在发生以下两种情况30秒后结束： ·逃生者离开你的恐惧范围。 ·你钩住或扔下正在搬运的逃生者。 冷却时间：60秒。",
+      "en": "While carrying a Survivor, Survivors within your Terror Radius gain Exposed. This ends 30s after: They leave your Terror Radius. You drop or Hook the carried Survivor. Cooldown: 60s."
+    },
+    "Stridor": {
+      "zh": "逃生者的呼吸声增加25%，痛苦呻吟声增加50%。",
+      "en": "Survivors' breathing noises are 25% louder and their Grunts of Pain are 50% louder."
+    },
+    "Superior Anatomy": {
+      "zh": "有逃生者在你附近12米范围内执行中速或快速翻越动作后，你下次普通翻越窗口时，普通翻窗速度加快40%，持续10秒。冷却时间：20秒。",
+      "en": "Whenever a Survivor medium or fast-vaults within 12m of you, the next time you basic-vault a Window, you basic-vault Windows 40% faster for 10s. Cooldown: 20s."
+    },
+    "Surveillance": {
+      "zh": "你能看到正在回退的发电机的气场。 当发电机停止回退时，其气场对你可见，持续16秒。 修理发电机产生的噪音范围扩大8米。",
+      "en": "You see the Auras of regressing Generators. Whenever a Generator stops regressing, you see its Aura for 16s. Generator repair noises can be heard from 8m farther away."
+    },
+    "Terminus": {
+      "zh": "当所有发电机完成修理后：所有受伤、濒死和被钩住的逃生者会受到不治状态影响。 出口大门开启45秒后，此效果结束。",
+      "en": "When all Generators are completed: all injured, downed, and hooked Survivors gain Broken. When an Exit Gate is opened, this ends after 45s."
+    },
+    "Territorial Imperative": {
+      "zh": "当有逃生者进入地下室，而你距离地下室24米以上时，你会看到该逃生者气场，持续6秒。冷却时间：45秒。",
+      "en": "Whenever a Survivor enters the Basement while you are 24m away from it, you see their Aura for 6s. Cooldown: 45s."
+    },
+    "Thanatophobia": {
+      "tier": "C",
+      "pick": 2.3,
+      "games": 189,
+      "zh": "每名受伤、濒死或被钩住的逃生者会使所有逃生者： ·净化图腾速度减慢2%。 ·修理速度减慢2%。 ·破坏钩子速度减慢2%。 当4位逃生者都处于受伤、濒死或被钩住的状态时，上述行动速度额外减慢12%。",
+      "en": "For each injured, downed, or hooked Survivor, all Survivors: Cleanse Totems 2% slower. Repair 2% slower. Sabotage Hooks 2% slower. While 4 Survivors are either injured, downed or hooked, all above actions are additionally 12% slower."
+    },
+    "Thrilling Tremors": {
+      "tier": "B",
+      "pick": 4,
+      "games": 331,
+      "zh": "每当你捡起逃生者时，所有没有正在被修理的发电机将被封锁16秒。冷却时间：30秒。",
+      "en": "Whenever you pick-up a Survivor, all Generators not being repaired are blocked for 16s. Cooldown: 30s."
+    },
+    "THWACK!": {
+      "zh": "开局时拥有3层印记，至多3层。 每当你钩住一名逃生者时，获得1层印记。 破坏木板或可破坏墙壁时会消耗1层印记。随后，36米范围内所有逃生者发出尖叫声，其气场对你可见，持续6秒。",
+      "en": "When the trial starts, you earn 3 Tokens, up to 3. Whenever you hook a Survivor, you earn 1 Token. Whenever you break a Pallet or Breakable Wall, spend 1 Token. Then, all Survivors within 36m scream and you see their Auras for 6s."
+    },
+    "Tinkerer": {
+      "tier": "B",
+      "pick": 2.1,
+      "games": 174,
+      "zh": "每台发电机的修理进度首次到达70%时： ·你获得无法侦测状态，持续16秒。 ·你会收到提示。",
+      "en": "The first time each Generator has 70% progress: You gain Undetectable for 16s. You are alerted."
+    },
+    "Trail of Torment": {
+      "tier": "A",
+      "pick": 2.1,
+      "games": 170,
+      "zh": "每当你破坏一台发电机时，直到发电机停止回退前： ·你将获得无法侦测状态。 ·逃生者可以看到该发电机气场。 冷却时间：30秒。",
+      "en": "Whenever you damage a Generator, until it stops regressing: You gain undetectable. Survivors see that Generator's Aura. Cooldown: 30s."
+    },
+    "Ultimate Weapon": {
+      "zh": "当你搜索储物柜时，附近40米范围内的逃生者： ·受到障目状态影响，持续30秒。 ·发出尖叫声。 冷却时间：45秒。",
+      "en": "Whenever you search a Locker, Survivors within 40m: Gain Blindness for 30s. Scream. Cooldown: 45s."
+    },
+    "Unnerving Presence": {
+      "zh": "处于你恐惧范围内的逃生者触发检定的几率提高10%。 普通检定成功区域缩小60%。",
+      "en": "Survivors within your Terror Radius get 10% more basic Skill Checks. The good zone of basic Skill Checks is 60% smaller."
+    },
+    "Unrelenting": {
+      "tier": "C",
+      "pick": 1.7,
+      "games": 136,
+      "zh": "普通攻击落空的冷却时间缩短40%。 普通攻击成功的冷却时间缩短10%。",
+      "en": "Your missed basic-attack cooldown is 40% shorter. Your successful basic-attack cooldown is 10% shorter."
+    },
+    "Whispers": {
+      "tier": "B",
+      "pick": 3.1,
+      "games": 251,
+      "zh": "距离逃生者24米范围内时，你偶尔会听到恶灵的低语。 距离逃生者24米以上时，获得7%急速状态。",
+      "en": "While within 24m of a Survivor, you randomly hear whispers. While more than 24m away from a Survivor, gain 7% Haste."
+    },
+    "Zanshin Tactics": {
+      "zh": "你能看到32米范围内木板和窗户的气场。 每当逃生者扔下木板时，该逃生者气场将对你显示5秒。",
+      "en": "Within 32m, you see the Auras of Pallets and windows. Whenever a Survivor drops a Pallet, you see their Aura for 5s."
+    },
+    "Hex: Two can Play": {
+      "zh": "此厄咒图腾未被点亮时，当你被致盲或击晕2次后，一处晦暗图腾将被点亮。 致盲或击晕你的逃生者会被致盲，持续1.5秒。被搬运的逃生者不受此影响。",
+      "en": "While this Hex is dull, each time you are blinded or stunned by a Survivor 2 times, a Dull Totem ignites. Whenever you are blinded or stunned by a Survivor you are not carrying, they are blinded for 1.5s."
+    },
+    "Friends 'til the End": {
+      "tier": "A",
+      "pick": 5.4,
+      "games": 446,
+      "zh": "每当你钩住非血祭品逃生者时： ·血祭品受到危险状态影响，持续20秒。 ·你可以看见血祭品的气场10秒。 每当你钩住血祭品时，其他一名逃生者： ·发出尖叫声，你将收到提示。 ·成为新的血祭品。",
+      "en": "Whenever you Hook a Survivor that is not the Obsession: The Obsession gains Exposed for 20s. You see the Obsession's Aura for 10s. Whenever you Hook the Obsession, another Survivor: Screams, then you are alerted. Becomes the Obsession."
+    },
+    "Batteries Included": {
+      "tier": "B",
+      "pick": 2.2,
+      "games": 178,
+      "zh": "在修理完成发电机16米范围内，你将获得5%急速状态。离开此区域5秒后，此效果结束。",
+      "en": "Within 16m of a completed Generator, you gain 5% Haste. When you leave the range, this ends after 5s."
+    },
+    "Champion of Light": {
+      "tier": "D",
+      "pick": 1.8,
+      "games": 1020,
+      "zh": "当你使用手电筒时，你会获得50%急速状态。 每当你致盲杀手时，杀手会受到20%减速状态影响，持续6秒。冷却时间：40秒。",
+      "en": "While you are using a Flashlight, you gain 50% Haste. Whenever you blind the Killer, they gain 20% Hindered for 6s. Cooldown: 40s."
+    },
+    "Boon: Illumination": {
+      "tier": "A",
+      "pick": 0.3,
+      "games": 160,
+      "zh": "在图腾旁，按下E可施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。 恩赐图腾范围内的逃生者： ·看到箱子的气场。 ·看到发电机的气场。 当你拥有恩赐图腾时，你祝福的速度加快200%。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: See the Auras of Chests. See the Auras of Generators. While you have a Boon Totem, you bless 200% faster."
+    },
+    "Deadline": {
+      "zh": "受伤状态下，普通检定： ·出现概率增加10%。 ·在随机位置出现。 检定失败损失的进度减少50%。",
+      "en": "While injured, basic Skill Checks: Are 10% more likely to appear. Appear in random places. Whenever you miss a basic Skill Check, you lose 50% less progress."
+    },
+    "Unbound": {
+      "zh": "每当有健康逃生者受到伤害，在接下来的30秒内，普通翻越窗户，可获得5%急速状态，持续25秒。",
+      "en": "Whenever a healthy Survivor becomes injured, for the next 30s, whenever you basic-vault a window, gain 5% Haste for 25s."
+    },
+    "Undone": {
+      "tier": "B",
+      "pick": 6.6,
+      "games": 538,
+      "zh": "当你钩住逃生者时，获得1层印记，至多3层。 每当你破坏一台发电机时，消耗所有印记，每层印记会使： ·发电机额外失去10%进度。 ·发电机被封锁10秒。",
+      "en": "Whenever you hook a Survivor, earn 1 Token, up to 3. Whenever you damage a Generator, spend all Tokens. For each Token spent: The Generator loses 10% more progress. The Generator is blocked for 10s."
+    },
+    "Unforeseen": {
+      "tier": "B",
+      "pick": 2.1,
+      "games": 174,
+      "zh": "每当你破坏一台发电机时： ·你的恐惧范围将转移至该发电机，持续30秒，范围为32米。 ·在此期间，你将获得无法侦测状态。 冷却时间：30秒。",
+      "en": "Whenever you damage a Generator: Your Terror Radius is set to that Generator for 30s and its radius is 32m. You gain Undetectable for that time. Cooldown: 30s."
+    },
+    "Invocation: Weaving Spiders": {
+      "tier": "C",
+      "pick": 0.3,
+      "games": 175,
+      "zh": "在地下室靠近圆圈时，按下E祈祷。祈祷期间，其他逃生者可以看到你的气场并加入祈祷。 祈祷完成时： ·所有发电机获得10永久进度。 ·你会受伤。 ·你会受到不治状态影响。 每场对局仅能完成一次祈祷。",
+      "en": "While in the Basement next to the circle, use Activatable Button1 to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed: All Generators gain 10 permanent charges. You become injured. You gain Broken. Each Invocation can only be completed once per trial."
+    },
+    "Strength in Shadows": {
+      "tier": "B",
+      "pick": 1,
+      "games": 539,
+      "zh": "在地下室： · 你可以以70%的速度治疗自己。 · 结束治疗时，杀手气场对你显示 10秒。",
+      "en": "While in the Basement: You can heal yourself, but 30% slower. Whenever you finish healing, you see the Killer's Aura for 10s."
+    },
+    "Wicked": {
+      "tier": "B",
+      "pick": 0.5,
+      "games": 262,
+      "zh": "在地下室时，你可以自我解救。 当你被救下钩子时，你可以看到杀手气场，持续20秒。",
+      "en": "While in the Basement, you can unhook yourself. Whenever you are unhooked, you see the Killer's Aura for 20s."
+    },
+    "Dark Arrogance": {
+      "zh": "普通翻越窗户速度加快15%。 普通攻击成功后冷却时间缩短15%。 被致盲或被木板击晕时，持续时间延长15%。",
+      "en": "You basic-vault Windows 15% faster. Your successful basic-attack cooldown is 15% shorter. Whenever you are blinded or Pallet-stunned the duration is 15% longer."
+    },
+    "Languid Touch": {
+      "zh": "每当有逃生者在你附近36米范围内惊扰乌鸦，该逃生者将会受到疲劳状态影响，持续10秒。冷却时间：5秒。",
+      "en": "Whenever a Survivor within 36m of you scares a Crow, they gain Exhausted for 10s. Cooldown: 5s."
+    },
+    "Weave Attunement": {
+      "zh": "道具耐久度首次耗尽时会掉落。 掉落道具附近12米范围内的逃生者： · 其气场对你显示。 · 可以看到道具的气场。 当逃生者捡起道具时，会受到浑然不觉状态影响，持续30秒。",
+      "en": "The first time each item is depleted, it is dropped. While a Survivor is within 12m of a dropped item: You see their Aura. They see the item's Aura. Whenever a Survivor picks-up an item, they gain Oblivious for 30s."
+    },
+    "Bardic Inspiration": {
+      "tier": "B",
+      "pick": 1.6,
+      "games": 886,
+      "zh": "闲置时，按下E开始表演。16米范围内逃生者可获得增益，持续至多15秒。表演期间，其他逃生者可以看到你的气场。投掷d20骰子： ·1 | 你发出尖叫声，但无事发生。 ·2-10 | 普通检定成功增加1%进度。 ·11-19 | 普通检定成功增加2%进度。 ·20 | 普通检定成功增加3%进度。 完成表演90秒后，此效果结束。冷却时间：90秒。",
+      "en": "While idle, use Activatable Button1 to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. Roll a d20: 1 | You scream, but nothing happens. 2-10 | Basic Skill Checks give +1% progress. 11-19 | Basic Skill Checks give +2% progress. 20 | Basic Skill Checks give +3% progress. If you complete the performance, this effect ends after 90s. Cooldown: 90s."
+    },
+    "Mirrored Illusion": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 169,
+      "zh": "修理发电机进度达到20%后，在箱子、出口大门开关、发电机或图腾旁，按下F可以创建一个幻觉替身，持续60秒。",
+      "en": "After repairing 20% of Generators, while next to a Chest, Exit Gate Switch, Generator, or Totem, use Activatable Button2 to create a static illusion for 60s."
+    },
+    "Still Sight": {
+      "tier": "B",
+      "pick": 0.2,
+      "games": 101,
+      "zh": "闲置2秒后，直到开始移动之前，在24米范围内： ·你能看到杀手的气场。 ·你能看到箱子的气场。 ·你能看到发电机的气场。",
+      "en": "After being idle for 2s, within 24m, until you start moving: You see the Killer's Aura. You see the Auras of Chests. You see the Auras of Generators."
+    },
+    "Finesse": {
+      "tier": "B",
+      "pick": 10.2,
+      "games": 5678,
+      "zh": "健康状态下，快速翻越速度加快20%。 快速翻越后的冷却时间：30秒。",
+      "en": "While healthy, you fast-vault 20% faster. Whenever you fast-vault, cooldown: 30s."
+    },
+    "Hardened": {
+      "zh": "在你净化或祝福一处图腾并解锁一个箱子后，每当你要尖叫时，改为显示杀手气场5秒。",
+      "en": "When you have blessed or cleansed a Totem and unlocked a Chest, whenever you would scream, you see the Killer's Aura for 5s instead."
+    },
+    "Specialist": {
+      "tier": "C",
+      "pick": 0.5,
+      "games": 275,
+      "zh": "每次打开或翻找箱子时，获得1层印记，至多6层。 修理发电机期间，完成一次完美普通检定，消耗所有印记。每层印记会使发电机获得4%永久进度。",
+      "en": "Whenever you rummage or unlock a Chest, you earn 1 Token, up to 6. While repairing a Generator, whenever you hit a great basic Skill Check, spend all Tokens. For each Token spent, the Generator gains 4% permanent progress."
+    },
+    "Hex: Wretched Fate": {
+      "zh": "首次有发电机修理完成后，一处晦暗图腾将被点亮。 血祭品： ·修理速度减慢33%。 ·可以看到12米范围内厄咒图腾的气场。",
+      "en": "The first time a Generator is completed, a Dull Totem ignites. The Obsession: Repairs 33% slower. Sees the Hex Totem's Aura within 12m."
+    },
+    "Human Greed": {
+      "zh": "当有逃生者进入未开启的箱子附近8米范围内，你将看到该逃生者气场，持续5秒。 你可以关闭已开启的箱子。冷却时间：10秒。 你可以看到未开启箱子的气场。",
+      "en": "Whenever a Survivor gets within 8m of a locked Chest, you see their Aura for 5s. You can lock unlocked Chests. Cooldown: 10s. You see the Auras of locked Chests."
+    },
+    "Dominance": {
+      "zh": "每个图腾首次被祝福或净化时： ·将会被封锁25秒。 ·该逃生者发出尖叫声。 ·你可以看到其气场，持续5秒。",
+      "en": "The first time each Totem is being blessed or cleansed by a Survivor: It is blocked for 25s. They scream. You see their Aura for 5s."
+    },
+    "Eyes of Belmont": {
+      "tier": "C",
+      "pick": 0.5,
+      "games": 301,
+      "zh": "每当有发电机修理完成时，你可以看到杀手气场，持续3秒。 每当你看到杀手气场一段时间后，气场显示时间延长2秒。",
+      "en": "Whenever a Generator is completed, you see the Killer's Aura for 3s. Whenever you see the Killer's Aura for a duration, it is 2s longer."
+    },
+    "Exultation": {
+      "tier": "A",
+      "pick": 0.4,
+      "games": 203,
+      "zh": "当你用木板击晕杀手时： ·如果可能，你的道具稀有度将升至下一稀有度等级。 ·如果道具升级，耐久度将恢复75%。 冷却时间：20秒。",
+      "en": "Whenever you Pallet-stun the Killer: Your item rarity is upgraded to the next tier, if possible. If the item was upgraded, it recharges 75% Charges. Cooldown: 20s."
+    },
+    "Moment of Glory": {
+      "tier": "S",
+      "pick": 1,
+      "games": 532,
+      "zh": "当你翻找或解锁1个箱子后，非不治状态下，受伤时会陷入不治状态。 60秒后，如果你没有被击倒，你将立即被治愈。",
+      "en": "After you rummage or unlock 1 Chest, while not Broken, when you become injured, gain Broken. After 60s, if you are not downed, you are instantly healed."
+    },
+    "All-Shaking Thunder": {
+      "zh": "从1.2米以上高度坠落后，突进攻击距离增加75%，持续25秒。冷却时间：5秒。",
+      "en": "Whenever you fall from at least 1.25m, your lunge-attacks are 75% longer for 25s. Cooldown: 5s."
+    },
+    "No Quarter": {
+      "zh": "当逃生者自我治疗至75%进度时，触发特殊检定。如果有一次检定失败或停止治疗，该逃生者将受到不治状态影响，持续30秒。",
+      "en": "While self-healing, whenever a Survivor has 75% progress, they get special Skill Checks. If they miss one of these or stop healing, they gain Broken for 30s."
+    },
+    "Scourge Hook: Jagged Compass": {
+      "tier": "A",
+      "pick": 2.4,
+      "games": 195,
+      "zh": "对局开始时，随机4处钩子将变为天灾钩子。 每当有逃生者被救下钩子时，该钩子会变为天灾钩子。 当你将逃生者挂上天灾钩子时，你将看到修理进度最高的发电机的气场，持续10秒。",
+      "en": "When the trial starts, 4 random Hooks become Scourge Hooks. Whenever a Survivor is unhooked, the Hook becomes a Scourge Hook. Whenever you hook a Survivor on a Scourge Hook, for 10s, you see the Aura of the Generator with the most progress."
+    },
+    "Clean Break": {
+      "zh": "完成治疗另一名逃生者后，且正在被其他逃生者治疗时，按下E获得不治状态。 45秒后，如果处于非濒死状态下，你将立即恢复健康。",
+      "en": "Whenever you finish healing another Survivor, while being healed by another Survivor, use Activatable Button1 to gain Broken. After 45s, if you are not downed, you are instantly healed."
+    },
+    "Invocation: Treacherous Crows": {
+      "zh": "在地下室靠近圆圈时，按下F祈祷。祈祷期间，其他逃生者可以看到你的气场并加入祈祷。 当祈祷完成时： ·每当杀手惊扰乌鸦，如果有逃生者在杀手恐惧范围内，所有逃生者可以看到杀手气场，持续2秒。 ·你会受伤。 ·你会受到不治状态影响。 每场对局仅能完成一次祈祷。",
+      "en": "While in the Basement next to the circle, use Activatable Button2 to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed: Whenever the Killer scares a Crow while a Survivor is in their Terror Radius, all Survivors see the Killer's Aura for 2s. You become injured. You gain Broken. Each Invocation can only be completed once per trial."
+    },
+    "Shoulder the Burden": {
+      "tier": "B",
+      "pick": 1,
+      "games": 572,
+      "zh": "每场对局一次，若你的上钩状态少于2次，在被钩住的逃生者旁，按下E解救该逃生者： ·该逃生者失去1次上钩状态。 ·你增加1次上钩状态。 ·你发出尖叫声。 ·你会受伤。 ·你受到不治状态影响，持续120秒。",
+      "en": "Once per trial, if you have less than 2 Hook States while you are next to a hooked Survivor, use Activatable Button2 to unhook them: They lose 1 Hook State. You gain 1 Hook State. You scream. You become Injured. You gain Broken for 120s."
+    },
+    "Forever Entwined": {
+      "tier": "B",
+      "pick": 1.3,
+      "games": 106,
+      "zh": "每当有逃生者受到伤害，你会获得1层印记，至多8层。 每层印记会使： ·你将逃生者挂上钩子的速度加快4%。 ·你捡起和扔下逃生者的速度加快4%。",
+      "en": "Whenever a Survivor takes damage, you earn 1 Token, up to 8. For each Token: You hook Survivors 4% faster. You pick-up and drop Survivors 4% faster."
+    },
+    "Hex: Nothing but Misery": {
+      "zh": "使用普通攻击伤害逃生者4次后，一处晦暗图腾将被点亮。 每当你使用普通攻击伤害逃生者时： ·该逃生者会受到5%减速状态影响，持续15秒。 ·该逃生者翻越速度减慢10%，持续15秒。",
+      "en": "After you damage Survivors with a basic-attack 4 times, a Dull Totem ignites. Whenever you damage a Survivor with a basic-attack: They gain 5% Hindered for 15s. They vault 10% slower for 15s."
+    },
+    "None Are Free": {
+      "zh": "每名逃生者首次被钩住时，你获得1层印记。 当所有发电机修理完成后，每层印记： ·封锁未被放倒的木板16秒。 ·封锁窗口16秒。",
+      "en": "The first time you hook each Survivor, earn 1 Token. When all Generators are completed, for each Token: Upright Pallets are blocked for 16s. Windows are blocked for 16s."
+    },
+    "Do No Harm": {
+      "tier": "B",
+      "pick": 0.8,
+      "games": 426,
+      "zh": "治疗另一名逃生者时，其所拥有的每一次上钩状态： ·你的治疗速度加快40%。 ·完成完美的普通检定可额外获得3%进度。 ·触发普通检定的概率增加5%。",
+      "en": "While healing another Survivor, for each Hook State they have: You heal 40% faster. Great basic Skill Checks grant 3% more progress. Basic Skill Checks are 5% more likely to appear."
+    },
+    "Duty of Care": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 182,
+      "zh": "健康状态下，每当你承受保护攻击时，你附近12米范围内的其他逃生者将获得25%急速状态，持续6秒。",
+      "en": "While healthy, whenever you take a protection hit, other Survivors within 12m gain 25% Haste for 6s."
+    },
+    "Rapid Response": {
+      "zh": "当你快速离开储物柜时，你会受到疲劳状态影响，持续20秒。 当你受到疲劳状态影响时，你可以看到杀手气场，持续2秒。",
+      "en": "Whenever you fast-exit a Locker, you gain Exhausted for 20s. Whenever you gain Exhausted, you see the Killer's Aura for 2s."
+    },
+    "Haywire": {
+      "zh": "开启进度达到80%以上的出口大门会以100%速度回退。 回退时，逃生者会看到出口大门灯随机频闪。",
+      "en": "Exit Gate Switches with at least 80% progress regress at 100% speed. While they are regressing, Survivors see the Exit Gate Lights flicker randomly."
+    },
+    "Help Wanted": {
+      "tier": "C",
+      "pick": 1.3,
+      "games": 109,
+      "zh": "每当你破坏一台发电机时，该发电机进入侵入状态。 当被侵入的发电机修理完成时： ·你成功普通攻击的冷却时间将缩短25%，持续90秒。 ·无人修理的发电机会以150%的速度回退，持续90秒。 ·其它发电机移除侵入状态。 同一时间至多3台发电机处于侵入状态。",
+      "en": "Whenever you damage a Generator, it is compromised. When any compromised Generator is completed by Survivors: Your successful basic-attack cooldowns are 25% shorter for 90s. Generators not being repaired regress at 150% speed for 90s. Other Generators lose compromised. Up to 3 Generators can be compromised at a time."
+    },
+    "Phantom Fear": {
+      "zh": "当处于你恐惧范围内的逃生者看向你时，该逃生者会发出尖叫声，其气场对你可见，持续2秒。冷却时间：60秒。",
+      "en": "Whenever a Survivor within your Terror Radius looks at you, they scream, then you see their Aura for 2s. Cooldown: 60s."
+    },
+    "Apocalyptic Ingenuity": {
+      "zh": "在你翻找或解锁1个箱子后，在破损木板旁，长按E3秒可以创建一个易碎木板。 你能看到32米范围内破损木板的气场。",
+      "en": "After you rummage or unlock 1 Chest, while next to a Broken Pallet, use Activatable Button1 for 3s to create a Fragile Pallet. Within 32m, you see the Auras of Broken Pallets."
+    },
+    "Come and Get Me!": {
+      "zh": "每当你解救一名逃生者，蹲伏且闲置时，按下E，附近24米范围内受伤和濒死的逃生者： ·不会留下血泊，持续15秒。 ·不会留下血丝划痕，持续15秒。 发出尖叫声，杀手可以看到你的气场，持续5秒。",
+      "en": "Whenever you unhook a Survivor, while crouched and idle, use Activatable Button1 to have injured and downed Survivors within 24m: Make no Grunts of Pain for 15s. Leave no Pools of Blood for 15s. Leave no Scratch Marks for 15s. You scream, then the Killer sees your Aura for 5s."
+    },
+    "Teamwork: Toughen Up": {
+      "zh": "受伤期间，在你附近24米范围内，每当另一名逃生者致盲或使用木板击晕杀手时，在30秒内： ·你不会发出痛苦呻吟声。 ·你不会留下血丝划痕。 ·你不会留下血泊。",
+      "en": "While injured, whenever another Survivor within 24m of you blinds or Pallet-stuns the Killer, for 30s: You make no Grunts of Pain. You leave no Pools of Blood. You leave no Scratch Marks."
+    },
+    "Conviction": {
+      "tier": "C",
+      "pick": 2.4,
+      "games": 1305,
+      "zh": "完成治疗1名其他逃生者后，处于濒死状态下且完成至少25%恢复进度，按下E可以立即恢复。 你会受到不治状态影响，30秒后，你将再次陷入濒死状态。",
+      "en": "After you finish healing 1 other Survivor, while downed with at least 25% recovery, use Activatable Button1 to recover instantly. You gain Broken, then, after 30s, you are downed instantly."
+    },
+    "Last Stand": {
+      "tier": "D",
+      "pick": 1.3,
+      "games": 694,
+      "zh": "在杀手恐惧范围内躲藏90秒后，当你快速翻越时，如果杀手在附近2.5米范围内，可以将其击晕3秒，每场对局一次。",
+      "en": "After hiding for 90s within the Killer's Terror Radius, when you fast-vault, once per trial, stun the Killer for 3s if they are within 2.5m."
+    },
+    "Teamwork: Throw Down": {
+      "zh": "每当你致盲或使用木板击晕杀手时，附近24米范围内的其他受伤逃生者，在10秒内： ·获得坚忍状态。 ·看到杀手气场。",
+      "en": "Whenever you blind or Pallet-stun the Killer, for 10s, other injured Survivors within 24m: Gain Endurance. See the Killer's Aura."
+    },
+    "Hex: Overture of Doom": {
+      "zh": "对局开始时，一处晦暗图腾将被点亮，距离该图腾最远的发电机将受到诅咒。 当逃生者修理受诅咒发电机5秒后： · 你将获得无法侦测状态，持续30秒。 · 在此期间，你的恐惧范围将转移至该发电机。 当该发电机修理完成时，下一台距离最近的发电机将会受到诅咒。",
+      "en": "When the trial starts, a Dull Totem ignites and hexes the farthest Generator from it. After a Survivor repairs the hexed Generator for 5 seconds: You gain Undetectable for 30s. For that time, your Terror Radius is set to that Generator. When the hexed Generator is repaired, the next farthest Generator is hexed."
+    },
+    "Ravenous": {
+      "tier": "A",
+      "pick": 1.3,
+      "games": 106,
+      "zh": "每名逃生者首次被钩住时，你获得1层印记。每层印记： ·搬运逃生者期间获得4%急速状态。 ·钩住逃生者速度加快4%。 拥有4层印记时，所有逃生者： ·发出尖叫声。 ·受到危险状态影响，持续70秒。",
+      "en": "The first time you hook each Survivor, you earn 1 Token. For each Token: Gain 4% Haste while carrying a Survivor. Hook Survivors 4% faster. When you have 4 Tokens, all Survivors: Scream. Gain Exposed for 70s."
+    },
+    "Wandering Eye": {
+      "zh": "开始追逐逃生者时，在接下来的5秒内，你能看到20米范围内所有其他受伤逃生者的气场。冷却时间：30秒。",
+      "en": "Whenever you start chasing a Survivor, for the next 5s, you see the Auras of all other injured Survivors within 20m. Cooldown: 30s."
+    },
+    "Ghost Notes": {
+      "tier": "B",
+      "pick": 0.7,
+      "games": 401,
+      "zh": "受到疲劳状态影响时，血丝划痕消失速度加快50%。 从疲劳状态恢复速度加快10%。",
+      "en": "While you have Exhausted, your Scratch Marks disappear 50% faster. You lose Exhausted 10% faster."
+    },
+    "One-Two-Three-Four!": {
+      "tier": "B",
+      "pick": 1.5,
+      "games": 826,
+      "zh": "闲置时，按下F开始表演，16米范围内逃生者可获得增益，持续至多15秒。表演期间，其他逃生者可以看到你的气场。在此期间，你会遇到特殊检定：治疗或修理时，普通检定出现概率增加20%。 完成表演90秒后，此效果结束。冷却时间：90秒。",
+      "en": "While idle, use Activatable Button2 to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. You get special Skill Checks during that time: while healing or repairing, basic Skill Checks are 20% more likely to appear. If you complete the performance, the effect ends after 90s. Cooldown: 90s."
+    },
+    "Road Life": {
+      "tier": "A",
+      "pick": 1.1,
+      "games": 638,
+      "zh": "受伤状态下，修理发电机时： ·每一次完成完美普通检定，获得1层印记。 ·每一次普通检定失败，失去1层印记。 拥有4层印记时，你可以治疗自己。消耗所有印记，治疗自己的速度加快10%。当你停止治疗，4秒后，此效果结束。",
+      "en": "While injured and repairing a Generator: Whenever you hit a great basic Skill Check, you earn 1 Token. Whenever you miss a basic Skill Check, you lose 1 token. When you have 4 Tokens, you can heal yourself. Spend all Tokens to heal yourself 10% faster. When you stop healing, this ends after 4s."
+    },
+    "Turn Back the Clock": {
+      "tier": "A",
+      "pick": 9.6,
+      "games": 784,
+      "zh": "钩住一名逃生者后，在接下来的60秒内，按E即可引爆20米范围内的目标发电机，使其失去10%进度并开始回退。",
+      "en": "After hooking a Survivor, for the next 60s, use Activatable Button1 to make target Generator you can see within 20m explode, lose 10% progress and start regressing."
+    },
+    "Secret Project": {
+      "tier": "B",
+      "pick": 2.7,
+      "games": 219,
+      "zh": "当有图腾被祝福或净化时，随机封锁一台未被封锁的发电机30秒。 当一台或多台发电机被封锁时，你将获得无法侦测状态，持续30秒。",
+      "en": "Whenever a Totem is blessed or cleansed, a random unblocked Generator is blocked for 30s. Whenever 1 or more Generators are blocked, you gain Undetectable for 30s."
+    },
+    "Hex: Hive Mind": {
+      "zh": "首次钩住逃生者时，一处晦暗图腾将被点亮。 发电机修理进度将以气场强度显示。 当剩余1台发电机时： ·所有发电机爆炸，失去10%进度并开始回退。 ·厄咒图腾熄灭。",
+      "en": "The first time you hook a Survivor, a Dull Totem ignites. The Auras of Generators show their progress. When 1 Generator remains: All Generators explode, lose 10% progress and start regressing. The Hex Totem is extinguished."
+    },
+    "Bada Bada Boom": {
+      "zh": "修理发电机进度达到20%后，在窗户旁，按下F可以设置陷阱，有效时间为60秒。在此期间，所有逃生者可以看到该窗户的气场。 当杀手翻越该窗户时，会发生爆炸，杀手将受到50%减速状态影响，持续4秒。",
+      "en": "After repairing 20% of Generators, while next to a Window, use Activatable Button2 to trap it for 60s. All Survivors see that Window's Aura for that time. When the Killer vaults that Window, the trap explodes and they gain 50% Hindered for 4s."
+    },
+    "Change of Plan": {
+      "zh": "对局开始时，你获得2层印记。 躲藏在储物柜中且持有非活动工具箱时，按F消耗1层印记，将工具箱及附加品转换为一个相同稀有度的医疗箱，耐久度为100%，和随机一项同稀有度附加品。",
+      "en": "When the trial starts, you earn 2 Tokens. While hiding in a Locker and holding a non-event Toolbox, use Activatable Button2 and spend 1 Token to transform your Toolbox and add-ons into a Med-Kit of the same rarity with 100% Charges and random add-ons of the same rarity."
+    },
+    "Teamwork: Full Circuit": {
+      "tier": "C",
+      "pick": 0.3,
+      "games": 169,
+      "zh": "每有一名逃生者和你共同修理发电机，成功检定区域就扩大25%。 和至少1名逃生者共同修理时，你的修理速度会加快5%。",
+      "en": "For each other Survivor repairing a Generator with you, good basic Skill Check zones are 25% bigger. While repairing with at least 1 other Survivor, you repair 5% faster."
+    },
+    "Extrasensory Perception": {
+      "tier": "C",
+      "pick": 0.6,
+      "games": 357,
+      "zh": "蹲伏4秒后： ·你可以看到不断扩大的、至多44米范围内的气场。 ·你获得销声匿迹状态。 ·你受到浑然不觉状态影响。 停止蹲伏或11秒后，此技能进入冷却，冷却时间：40秒。",
+      "en": "After crouching for 4s: You see Auras in an expanding radius up to 44m. You gain Elusive. You gain Oblivious. When you stop crouching, or after 11s, cooldown: 40s."
+    },
+    "We See You": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 242,
+      "zh": "每当杀手看到你的气场时，你获得1层印记。冷却时间：10秒。 当你拥有4层印记时，消耗所有印记，随后，所有逃生者将能看到杀手气场，持续15秒。",
+      "en": "Whenever the Killer sees your Aura, you earn 1 Token. Cooldown: 10s. When you have 4 Tokens, spend them all. Then, all Survivors see the Killer's Aura for 15s."
+    },
+    "Teamwork: Soft-Spoken": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 198,
+      "zh": "每有一名逃生者和你共同修理发电机，发电机发出的噪音范围就会缩小25%。 和至少1名其他逃生者共同修理时，你的修理速度会加快5%。",
+      "en": "For each other Survivor repairing a Generator with you, the range of Generator repair noises is 25% smaller. While repairing with at least 1 other Survivor, you repair 5% faster."
+    },
+    "A Place For Us": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 210,
+      "zh": "治疗另一名逃生者时，你们都会获得销声匿迹状态。 当你完成治疗血祭品时，你们都会获得销声匿迹状态，持续30秒。 对局开始时，你成为血祭品的概率较低。",
+      "en": "While healing another Survivor, you both gain Elusive. Whenever you finish healing the Obsession, you both gain Elusive for 30s. When the trial starts, you are less likely to be the Obsession."
+    },
+    "Five Moves Ahead": {
+      "tier": "A",
+      "pick": 18.4,
+      "games": 10248,
+      "zh": "当你在杀手恐惧范围内或正在被杀手追逐时： ·你能看见最近5个木板的气场。 ·扔下木板后，提早50%恢复移动。 ·当你扔下木板时，冷却时间：30秒。",
+      "en": "While you are in the Killer's Terror Radius or chased by the Killer: You see the Auras of the 5 closest Pallets. After you drop a Pallet, you start moving 50% earlier. Whenever you drop a Pallet, cooldown: 30s."
+    },
+    "Flow State": {
+      "tier": "A",
+      "pick": 2.1,
+      "games": 1187,
+      "zh": "每有一台发电机修理完成，你就会获得1层印记，至多5层。 每层印记会使： ·你祝福和净化图腾的速度加快15%。 ·你治疗的速度加快15%。 ·你解救逃生者的速度加快15%。",
+      "en": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: You bless and cleanse Totems 15% faster. You heal 15% faster. You unhook Survivors 15% faster."
+    },
+    "Rampage": {
+      "zh": "你普通摧毁木板或可破坏墙壁时，获得1层印记，至多13层。 你被致盲或木板击晕时，每层印记使你在接下来的13秒内获得1%急速状态。冷却时间：20秒。",
+      "en": "Whenever you basic-break a Pallet or Breakable Wall, you earn 1 Token, up to 13. Whenever you are blinded or Pallet-stunned, for the next 13s you gain 1% Haste for each Token. Cooldown: 20."
+    },
+    "Hex: Scared To Death": {
+      "zh": "钩住3名不同逃生者后，点亮1处暗晦图腾。 追杀逃生者期间，你普通摧毁木板时，周围13米内的逃生者： ·发出尖叫。 ·受到13%减速状态影响，持续3秒。",
+      "en": "After you hook 3 different Survivors, a Dull Totem ignites. While chasing a Survivor, whenever you basic-break a Pallet, Survivors within 13m: Scream. Gain 13% Hindered for 3s."
+    },
+    "Silent Shadow": {
+      "tier": "B",
+      "pick": 2.1,
+      "games": 170,
+      "zh": "当你钩住一名逃生者后，获得无法侦测状态，持续13秒。 所有发电机修理完成时，你获得无法侦测状态。",
+      "en": "Whenever you hook a Survivor, you gain Undetectable for 13s. When all Generators are completed, you gain Undetectable."
+    },
+    "Cross Examination": {
+      "tier": "B",
+      "pick": 0.4,
+      "games": 203,
+      "zh": "处于杀手的恐惧范围内并且没有被杀手追逐时，杀手会留下供你可见的高亮划痕，持续10秒。 处于杀手的高亮划痕上时，你获得销声匿迹状态。此状态将在5秒后结束。",
+      "en": "While in the Killer's Terror Radius and not being chased by the Killer, they leave Light Marks that last for 10s that you can see. While on the Killer's Light Marks, you gain Elusive. This ends after 5s."
+    },
+    "Lend A Hand": {
+      "tier": "B",
+      "pick": 0.5,
+      "games": 298,
+      "zh": "每当你祝福或净化1图腾后，当你治疗其他逃生者期间，每名逃生者仅生效一次，使用F给予其4次治疗进度。",
+      "en": "Whenever you bless or cleanse 1 Totem, while healing another Survivor and only once per Survivor, use Activatable Button2 to give them 4 permanent healing charges."
+    },
+    "Wide Open Throttle": {
+      "tier": "B",
+      "pick": 0.6,
+      "games": 355,
+      "zh": "当你快速翻越木板时： ·你获得15%急速，持续3秒。 ·木板将被重置并封锁60秒，且期间所有逃生者可看到其气场。 冷却时间：60秒。",
+      "en": "Whenever you fast-vault a Pallet: You gain 15% Haste for 3s. The Pallet is reset, blocked for 60s, and all Survivors see its Aura for that time. Cooldown: 60s."
+    },
+    "Celestial Witness": {
+      "tier": "A",
+      "pick": 2,
+      "games": 166,
+      "zh": "每30秒，如果血祭品距离你40米以上，其气场对你可见3秒。否则，最远的那名逃生者成为血祭品。",
+      "en": "Every 30s, if the Obsession is at least 40m away from you, you see their Aura for 3s. Otherwise, the farthest Survivor becomes the Obsession."
+    },
+    "Hex: Under Your Thumb": {
+      "zh": "首次有逃生者获得一次上钩状态时，一处晦暗图腾将被点亮。 当你附近32米范围内正在奔跑的逃生者获得急速状态时，你会收到提示。 奔跑中的逃生者一次可获得的急速状态不会超过15%。",
+      "en": "The first time a Survivor gains a Hook State, a Dull Totem ignites. Whenever a running Survivor gains Haste within 32m of you, you are alerted. Running Survivors cannot gain more than 15% Haste at a time."
+    },
+    "Lay Waste": {
+      "tier": "B",
+      "pick": 4.6,
+      "games": 379,
+      "zh": "每当你破坏发电机时，发电机的每一格修理进度会使其回退速度加快2%。冷却时间：45秒。",
+      "en": "Whenever you damage a Generator, for each Charge it has, it regresses 2% faster. Cooldown: 45s."
+    },
+    "Boon: Steadfast": {
+      "tier": "B",
+      "pick": 1.1,
+      "games": 641,
+      "zh": "在图腾旁，按E施加祝福，并创造一处独特恩赐图腾，整合你装备的所有恩赐技能。 恩赐范围内的发电机： · 回退速度减慢50%。 · 逃生者修理速度加快10%。 恩赐范围内逃生者可以看到受影响的发电机气场。",
+      "en": "While next to a Totem, use Activatable Button1 to bless it, creating a unique Boon Totem that combines all your Boons. Generators within the Boon's range: Regress 50% slower. Survivors repair them 10% faster. Survivors within the Boon's range see the Auras of affected Generators."
+    },
+    "Fruits of Your Labor": {
+      "zh": "每当一台发电机修理完成时，你获得1层印记。 当你结束修理发电机时，每层印记使你： ·获得5%急速状态，持续2秒。 ·获得20%治疗进度",
+      "en": "Whenever a Generator is completed, you earn 1 Token. Whenever you finish repairing a Generator, for each Token: You gain 5% Haste for 2s. You gain 20% healing progress."
+    },
+    "Salvation's Cry": {
+      "tier": "B",
+      "pick": 0.3,
+      "games": 150,
+      "zh": "当杀手开始追逐你时： · 你看到其他逃生者气场，持续3秒。 · 未被追逐的逃生者看到你的气场，持续5秒。 · 未被追逐的逃生者看到杀手气场，持续5秒。",
+      "en": "Whenever the Killer starts chasing you: You see the Auras of other Survivors for 3s. Survivors not being chased see your Aura for 5s. Survivors not being chased see the Killer's Aura for 5s."
+    },
+    "Funny Business": {
+      "tier": "D",
+      "pick": 8.1,
+      "games": 663,
+      "zh": "每当你破坏一台发电机时，你将获得10%急速状态，持续10秒，随机出现以下效果之一： ·10%急速状态延长5秒。 ·被击晕2秒。 ·受影响的发电机被封锁30秒。 ·出现彩色纸屑，但无事发生。 冷却时间：40秒。 同一效果不会连续出现两次。",
+      "en": "Whenever you damage a Generator, you gain 10% Haste for 10s and one of the following occurs at random: You retain your 10% Haste for 5s longer. You get stunned for 2s. The affected Generator is blocked for 30s. Confetti! But nothing happens. Cooldown: 40s. The same effect cannot happen twice in a row."
+    },
+    "Kill Spree": {
+      "tier": "D",
+      "pick": 3.4,
+      "games": 281,
+      "zh": "如果所有剩余逃生者都达到2次上钩状态并且所有发电机修理完成，你可以击杀逃生者。 击杀一名逃生者期间，两个出口大门开关会被封锁。击杀完成20秒后，此效果结束。",
+      "en": "When all remaining Survivors have 2 Hook States and all Generators are completed, you can kill Survivors. While killing a Survivor, both Exit Gate Switches are blocked. Whenever you finish killing a Survivor, this ends after 20s."
+    },
+    "Laughingstock": {
+      "tier": "D",
+      "pick": 3.8,
+      "games": 310,
+      "zh": "如果逃生者在修理完成的发电机附近12米范围内： ·受到疲劳状态影响。 ·受到浑然不觉状态影响。 离开此范围5秒后，此效果结束。 可以看到修理完成发电机的气场。",
+      "en": "Survivors within 12m of a completed Generator: Gain Exhausted. Gain Oblivious. When they leave this range, the effect ends after 5s. You see the Auras of completed Generators."
+    },
+    "Best Gift Ever": {
+      "tier": "B",
+      "pick": 2.1,
+      "games": 1192,
+      "zh": "对局开始时，拥有6层印记。 每当你首次扔下某一种类的道具时，消耗1层印记，该道具被消耗。随后，根据道具种类分别出现以下效果： ·手电筒：每当你击晕杀手时，该杀手会被致盲2秒。 ·迷雾瓶：每当你快速翻越时，5秒内，你的血丝划痕消失速度加快50%。 ·钥匙：每个箱子可以多翻找1次。 ·地图：气场对你可见持续时间延长1秒。 ·医疗箱：治疗另一名逃生者期间，你也以25%速度获得治疗进度。 ·工具箱：相距最近的3台发电机气场对你可见。",
+      "en": "At the start of the trial, you earn 6 Tokens. The first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type: Flashlight: Whenever you stun the Killer, they are also blinded for 2s. Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster. Key: You gain +1 rummage on each chest. Map: Auras you see for a duration last +1s. Medkit: While healing another Survivor, you also gain healing progress at 25% speed. Toolbox: You see the Auras of the 3 Generators closest to each other."
+    },
+    "Shared Trauma": {
+      "tier": "A",
+      "pick": 0.7,
+      "games": 363,
+      "zh": "当你承受保护攻击时，12米范围内所有逃生者在接下来的40秒内即使奔跑也能从疲劳状态中恢复。 你能看见32米范围内处于疲劳状态逃生者的气场。",
+      "en": "Whenever you take a protection hit, all Survivors within 12m recover from Exhausted while running for 40s. Within 32m, you see the Auras of Exhausted Survivors."
+    },
+    "Valkyrie's Rage": {
+      "tier": "A",
+      "pick": 3.3,
+      "games": 1829,
+      "zh": "被追逐30秒后，下一次用木板击晕杀手，眩晕持续时间延长75%。",
+      "en": "After being chased for 30s, the next time you Pallet-stun the Killer, they are stunned for 75% longer."
+    }
+  }
+}

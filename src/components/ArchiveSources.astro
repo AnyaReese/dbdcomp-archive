@@ -1,0 +1,37 @@
+---
+import {authors} from '../data/creator-picks';
+const {english=false}=Astro.props;
+const t=(zh:string,en:string)=>english?en:zh;
+---
+<aside id="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">{t('来源与署名','Sources and credits')}</h2>
+  <div>
+    <section>
+      <h3>{t('赛事简报','Match reports')}</h3>
+      <p>{t('简报由 B 站账号','Published on Bilibili by ')}<a href="https://space.bilibili.com/3546631626558260/dynamic">奥奥猫与拖把狗</a>{t('发布，本站经授权整理。各期作者及记者署名以当期原文为准，英文译文可对照中文原文阅读。','. Archived with permission. Each report links to the original for individual bylines and the Chinese source text.')}</p>
+    </section>
+    <section>
+      <h3>{t('社区专栏','Community picks')}</h3>
+      <p>{t('收录','Featuring ')}{authors.map((a,i)=><>{i>0?(english?(i===authors.length-1?' and ':', '):'、'):''}<a href={'https://space.bilibili.com/'+a.uid}>{a.name}</a></>)}{t('的教学、复盘和社区创作。视频通过 B 站播放器播放，图文链接至原帖。','. Videos play through Bilibili’s embedded player. Posts link to the original publications.')}</p>
+    </section>
+    <section>
+      <h3>{t('赛事平衡','Tournament balance')}</h3>
+      <p>{t('规则来自 ','Rules from ')}<a href="https://balancedbydaylight.com/">Balanced by Daylight</a>{t('，比赛以主办方最新公告为准。',' may differ from the organizer’s latest rulings. ')}<a href="https://dbdtoolbox.wiki/perk-ranking/">DBD Toolbox</a>{t(' 的 NightLight 评级反映社区对局表现，不代表赛事许可。',' uses NightLight public match data for ratings. Ratings do not determine tournament eligibility.')}</p>
+      <p>{t('游戏资料与效果说明参考 ','Game data and descriptions from ')}<a href="https://dbdwiki.com/">{t('DBD Wiki 中文站','DBD Wiki (Chinese)')}</a>{t('、',', ')}<a href="https://dbd.tricky.lol/">DBD API</a>{t('、',' and ')}<a href="https://deadbydaylight.wiki.gg/">Dead by Daylight Wiki</a>{t('。','.')}</p>
+    </section>
+    <section>
+      <h3>{t('AI 问答','Ask AI')}</h3>
+      <p>{t('问答参考往期简报、','Answers draw on archived reports, the ')}<a href="https://dbdcomp.com/teams">DBD Comp</a>{t(' 队伍目录和已收录的赛事记录。选手所属队伍以出处所列日期为准，历史记录可能与现役阵容不同。',' team directory and historical match records. A player’s team on the date cited may differ from their current roster.')}</p>
+    </section>
+  </div>
+</aside>
+<style>
+  #sources{margin:0 clamp(22px,7vw,110px);border-top:2px solid var(--ink);padding:24px 0 38px;scroll-margin-top:20px}
+  h2{font-size:23px;margin:0 0 20px}
+  div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6%}
+  h3{margin:0 0 5px;color:var(--red);font-size:15px}
+  p{margin:0;color:#4d6067;font-size:14px;line-height:1.8}
+  a{color:var(--ink);text-underline-offset:3px;text-decoration-color:#9eafb4}
+  a:hover{color:var(--red)}
+  @media(max-width:720px){div{grid-template-columns:1fr;gap:16px}}
+</style>

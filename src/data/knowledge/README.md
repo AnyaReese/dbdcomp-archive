@@ -1,8 +1,11 @@
-# 问答资料
+# DBDCOMP 资料库
 
-- `vol-18.json` 保存 Vol. 18 的章节、双语术语、队伍别名和当期选手记录。原文正文来自上一级的 `issues.json`。
-- `player-records.json` 用来补录其他出处的队伍记录。文件是 JSON 数组，每场比赛或每段有出处的阵容各录一条。
+在仓库根目录运行 `node scripts/inbox/server.mjs`，打开 http://127.0.0.1:4391/ 。使用 Node 24 或更高版本。首次启动会从仓库建立 SQLite 来源索引。更新公开来源文件后重新启动即可刷新。
 
-队伍记录填写 `handle`、`team`、`event`、`date`、`sourceTitle` 和 `sourceUrl`。日期用 `YYYY-MM-DD`，对应阵容或来源的日期。可加 `aliases`（字符串数组）、`match` 和 `role`。外援填 `guest`，国家队填 `national`。同一选手的历史记录按出处分别录入。
-
-发布时 GitHub Actions 会打包这些文件并运行 `node scripts/check-vol-18-retrieval.mjs`。问答会按别名检索 Vol. 18 原文，命中后交给 Workers AI 作答。队伍查询直接返回结构化的有出处记录。外部队伍资料需要先录入，才能进入问答。
+- `~/Library/Application Support/DBDCOMP/inbox.sqlite` 保存原始材料、截图、审核状态与本地来源索引。服务仅监听本机。链接作为出处保存，正文需粘贴或上传截图。macOS 使用系统 Vision 识别截图，识别结果需要人工核对。
+- 审核时手工填写可公开的来源 URL。只有确认过的选手记录会写入 `player-records.json`。同一选手同日同赛事出现不同队伍时需核对场次。发布前查看 Git 差异。
+- 本机收件箱使用 `~/Library/Application Support/DBDCOMP/extract.pem` 签名，Worker 使用 `worker/extract-public.json` 验签，通过已有 AI 绑定提取。私钥留在本机，严禁上传。更换设备时需安全迁移私钥或生成新密钥对并重新部署公钥。签名有效期 60 秒，提取每分钟限 6 次。点击提取才会发送该条文字（包括 OCR，最多 5000 字符），一次只生成一条候选，审核后才写入公开记录。
+- `directory.json` 保存 2026-12-16 查阅的 DBD Comp 目录快照。网页索引的抓取时间有差异。collectedOn 为采集日期。channels 仅列来源线索。fixtures 使用 UTC，赛程以主办方最新公告为准。
+- `player-records.json` 的 date 是来源日期。announcedOn 是公告日期。block 从 0 开始。role 可为 guest 或 national。出席、报名、替补、曾效力的记录要结合 event、match 和出处阅读。社区 Wiki 记录仅限标注的历史赛事。
+- `matches.json` 记录核对过的赛果和原文位置。两篇 Vol. 15 使用不同 slug。原文见上一级 issues.json，术语和别名见 vol-18.json、reference.json。
+- 运行 `node scripts/check-vol-18-retrieval.mjs` 重建全站问答索引并验证跨期查询。工作流在发布时执行同一命令。

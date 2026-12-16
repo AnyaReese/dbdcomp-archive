@@ -1,0 +1,76 @@
+---
+import issues from '../data/issues.json';
+import {englishReports} from '../data/english-catalog';
+import {authors,topics} from '../data/creator-picks';
+import {recentPicks,guideDay} from '../data/guide-order';
+import covers from '../data/guide-covers.json';
+import catalog from '../../public/balance-data/catalog.json';
+const {english=false}=Astro.props;
+const t=(zh:string,en:string)=>english?en:zh;
+const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const home=base+(english?'en/':'');
+const latest=english?englishReports[0].issue:issues[0];
+const pick=recentPicks.find(p=>Object.hasOwn(covers,p.id))!;
+const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'});
+---
+<div class="modules">
+  <article>
+    <a href={home+'issues/'+latest.slug+'/'}>
+      <div class="visual report"><img src={base.slice(0,-1)+latest.cover} alt="" fetchpriority="high"/></div>
+      <div class="caption">
+        <small>{t('最新简报','Latest report')} <time>{date.format(new Date(latest.publishedAt))}</time></small>
+        <h2>{english?englishReports[0].title:latest.title.replace(/^DBDCOMP赛事简报\s*/i,'').replace(/^vol\./i,'Vol. ')}</h2>
+      </div>
+    </a>
+    <a class="more" href="#issues">{t('全部简报','All reports')} <span>↓</span></a>
+  </article>
+  <article>
+    <a href={home+'guides/'+(pick.video?'#'+pick.id:'')} >
+      <div class="visual"><img src={base+'images/guides/'+pick.id+'.webp'} alt=""/></div>
+      <div class="caption">
+        <small>{t('社区专栏','Community')} <time>{guideDay(pick.id)}</time></small>
+        <h2>{english?pick.en:pick.zh}</h2>
+        <p>{authors[pick.author].name} · {topics[pick.topic][english?1:0]}</p>
+      </div>
+    </a>
+    <a class="more" href={home+'guides/'}>{t('浏览专栏','Browse community')} <span>→</span></a>
+  </article>
+  <article>
+    <a href={home+'balance/'}>
+      <div class="visual balance">
+        <img src={base+'balance-data/maps/IconMap_Ind_CoalTower.png'} alt=""/>
+        <div>{[132,160,207].map(id=><img src={base+'balance-data/perks/'+id+'.webp'} alt=""/>)}</div>
+      </div>
+      <div class="caption">
+        <small>{t('赛事平衡','Tournament balance')} <span>{catalog.profiles.length} {t('套规则','rulesets')}</span></small>
+        <h2>{t('查看禁用规则，检查比赛配装','Check bans and tournament builds')}</h2>
+        <p>{t('技能、配件、祭品与地图','Perks, add-ons, offerings and maps')}</p>
+      </div>
+    </a>
+    <a class="more" href={home+'balance/'}>{t('进入赛事平衡','Open balance tool')} <span>→</span></a>
+  </article>
+</div>
+<style>
+.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,28px);margin:22px clamp(22px,7vw,110px) 24px}
+article{border-radius:15px;overflow:hidden;background:white;box-shadow:0 3px 14px #14252b08;display:flex;flex-direction:column;border:1px solid var(--line)}
+a{text-decoration:none;display:block}
+article>a:first-child{flex:1}
+.visual{aspect-ratio:16/9;overflow:hidden;background:#172126;position:relative}
+.visual>img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.report>img{object-position:center 35%}
+.balance>img{opacity:.55}
+.balance div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.balance div img{width:27%;filter:drop-shadow(0 5px 10px #0009)}
+.balance div img:nth-child(2){width:32%;margin:0 -3%;z-index:1}
+.caption{padding:18px 20px 0}
+small,.more{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+small,.more span,a:hover h2,.more:hover{color:var(--red)}
+time,small span,p{color:#596b71;font-size:13px;font-weight:400}
+h2{font-size:clamp(18px,1.5vw,25px);line-height:1.32;margin:10px 0 0;letter-spacing:-.02em}
+p{margin:9px 0 0}
+.more{padding:16px 20px}
+.more span{font-size:21px}
+@media(prefers-reduced-motion:no-preference){a:hover .visual>img{transform:scale(1.04)}}
+@media(max-width:900px){.modules{grid-template-columns:1fr}.visual{width:38%;aspect-ratio:16/10;float:left;margin-right:16px;border-radius:9px}article{display:block;padding:12px}.caption{padding:0}.more{padding:7px 0 0;margin-left:calc(38% + 16px)}h2{font-size:17px;margin-top:6px}}
+@media(max-width:540px){.modules{margin-block:14px}.visual{width:100%;float:none;aspect-ratio:2.2;margin:0 0 12px}.more{margin:0;padding:10px 2px 0}.caption{padding-inline:2px}}
+</style>

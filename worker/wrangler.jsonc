@@ -4,7 +4,10 @@
   "compatibility_date": "2026-11-27",
   "workers_dev": true,
   "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "VIEWS", "class_name": "ArchiveViews" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArchiveViews"] }],
   "ratelimits": [
+    { "name": "VIEW_LIMITER", "namespace_id": "1802", "simple": { "limit": 60, "period": 60 } },
     {
       "name": "ASK_LIMITER",
       "namespace_id": "1801",

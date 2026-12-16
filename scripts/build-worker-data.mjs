@@ -1,14 +1,24 @@
 import { readFile, writeFile } from 'node:fs/promises';
-
-const fromData = (file) => readFile(new URL(`../src/data/${file}`, import.meta.url), 'utf8').then(JSON.parse);
+import { normalize } from '../src/data/knowledge/player-teams.mjs';
 
 export async function buildWorkerData() {
-  const [knowledge, issues] = await Promise.all([fromData('knowledge/vol-18.json'), fromData('issues.json')]);
-  const issue = issues.find(({ id }) => id === knowledge.issueId);
-  if (!issue) throw new Error('Vol. 18 is missing from the archive');
-  const snapshot = {
-    title: issue.title,
-    paragraphs: issue.blocks.map((block) => block.nodes?.map(({ text }) => text).join('') ?? ''),
-  };
-  await writeFile(new URL('../worker/issue.generated.json', import.meta.url), JSON.stringify(snapshot));
+  const issues = JSON.parse(await readFile(new URL('../src/data/issues.json', import.meta.url), 'utf8'));
+  const documents = [];
+  const postings = Object.create(null);
+  for (const issue of issues) {
+    for (const [index, block] of issue.blocks.entries()) {
+      const text = block.nodes?.map(n => n.text).join('').trim();
+      if (!text) continue;
+      // The supplied English edition omits this personal medical update.
+      if (issue.slug === 'vol-15-53357303' && text.includes('KL的手术')) continue;
+      const id = documents.length;
+      documents.push({ slug: issue.slug, index, text });
+      for (const token of new Set(normalize(text).match(/[a-z0-9]+/g))) {
+        (postings[token] ??= []).push(id);
+      }
+    }
+  }
+  const metadata = Object.fromEntries(issues.map(({ slug, title, sourceUrl, publishedAt, volume }) =>
+    [slug, { title, url: sourceUrl, date: publishedAt.slice(0, 10), volume }]));
+  await writeFile(new URL('../worker/issue.generated.json', import.meta.url), JSON.stringify({ metadata, documents, postings }));
 }

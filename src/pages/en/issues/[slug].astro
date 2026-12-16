@@ -32,7 +32,7 @@ for (const [index, block] of issue.blocks.entries()) {
     const schedule = isScheduleHeading(text);
     const id = schedule && !sections.some((section) => section.id === 'schedule') ? 'schedule' : `section-${index}`;
     sections.push({ id, title: translatedText(index), indexes: [], schedule, results: text.includes('结果') });
-  } else if (block.type === 'image' || (text && !/^[—–-]+$/.test(text) && !isRepeatedSpoilerWarning(issue.blocks, index))) {
+  } else if (block.type === 'image' || (translatedText(index) && text && !/^[—–-]+$/.test(text) && !isRepeatedSpoilerWarning(issue.blocks, index))) {
     sections.at(-1).indexes.push(index);
   }
 }

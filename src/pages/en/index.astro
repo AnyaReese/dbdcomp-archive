@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ArchiveSources from '../../components/ArchiveSources.astro';
+import HomeModules from '../../components/HomeModules.astro';
 import ArchiveAsk from '../../components/ArchiveAsk.astro';
 import { englishReports } from '../../data/english-catalog';
 
@@ -8,9 +10,10 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/
 ---
 <Base lang="en">
   <ArchiveAsk english />
+  <HomeModules english />
   <section class="archive-intro" id="issues">
     <div>
-      <h1>Recent reports</h1>
+      <h1>All reports</h1>
       <p>English editions of the DBDCOMP competitive Dead by Daylight reports.</p>
     </div>
   </section>
@@ -31,6 +34,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/
       </article>;
     })}
   </div>
+  <ArchiveSources english />
 </Base>
 
 <style>
@@ -38,6 +42,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/
     border-top: 0; }
   h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); }
   .archive-intro p { color: var(--muted); margin: 8px 0 0; }
-  .issue-grid { padding-top: 12px; }
+  .issue-grid { padding-top: 12px; padding-bottom: 44px; }
   .read-more { margin-top: 16px; }
 </style>

@@ -1,0 +1,818 @@
+{
+  "collectedOn": "2026-12-16",
+  "teams": [
+    {
+      "team": "Apocalypxia",
+      "sourceUrl": "https://dbdcomp.com/teams/apocalypxia",
+      "players": [
+        {
+          "handle": "h a p p y",
+          "position": "Captain"
+        },
+        {
+          "handle": "J.R",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "L E I L A"
+        },
+        {
+          "handle": "Mathixcs"
+        },
+        {
+          "handle": "Nygma"
+        },
+        {
+          "handle": "Anxx"
+        },
+        {
+          "handle": "Mezo"
+        },
+        {
+          "handle": "Amnsiedansita"
+        }
+      ]
+    },
+    {
+      "team": "Azalea",
+      "sourceUrl": "https://dbdcomp.com/teams/azalea",
+      "players": [
+        {
+          "handle": "Niheii",
+          "position": "Captain"
+        },
+        {
+          "handle": "Zafi",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Milay"
+        },
+        {
+          "handle": "Nea7x"
+        },
+        {
+          "handle": "1nno"
+        },
+        {
+          "handle": "Lilith"
+        },
+        {
+          "handle": "Mira"
+        }
+      ]
+    },
+    {
+      "team": "Escalation",
+      "sourceUrl": "https://dbdcomp.com/teams/escalation",
+      "players": [
+        {
+          "handle": "xTheBirdOfHermesX",
+          "position": "Captain"
+        },
+        {
+          "handle": "MetalBro",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "sandwa"
+        },
+        {
+          "handle": "pablo"
+        },
+        {
+          "handle": "bunbunluvzyou"
+        },
+        {
+          "handle": "frostburn"
+        },
+        {
+          "handle": "rororoxor"
+        },
+        {
+          "handle": "banana<3hannah"
+        },
+        {
+          "handle": "hannah18"
+        },
+        {
+          "handle": "OmahaReaper"
+        },
+        {
+          "handle": "The_Voice"
+        },
+        {
+          "handle": "DeathShores"
+        }
+      ]
+    },
+    {
+      "team": "Estradiol",
+      "sourceUrl": "https://dbdcomp.com/teams/estradiol",
+      "players": [
+        {
+          "handle": "Autumn",
+          "position": "Captain"
+        },
+        {
+          "handle": "Abby",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Numia"
+        },
+        {
+          "handle": "Pelany"
+        },
+        {
+          "handle": "Remylea"
+        },
+        {
+          "handle": "Serenity"
+        },
+        {
+          "handle": "Squish"
+        }
+      ]
+    },
+    {
+      "team": "Fenrir",
+      "sourceUrl": "https://dbdcomp.com/teams/fenrir",
+      "players": [
+        {
+          "handle": "Reapz",
+          "position": "Captain"
+        },
+        {
+          "handle": "Miska",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "T2"
+        },
+        {
+          "handle": "Vanil"
+        },
+        {
+          "handle": "Benimaru"
+        },
+        {
+          "handle": "Bootsyes"
+        },
+        {
+          "handle": "Sora"
+        }
+      ]
+    },
+    {
+      "team": "Glamour",
+      "sourceUrl": "https://dbdcomp.com/teams/glamour",
+      "players": [
+        {
+          "handle": "Yemen",
+          "position": "Captain"
+        },
+        {
+          "handle": "Christian",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Meddz"
+        },
+        {
+          "handle": "Qayzo"
+        },
+        {
+          "handle": "Kvn"
+        },
+        {
+          "handle": "Nate"
+        },
+        {
+          "handle": "Angel"
+        }
+      ]
+    },
+    {
+      "team": "Incured",
+      "sourceUrl": "https://dbdcomp.com/teams/incured",
+      "players": [
+        {
+          "handle": "Trikz",
+          "position": "Captain"
+        },
+        {
+          "handle": "BillNonGrata"
+        },
+        {
+          "handle": "Salty"
+        },
+        {
+          "handle": "Metal"
+        },
+        {
+          "handle": "Matiso"
+        },
+        {
+          "handle": "Broakman"
+        },
+        {
+          "handle": "Sonic"
+        },
+        {
+          "handle": "Jonas"
+        }
+      ]
+    },
+    {
+      "team": "Invasion",
+      "sourceUrl": "https://dbdcomp.com/teams/invasion",
+      "players": [
+        {
+          "handle": "Jorge",
+          "position": "Captain"
+        },
+        {
+          "handle": "Cookie"
+        },
+        {
+          "handle": "From_England"
+        },
+        {
+          "handle": "Infinjtee"
+        },
+        {
+          "handle": "Lumo"
+        },
+        {
+          "handle": "Nathan_J_B"
+        },
+        {
+          "handle": "PotatoLegion"
+        },
+        {
+          "handle": "Sei"
+        },
+        {
+          "handle": "TheBigBeardedBoy"
+        },
+        {
+          "handle": "hex_lover"
+        }
+      ]
+    },
+    {
+      "team": "Los Salamancas",
+      "sourceUrl": "https://dbdcomp.com/teams/los-salamancas",
+      "players": [
+        {
+          "handle": "Def Jukies",
+          "position": "Captain"
+        },
+        {
+          "handle": "Tako Salvaje"
+        },
+        {
+          "handle": "o5council"
+        },
+        {
+          "handle": "Gloomi"
+        },
+        {
+          "handle": "Eons"
+        }
+      ]
+    },
+    {
+      "team": "Mercy",
+      "sourceUrl": "https://dbdcomp.com/teams/mercy",
+      "players": [
+        {
+          "handle": "B4NDIT",
+          "position": "Captain"
+        },
+        {
+          "handle": "Mircht",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Vobbo"
+        },
+        {
+          "handle": "Tylion"
+        },
+        {
+          "handle": "Mada"
+        }
+      ]
+    },
+    {
+      "team": "Neurotika",
+      "sourceUrl": "https://dbdcomp.com/teams/neurotika",
+      "players": [
+        {
+          "handle": "Ventu",
+          "position": "Captain"
+        },
+        {
+          "handle": "DaZ"
+        },
+        {
+          "handle": "HydreN"
+        },
+        {
+          "handle": "TuKi"
+        },
+        {
+          "handle": "S2_ewe"
+        },
+        {
+          "handle": "Strinnity"
+        }
+      ]
+    },
+    {
+      "team": "Oboy",
+      "sourceUrl": "https://dbdcomp.com/teams/oboy",
+      "players": [
+        {
+          "handle": "Obii",
+          "position": "Captain"
+        },
+        {
+          "handle": "rez",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Mathis"
+        },
+        {
+          "handle": "Daimao"
+        },
+        {
+          "handle": "Hitboxez"
+        },
+        {
+          "handle": "Lemagic"
+        },
+        {
+          "handle": "Rocket"
+        },
+        {
+          "handle": "Vlaas"
+        }
+      ]
+    },
+    {
+      "team": "Odyssey",
+      "sourceUrl": "https://dbdcomp.com/teams/odyssey",
+      "players": [
+        {
+          "handle": "cyber",
+          "position": "Captain"
+        },
+        {
+          "handle": "nicholas",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "juls"
+        },
+        {
+          "handle": "collin"
+        },
+        {
+          "handle": "pacer"
+        },
+        {
+          "handle": "sparky"
+        },
+        {
+          "handle": "intimi"
+        },
+        {
+          "handle": "goose"
+        }
+      ]
+    },
+    {
+      "team": "Onyx",
+      "sourceUrl": "https://dbdcomp.com/teams/onyx",
+      "players": [
+        {
+          "handle": "Scroily",
+          "position": "Captain"
+        },
+        {
+          "handle": "Bueay"
+        },
+        {
+          "handle": "Eren"
+        },
+        {
+          "handle": "Hendrix"
+        },
+        {
+          "handle": "Ilo"
+        },
+        {
+          "handle": "Rhyme"
+        },
+        {
+          "handle": "Uobecs"
+        }
+      ]
+    },
+    {
+      "team": "Scarlett",
+      "sourceUrl": "https://dbdcomp.com/teams/scarlett",
+      "players": [
+        {
+          "handle": "Lmn",
+          "position": "Captain"
+        },
+        {
+          "handle": "LVDuck"
+        },
+        {
+          "handle": "Jas"
+        },
+        {
+          "handle": "Bob"
+        },
+        {
+          "handle": "Dage"
+        },
+        {
+          "handle": "Cade"
+        },
+        {
+          "handle": "Cheeff"
+        },
+        {
+          "handle": "Veesh"
+        }
+      ]
+    },
+    {
+      "team": "Serein",
+      "sourceUrl": "https://dbdcomp.com/teams/serein",
+      "players": [
+        {
+          "handle": "Haze",
+          "position": "Captain"
+        },
+        {
+          "handle": "Freeze",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Ratz"
+        },
+        {
+          "handle": "MX"
+        },
+        {
+          "handle": "Valdes"
+        },
+        {
+          "handle": "Fasti"
+        }
+      ]
+    },
+    {
+      "team": "Shadow",
+      "sourceUrl": "https://dbdcomp.com/teams/shadow",
+      "players": [
+        {
+          "handle": "chucky",
+          "position": "Captain"
+        },
+        {
+          "handle": "pupy",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "hyper"
+        },
+        {
+          "handle": "nightz"
+        },
+        {
+          "handle": "sweep"
+        },
+        {
+          "handle": "mitro"
+        },
+        {
+          "handle": "kairone"
+        },
+        {
+          "handle": "manopredas"
+        },
+        {
+          "handle": "aespa"
+        },
+        {
+          "handle": "artur"
+        }
+      ]
+    },
+    {
+      "team": "Sinners",
+      "sourceUrl": "https://dbdcomp.com/teams/sinners",
+      "players": [
+        {
+          "handle": "Bucky",
+          "position": "Captain"
+        },
+        {
+          "handle": "weeJasonn",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Manolo"
+        },
+        {
+          "handle": "Powa"
+        },
+        {
+          "handle": "Fedenit"
+        },
+        {
+          "handle": "smsfr"
+        }
+      ]
+    },
+    {
+      "team": "SPARTIATE",
+      "sourceUrl": "https://dbdcomp.com/teams/spartiate",
+      "players": [
+        {
+          "handle": "J-DEMON",
+          "position": "Captain"
+        },
+        {
+          "handle": "Hide In Mom",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "GROOT OFF"
+        },
+        {
+          "handle": "PAPA TM-VYN"
+        },
+        {
+          "handle": "PATKO"
+        }
+      ]
+    },
+    {
+      "team": "Tragedy",
+      "sourceUrl": "https://dbdcomp.com/teams/tragedy",
+      "players": [
+        {
+          "handle": "Nu",
+          "position": "Captain"
+        },
+        {
+          "handle": "Vain",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Weary"
+        },
+        {
+          "handle": "Addxct"
+        },
+        {
+          "handle": "Spacey"
+        },
+        {
+          "handle": "Xylic"
+        },
+        {
+          "handle": "Soda"
+        }
+      ]
+    },
+    {
+      "team": "Zeraphis",
+      "sourceUrl": "https://dbdcomp.com/teams/zeraphis",
+      "players": [
+        {
+          "handle": "graxo",
+          "position": "Captain"
+        },
+        {
+          "handle": "pukuos",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Myth1c"
+        },
+        {
+          "handle": "Lara"
+        },
+        {
+          "handle": "artax"
+        },
+        {
+          "handle": "sweno"
+        }
+      ]
+    }
+  ],
+  "organisations": [
+    {
+      "name": "Altruism League",
+      "url": "https://dbdcomp.com/t/altruism-league-season-5"
+    },
+    {
+      "name": "Arcadia League",
+      "url": "https://dbdcomp.com/t/arcadia-league",
+      "fixtures": [
+        {
+          "utc": "2026-12-19T19:00:00Z",
+          "title": "SEASON 1 - ECLIPSE MAIN STAGE LB R3 - PETROLEUM VS SINNERS"
+        }
+      ]
+    },
+    {
+      "name": "Ascension League",
+      "url": "https://dbdcomp.com/t/ascension-league"
+    },
+    {
+      "name": "Ashen Trials",
+      "url": "https://dbdcomp.com/t/ashen-trials",
+      "fixtures": [
+        {
+          "utc": "2026-12-19T15:00:00Z",
+          "title": "Season 2 Invictus vs Mercy | Semifinals"
+        }
+      ]
+    },
+    {
+      "name": "Champions of the Fog",
+      "url": "https://dbdcomp.com/t/champions-of-the-fog"
+    },
+    {
+      "name": "Copa Libertadores",
+      "url": "https://dbdcomp.com/t/copa-libertadores"
+    },
+    {
+      "name": "Dark Trials Arena",
+      "url": "https://dbdcomp.com/t/dark-trials-arena"
+    },
+    {
+      "name": "DBDGauntlet",
+      "url": "https://dbdcomp.com/t/dbdgauntlet"
+    },
+    {
+      "name": "DBDLeague",
+      "url": "https://dbdcomp.com/t/dbdleague"
+    },
+    {
+      "name": "DBDRanked",
+      "url": "https://dbdcomp.com/t/dbdranked",
+      "fixtures": [
+        {
+          "utc": "2026-12-19T19:00:00Z",
+          "title": "Haunted Championship X9 vs Invictus - Grand Finals"
+        }
+      ]
+    },
+    {
+      "name": "Dead by Dawn",
+      "url": "https://dbdcomp.com/t/dead-by-dawn",
+      "fixtures": [
+        {
+          "utc": "2026-12-18T19:00:00Z",
+          "title": "Glorpmas Nihil vs Luminate"
+        },
+        {
+          "utc": "2026-12-18T21:00:00Z",
+          "title": "Glorpmas Revenge vs Metro"
+        }
+      ]
+    },
+    {
+      "name": "Dead by Thailand",
+      "url": "https://dbdcomp.com/t/deadbythailand"
+    },
+    {
+      "name": "Definitive Tourneys",
+      "url": "https://dbdcomp.com/t/definitive-tourneys",
+      "fixtures": [
+        {
+          "utc": "2026-12-18T17:00:00Z",
+          "title": "1st Annual Winter Classic Tournament Sovereign (EU) vs Azalea"
+        },
+        {
+          "utc": "2026-12-19T19:00:00Z",
+          "title": "1st Annual Winter Classic Tournament Ligda vs Crescent"
+        },
+        {
+          "utc": "2026-12-20T03:00:00Z",
+          "title": "1st Annual Winter Classic Tournament Exitium vs Los Salamancas"
+        },
+        {
+          "utc": "2026-12-20T19:00:00Z",
+          "title": "1st Annual Winter Classic Tournament Etherium vs Noctis"
+        },
+        {
+          "utc": "2026-12-20T21:00:00Z",
+          "title": "1st Annual Winter Classic Tournament Delirium vs Voidheart"
+        }
+      ]
+    },
+    {
+      "name": "Elements University",
+      "url": "https://dbdcomp.com/t/elements-league",
+      "fixtures": [
+        {
+          "utc": "2026-12-19T01:00:00Z",
+          "title": "LIGHT CUP 2026 NAGA VS CYANIC - SEMIFINALS"
+        },
+        {
+          "utc": "2026-12-19T02:30:00Z",
+          "title": "LIGHT CUP 2026 APOCALYPXIA VS SENTRY - SEMIFINALS"
+        },
+        {
+          "utc": "2026-12-20T02:30:00Z",
+          "title": "ICE CUP 2026 SOVEREIGN VS NEUROTIKA - GLACIAL FINAL"
+        }
+      ]
+    },
+    {
+      "name": "Fogbound League",
+      "url": "https://dbdcomp.com/t/fogbound-league"
+    },
+    {
+      "name": "Golden Order League",
+      "url": "https://dbdcomp.com/t/golden-order-league"
+    },
+    {
+      "name": "Imperium League",
+      "url": "https://dbdcomp.com/t/imperium-league"
+    },
+    {
+      "name": "LaLigaDBD",
+      "url": "https://dbdcomp.com/t/laligadbd"
+    },
+    {
+      "name": "Maven League",
+      "url": "https://dbdcomp.com/t/maven-league"
+    },
+    {
+      "name": "Midnight Trials",
+      "url": "https://dbdcomp.com/t/midnight-trials"
+    },
+    {
+      "name": "Oceanic Sacrificial League",
+      "url": "https://dbdcomp.com/t/oceanic-sacrificial-league"
+    },
+    {
+      "name": "ReudigRuediger",
+      "url": "https://dbdcomp.com/t/reudigruediger"
+    },
+    {
+      "name": "Revival Divisions League",
+      "url": "https://dbdcomp.com/t/revival-divisions-league-season-1"
+    },
+    {
+      "name": "Sewnangel Season",
+      "url": "https://dbdcomp.com/t/sewnangel"
+    },
+    {
+      "name": "The Black Vale",
+      "url": "https://dbdcomp.com/t/the-black-vale"
+    },
+    {
+      "name": "Women's Competitive Organization",
+      "url": "https://dbdcomp.com/t/women-s-competitive-organization"
+    }
+  ],
+  "channels": [
+    {
+      "name": "DBDLeague · YouTube",
+      "url": "https://www.youtube.com/channel/UCK-Pz9EPp0IQe2HpKoXJS1w"
+    },
+    {
+      "name": "DBDLeague · Twitch",
+      "url": "https://www.twitch.tv/DBDLeague"
+    },
+    {
+      "name": "DBDLeague · X · 2025 公告索引",
+      "url": "https://x.com/DBDLeague/status/1936463004595360238"
+    },
+    {
+      "name": "COMPDBD · YouTube",
+      "url": "https://www.youtube.com/channel/UCeXz2zqDLHIWA0hEgP0qCtw"
+    },
+    {
+      "name": "Comp DBD Wiki · DBDLeague",
+      "url": "https://compdbd.fyi/Organizations/DBDLeague"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "Coal Tower I": {
+    "zh": "煤矿废塔 I",
+    "image": "maps/IconMap_Ind_CoalTower.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Coal_Tower"
+  },
+  "Groaning Storehouse I": {
+    "zh": "哀嚎仓库 I",
+    "image": "maps/IconMap_Ind_Storehouse.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Groaning_Storehouse"
+  },
+  "Ironworks of Misery I": {
+    "zh": "悲惨钢铁厂 I",
+    "image": "maps/IconMap_Ind_Foundry.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Ironworks_of_Misery"
+  },
+  "Shelter Woods I": {
+    "zh": "掩护林 I",
+    "image": "maps/IconMap_Ind_Forest.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Shelter_Woods"
+  },
+  "Suffocation Pit I": {
+    "zh": "窒息矿井 I",
+    "image": "maps/IconMap_Ind_Mine.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Suffocation_Pit"
+  },
+  "Coal Tower II": {
+    "zh": "煤矿废塔 II",
+    "image": "maps/IconMap_Ind_CoalTower.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Coal_Tower"
+  },
+  "Groaning Storehouse II": {
+    "zh": "哀嚎仓库 II",
+    "image": "maps/IconMap_Ind_Storehouse.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Groaning_Storehouse"
+  },
+  "Ironworks of Misery II": {
+    "zh": "悲惨钢铁厂 II",
+    "image": "maps/IconMap_Ind_Foundry.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Ironworks_of_Misery"
+  },
+  "Shelter Woods II": {
+    "zh": "掩护林 II",
+    "image": "maps/IconMap_Ind_Forest.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Shelter_Woods"
+  },
+  "Suffocation Pit II": {
+    "zh": "窒息矿井 II",
+    "image": "maps/IconMap_Ind_Mine.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Suffocation_Pit"
+  },
+  "Azarov's Resting Place": {
+    "zh": "阿扎罗夫长眠处",
+    "image": "maps/IconMap_Jnk_Office.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Azarov%27s_Resting_Place"
+  },
+  "Blood Lodge": {
+    "zh": "血色小屋",
+    "image": "maps/IconMap_Jnk_Lodge.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Blood_Lodge"
+  },
+  "Gas Heaven": {
+    "zh": "加油天堂",
+    "image": "maps/IconMap_Jnk_GasStation.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Gas_Heaven"
+  },
+  "Wrecker's Yard": {
+    "zh": "废车场",
+    "image": "maps/IconMap_Jnk_Scrapyard.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Wreckers%27_Yard"
+  },
+  "Wretched Shop": {
+    "zh": "悲惨商店",
+    "image": "maps/IconMap_Jnk_Garage.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Wretched_Shop"
+  },
+  "Fractured Cowshed": {
+    "zh": "断骨牛舍",
+    "image": "maps/IconMap_Frm_Barn.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Fractured_Cowshed"
+  },
+  "Rancid Abattoir": {
+    "zh": "腐败屠宰场",
+    "image": "maps/IconMap_Frm_Slaughterhouse.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Rancid_Abattoir"
+  },
+  "Rotten Fields": {
+    "zh": "腐臭之地",
+    "image": "maps/IconMap_Frm_Cornfield.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Rotten_Fields"
+  },
+  "The Thompson House": {
+    "zh": "汤姆森宅邸",
+    "image": "maps/IconMap_Frm_Farmhouse.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Thompson_House"
+  },
+  "Torment Creek": {
+    "zh": "痛苦溪流",
+    "image": "maps/IconMap_Frm_Silo.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Torment_Creek"
+  },
+  "Disturbed Ward": {
+    "zh": "精神病院",
+    "image": "maps/IconMap_Asy_Asylum.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Disturbed_Ward"
+  },
+  "Father Campbell's Chapel": {
+    "zh": "坎贝尔神父的教堂",
+    "image": "maps/IconMap_Asy_Chapel.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Father_Campbell%27s_Chapel"
+  },
+  "Lampkin Lane": {
+    "zh": "兰普金街",
+    "image": "maps/IconMap_Sub_Street.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Lampkin_Lane"
+  },
+  "The Pale Rose": {
+    "zh": "苍白玫瑰",
+    "image": "maps/IconMap_Swp_ThePaleRose.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Pale_Rose"
+  },
+  "Grim Pantry": {
+    "zh": "阴森储藏室",
+    "image": "maps/IconMap_Swp_GrimPantry.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Grim_Pantry"
+  },
+  "Treatment Theatre": {
+    "zh": "疗程教室",
+    "image": "maps/IconMap_Hos_Treatment.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Treatment_Theatre"
+  },
+  "Mother's Dwelling": {
+    "zh": "母亲的住所",
+    "image": "maps/IconMap_Brl_MadHouse.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Mother%27s_Dwelling"
+  },
+  "The Temple of Purgation": {
+    "zh": "净化神殿",
+    "image": "maps/IconMap_Brl_Temple.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Temple_of_Purgation"
+  },
+  "Badham Preschool I": {
+    "zh": "巴德姆幼儿园 I",
+    "image": "maps/IconMap_Eng_Elmstreet.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Badham_Preschool"
+  },
+  "Badham Preschool II": {
+    "zh": "巴德姆幼儿园 II",
+    "image": "maps/IconMap_Eng_Elmstreet.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Badham_Preschool"
+  },
+  "Badham Preschool III": {
+    "zh": "巴德姆幼儿园 III",
+    "image": "maps/IconMap_Eng_Elmstreet.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Badham_Preschool"
+  },
+  "Badham Preschool IV": {
+    "zh": "巴德姆幼儿园 IV",
+    "image": "maps/IconMap_Eng_Elmstreet.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Badham_Preschool"
+  },
+  "Badham Preschool V": {
+    "zh": "巴德姆幼儿园 V",
+    "image": "maps/IconMap_Eng_Elmstreet.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Badham_Preschool"
+  },
+  "The Game": {
+    "zh": "游戏",
+    "image": "maps/IconMap_Fin_TheGame.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Game"
+  },
+  "Family Residence I": {
+    "zh": "家宅 I",
+    "image": "maps/IconMap_Hti_Manor.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Family_Residence"
+  },
+  "Family Residence II": {
+    "zh": "家宅 II",
+    "image": "maps/IconMap_Hti_Manor.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Family_Residence"
+  },
+  "Sanctum of Wrath I": {
+    "zh": "愤怒圣所 I",
+    "image": "maps/IconMap_Hti_Shrine.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Sanctum_of_Wrath"
+  },
+  "Sanctum of Wrath II": {
+    "zh": "愤怒圣所 II",
+    "image": "maps/IconMap_Hti_Shrine.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Sanctum_of_Wrath"
+  },
+  "Mount Ormond Resort I": {
+    "zh": "奥蒙德山度假村 I",
+    "image": "maps/IconMap_Kny_Cottage.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Mount_Ormond_Resort"
+  },
+  "Mount Ormond Resort II": {
+    "zh": "奥蒙德山度假村 II",
+    "image": "maps/IconMap_Kny_Cottage.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Mount_Ormond_Resort"
+  },
+  "Mount Ormond Resort III": {
+    "zh": "奥蒙德山度假村 III",
+    "image": "maps/IconMap_Kny_Cottage.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Mount_Ormond_Resort"
+  },
+  "Ormond Lake Mine": {
+    "zh": "奥蒙德湖矿场",
+    "image": "maps/IconMap_Kny_Gelatolevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Ormond_Lake_Mine"
+  },
+  "The Underground Complex": {
+    "zh": "地下设施",
+    "image": "maps/IconMap_Qat_Laboratory.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Underground_Complex"
+  },
+  "Dead Dawg Saloon": {
+    "zh": "死狗酒馆",
+    "image": "maps/IconMap_Ukr_Saloon.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Dead_Dawg_Saloon"
+  },
+  "Midwich Elementary School": {
+    "zh": "米德维奇小学",
+    "image": "maps/IconMap_Wal_Level01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Midwich_Elementary_School"
+  },
+  "R.C.P.S. East Wing": {
+    "zh": "浣熊市警察局东区",
+    "image": "maps/IconMap_Ecl_Eclipselevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Raccoon_City_Police_Station_East_Wing"
+  },
+  "R.C.P.S. West Wing": {
+    "zh": "浣熊市警察局西区",
+    "image": "maps/IconMap_Ecl_Orionlevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Raccoon_City_Police_Station_West_Wing"
+  },
+  "Eyrie of Crows": {
+    "zh": "乌鸦高塔",
+    "image": "maps/IconMap_Ion_Ionlevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Eyrie_of_Crows"
+  },
+  "Dead Sands": {
+    "zh": "死亡沙地",
+    "image": "maps/IconMap_Ice_Level01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Dead_Sands"
+  },
+  "Garden of Joy": {
+    "zh": "欢乐花园",
+    "image": "maps/IconMap_Meteor_Meteorlevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Garden_of_Joy"
+  },
+  "Greenville Square": {
+    "zh": "格林维尔广场",
+    "image": "maps/IconMap_Meteor_Applepielevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Greenville_Square"
+  },
+  "Freddy Fazbear's Pizza": {
+    "zh": "弗雷迪披萨店",
+    "image": "maps/IconMap_Meteor_Applepielevel02.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Freddy_Fazbear%27s_Pizza"
+  },
+  "Fallen Refuge": {
+    "zh": "失落避难所",
+    "image": "maps/IconMap_Meteor_Applepielevel03.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Fallen_Refuge"
+  },
+  "The Shattered Square": {
+    "zh": "破碎广场",
+    "image": "maps/IconMap_Qtm_Quantumlevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/The_Shattered_Square"
+  },
+  "Forgotten Ruins": {
+    "zh": "遗忘废墟",
+    "image": "maps/IconMap_Qtm_Churroslevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Forgotten_Ruins"
+  },
+  "Toba Landing": {
+    "zh": "托巴登陆点",
+    "image": "maps/IconMap_Uba_Umbralevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Toba_Landing"
+  },
+  "Nostromo Wreckage": {
+    "zh": "诺斯特罗莫号残骸",
+    "image": "maps/IconMap_Uba_Wormholelevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Nostromo_Wreckage"
+  },
+  "Trickster's Delusion": {
+    "zh": "骗术师的妄想",
+    "image": "maps/IconMap_QuiLevel01.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Trickster%27s_Delusion"
+  },
+  "Hartshorne Mall": {
+    "zh": "哈茨霍恩购物中心",
+    "image": "maps/T_UI_iconMap_Lm_Liminal.png",
+    "url": "https://deadbydaylight.wiki.gg/wiki/Hartshorne_Mall"
+  }
+}

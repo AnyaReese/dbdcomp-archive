@@ -1,1 +1,639 @@
-[]
+[
+  {
+    "handle": "Boletar",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 15,
+    "aliases": [
+      "Ward"
+    ]
+  },
+  {
+    "handle": "Obii",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 17
+  },
+  {
+    "handle": "1lmarco",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 19
+  },
+  {
+    "handle": "Andrej",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 21
+  },
+  {
+    "handle": "Lazer",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 23
+  },
+  {
+    "handle": "overdose",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 25
+  },
+  {
+    "handle": "Silhey",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 27
+  },
+  {
+    "handle": "V1",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 29
+  },
+  {
+    "handle": "zynox",
+    "team": "Praxis",
+    "event": "DBDL S11 · Week 1 · team profile",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 31
+  },
+  {
+    "handle": "Zaka",
+    "team": "Elysium",
+    "event": "March transfer reported in May",
+    "date": "2026-05-28",
+    "sourceTitle": "DBDCOMP Vol. 1",
+    "sourceUrl": "https://www.bilibili.com/read/cv49755026/",
+    "block": 35
+  },
+  {
+    "handle": "Zaka",
+    "team": "Spain",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 13,
+    "role": "national"
+  },
+  {
+    "handle": "Ivan",
+    "team": "Spain",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 13,
+    "role": "national"
+  },
+  {
+    "handle": "st1v1",
+    "team": "Spain",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 13,
+    "role": "national"
+  },
+  {
+    "handle": "adry",
+    "team": "Spain",
+    "event": "World Cup final · substitute",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 13,
+    "role": "national"
+  },
+  {
+    "handle": "Pedro",
+    "team": "Portugal",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 14,
+    "role": "national"
+  },
+  {
+    "handle": "Dan",
+    "team": "Portugal",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 14,
+    "role": "national"
+  },
+  {
+    "handle": "Rocket",
+    "team": "Portugal",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 14,
+    "role": "national"
+  },
+  {
+    "handle": "Silhey",
+    "team": "Portugal",
+    "event": "World Cup final",
+    "date": "2026-06-13",
+    "sourceTitle": "DBDCOMP Vol. 3",
+    "sourceUrl": "https://www.bilibili.com/read/cv50493095/",
+    "block": 14,
+    "role": "national"
+  },
+  {
+    "handle": "Pedro",
+    "team": "Invictus",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "Knightlight",
+    "team": "Invictus",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "aliases": [
+      "KL"
+    ]
+  },
+  {
+    "handle": "Dan",
+    "team": "Invictus",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "Zaka",
+    "team": "Elysium",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "Doc",
+    "team": "Elysium",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "PedroHz",
+    "team": "Elysium",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "Noah",
+    "team": "Elysium",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "guest"
+  },
+  {
+    "handle": "Wispy",
+    "team": "United States",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "national"
+  },
+  {
+    "handle": "Jah",
+    "team": "United States",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "national"
+  },
+  {
+    "handle": "Momo",
+    "team": "United States",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "national"
+  },
+  {
+    "handle": "Haunt",
+    "team": "United States",
+    "event": "DBDLAN · substitutes",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "national"
+  },
+  {
+    "handle": "Peps",
+    "team": "United States",
+    "event": "DBDLAN · substitutes",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9,
+    "role": "national"
+  },
+  {
+    "handle": "Fasti",
+    "team": "Eclipse",
+    "event": "DBDLAN",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 9
+  },
+  {
+    "handle": "Note",
+    "team": "X9",
+    "event": "Treesea friendly · 树海友谊赛",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 20,
+    "match": "X9 vs Chinese streamers"
+  },
+  {
+    "handle": "Wispy",
+    "team": "X9",
+    "event": "Treesea friendly · 树海友谊赛",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 20,
+    "match": "X9 vs Chinese streamers"
+  },
+  {
+    "handle": "Jah",
+    "team": "X9",
+    "event": "Treesea friendly · 树海友谊赛",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 20,
+    "match": "X9 vs Chinese streamers"
+  },
+  {
+    "handle": "Angelz",
+    "team": "X9",
+    "event": "Treesea friendly · 树海友谊赛",
+    "date": "2026-09-04",
+    "sourceTitle": "DBDCOMP Vol. 12",
+    "sourceUrl": "https://www.bilibili.com/read/cv52841406/",
+    "block": 20,
+    "match": "X9 vs Chinese streamers"
+  },
+  {
+    "handle": "Zaka",
+    "team": "Invictus",
+    "event": "Signing announcement · 2026-09-27 (Beijing)",
+    "date": "2026-10-02",
+    "sourceTitle": "DBDCOMP Vol. 15",
+    "sourceUrl": "https://www.bilibili.com/read/cv53272049/",
+    "block": 3,
+    "announcedOn": "2026-09-27"
+  },
+  {
+    "handle": "Dan",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Kekso",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "KnightLight",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Pedro",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Rocket",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Spitzz",
+    "team": "Invictus",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Dan",
+    "team": "Invictus",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Kekso",
+    "team": "Invictus",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "KnightLight",
+    "team": "Invictus",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Pedro",
+    "team": "Invictus",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Spitzz",
+    "team": "Invictus",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Invictus",
+    "sourceUrl": "https://compdbd.fyi/Teams/Invictus"
+  },
+  {
+    "handle": "Xeno",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Obii",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "1lmarco",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "PedroHz",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Silhey",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Ivn",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Marcos",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Zynox",
+    "team": "Elysium",
+    "event": "AHL 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "1lmarco",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Hein",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Obii",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Oskar",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "PedroHz",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Silhey",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Xeno",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "Laser",
+    "team": "Elysium",
+    "event": "DBDLeague Season X",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Elysium",
+    "sourceUrl": "https://compdbd.fyi/Teams/Elysium"
+  },
+  {
+    "handle": "KnightLight",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Spitzz",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Zaka",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Dan",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Ivn",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Hxrdwell",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Kekso",
+    "team": "Eternal",
+    "event": "Historical roster · disbanded Q2 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Zaka",
+    "team": "Nokron",
+    "event": "After Eternal · 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Ivn",
+    "team": "Nokron",
+    "event": "After Eternal · 2025",
+    "date": "2025-11-27",
+    "sourceTitle": "Comp DBD Wiki · Eternal",
+    "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  }
+]

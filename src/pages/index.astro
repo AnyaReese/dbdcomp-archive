@@ -1,13 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArchiveSources from '../components/ArchiveSources.astro';
+import HomeModules from '../components/HomeModules.astro';
 import ArchiveAsk from '../components/ArchiveAsk.astro';
 import IssueCard from '../components/IssueCard.astro';
 import issues from '../data/issues.json';
 ---
 <Base>
   <ArchiveAsk />
+  <HomeModules />
   <section class="archive-intro" id="issues">
-    <h1>近期简报</h1>
+    <h1>全部简报</h1>
     <p>当前收录 {issues.length} 篇</p>
   </section>
 
@@ -15,10 +18,7 @@ import issues from '../data/issues.json';
     {issues.map((issue) => <IssueCard issue={issue} />)}
   </section>
 
-  <aside class="source-note">
-    <span>来源说明</span>
-    <p>本站内容整理自 B 站创作者「奥奥猫与拖把狗」。为尊重原始发布，每期页面均提供原文与动态入口。</p>
-  </aside>
+  <ArchiveSources />
 </Base>
 
 <style>
@@ -34,5 +34,5 @@ import issues from '../data/issues.json';
     font: 800 clamp(28px, 4vw, 46px)/1.25 "Songti SC", "STSong", serif;
   }
   .archive-intro p { margin: 0; font-size: 13px; }
-  .issue-grid { padding-top: 12px; }
+  .issue-grid { padding-top: 12px; padding-bottom: 44px; }
 </style>

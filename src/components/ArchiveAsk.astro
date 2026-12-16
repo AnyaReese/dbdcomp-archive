@@ -3,11 +3,11 @@ const { english = false } = Astro.props;
 const avatar = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}dbd-mark.png`;
 const copy = english ? {
   title: 'Ask AI',
-  description: 'Ask about competitive DBD, Vol. 18 or recorded rosters.',
+  description: 'Ask about competitive DBD, archived reports or team rosters.',
   label: 'Your question',
   placeholder: 'Ask about a player, team or match',
   submit: 'Ask',
-  examples: ['What is comp DBD?', 'Which team did Noah join?', 'Why did Note miss the match against Serein?'],
+  examples: ['What is cross-ping?', 'Which teams did Boletar represent?', 'How did Xeno do in the first two games against Ascent?'],
   loading: 'Looking up the archive…',
   ready: 'Answer ready.',
   empty: 'The archive has no matching evidence for this question.',
@@ -17,16 +17,17 @@ const copy = english ? {
   general: 'General DBD explanation',
   roster: 'Recorded affiliations',
   rosterHelp: 'These records apply to the listed event or report date. They do not establish the player’s current team.',
+  absent: 'Did not play',
   guest: 'Guest player',
   national: 'National team',
   sources: 'Sources',
 } : {
   title: 'AI 问答',
-  description: '了解竞技黎明杀机、问 Vol. 18，或查已收录阵容。',
+  description: '了解竞技黎明杀机、查往期简报，或查已收录阵容。',
   label: '你的问题',
   placeholder: '输入选手、队伍或赛事…',
   submit: '提问',
-  examples: ['什么是竞技黎明杀机？', 'Noah 在哪个队？', 'Note 为什么没参加对 Serein 的比赛？'],
+  examples: ['跨区延迟平衡是什么？', 'Boletar 代表过哪些队伍？', 'Xeno 对阵 Ascent 时前两局成绩如何？'],
   loading: '正在查找简报资料…',
   ready: '回答已显示。',
   empty: '档案里暂时没有能回答这个问题的资料。',
@@ -36,6 +37,7 @@ const copy = english ? {
   general: 'DBD 通用解答',
   roster: '已收录的队伍记录',
   rosterHelp: '记录只适用于标注的赛事或报道日期，选手当前队伍有待核实。',
+  absent: '缺席',
   guest: '外援',
   national: '国家队',
   sources: '出处',
@@ -70,7 +72,7 @@ const copy = english ? {
   type Source = { title: string; section?: string; url: string };
   type Roster = {
     handle: string; team: string; event: string; match?: string; date?: string;
-    role?: 'guest' | 'national'; source: Source;
+    absent?: boolean; role?: 'guest' | 'national'; source: Source;
   };
   type AnswerNode = { type: string; children?: AnswerNode[]; value?: string; ordered?: boolean; start?: number | null; alt?: string | null };
 
@@ -169,7 +171,7 @@ const copy = english ? {
               const item = document.createElement('li');
               const role = record.role ? copy[record.role] : '';
               item.append(this.text('strong', `${record.handle} · ${record.team}`));
-              item.append(this.text('div', [record.event, record.match, record.date, role].filter(Boolean).join(' · ')));
+              item.append(this.text('div', [record.event, record.match, record.date, role, record.absent && copy.absent].filter(Boolean).join(' · ')));
               const link = this.sourceLink(record.source);
               if (link) item.append(link);
               list.append(item);

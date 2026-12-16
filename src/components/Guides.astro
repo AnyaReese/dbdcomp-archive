@@ -1,0 +1,216 @@
+---
+import {authors, topics, picks} from '../data/creator-picks';
+import {videos} from '../data/guide-videos';
+import {published,recentPicks as recent,guideDay as day} from '../data/guide-order';
+import manifest from '../data/guide-covers.json';
+const covers:Record<string,{seconds:number,parts:number}>=manifest;
+const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
+function duration(seconds:number){
+  const clock=new Date(seconds*1000).toISOString().slice(11,19);
+  return seconds>=3600?clock:clock.slice(3);
+}
+const {english} = Astro.props;
+const lang = english ? 1 : 0;
+---
+<section>
+  <div class="heading"><h1>{english?'Community picks':'社区专栏'}</h1><output aria-live="polite">{picks.length}</output></div>
+  <p>{english?'Selected videos and posts in Chinese. Watch videos here or read posts on Bilibili.':'精选教学、复盘和社区创作。点击视频即可站内播放，图文在 B 站打开。'}</p>
+  <div class="authors">{authors.map(a=><a href={'https://space.bilibili.com/'+a.uid} target="_blank" rel="noopener noreferrer">{a.name} ↗</a>)}</div>
+  <form role="search">
+    <select aria-label={english?'Creator':'作者'}><option value="">{english?'All creators':'全部作者'}</option>{authors.map((a,i)=><option value={i}>{a.name}</option>)}</select>
+    <input type="search" placeholder={english?'Search players, teams, events…':'搜索选手、战队、赛事…'} aria-label={english?'Search':'搜索'}/>
+    <select id="sort-guides" aria-label={english?'Publication order':'发布时间排序'}>
+      <option value="desc">{english?'Newest first':'最新发布'}</option>
+      <option value="asc">{english?'Oldest first':'最早发布'}</option>
+    </select>
+    <button type="reset">{english?'Reset':'重置'}</button>
+  </form>
+  <div class="tabs">
+    {[english?'All':'全部',...topics.map(t=>t[lang])].map((label,i)=><button data-topic={i-1} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+
+  </div>
+  <div class="list">
+    {recent.map(p=><a href={p.url} target="_blank" rel="noopener noreferrer" data-video={p.video?p.id:undefined} data-parts={p.video?covers[p.id]?.parts:undefined} aria-haspopup={p.video?'dialog':undefined} data-author={p.author} data-type={p.topic} data-search={[p.zh,p.en,p.id,authors[p.author].name,...topics[p.topic]].join(' ').toLowerCase()}>
+      <div class="cover">
+        {covers[p.id]?<img src={base+'images/guides/'+p.id+'.webp'} loading="lazy" width="640" height="360" alt=""/>:
+          <svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="5" width="32" height="38" rx="3"/><path d="M15 15h18M15 23h18M15 31h12"/></svg>}
+        {p.video && covers[p.id]?<span class="runtime"><i aria-hidden="true"></i>{covers[p.id].parts>1?covers[p.id].parts+'P · ':''}{duration(covers[p.id].seconds)}</span>:<span class="runtime">{p.video?(english?'Video':'视频'):(english?'Post':'图文')}</span>}
+      </div>
+      <div class="copy">
+        <small>{topics[p.topic][lang]}{published[p.id]&&<time datetime={day(p.id)}>{day(p.id)}</time>}</small>
+        <strong>{english?p.en:p.zh}</strong>
+        <span class="creator-line"><span>{authors[p.author].name}</span><b aria-hidden="true">{p.video?(english?'▶ Play':'▶ 播放'):'↗'}</b></span>
+      </div>
+    </a>)}
+  </div>
+  <p id="empty" hidden>{english?'No matches. Try another creator or keyword.':'没有找到匹配的投稿，试试其他作者或关键词。'}</p>
+  {recent.filter(p=>p.video).map(p=>
+    <template id={'about-'+p.id}>
+      <div class="video-meta">{topics[p.topic][lang]} <span>{published[p.id]&&day(p.id)}</span></div>
+      <h2 id="video-title">{english?p.en:p.zh}</h2>
+      <a class="uploader" href={'https://space.bilibili.com/'+authors[p.author].uid} target="_blank" rel="noopener noreferrer">{authors[p.author].name} ↗</a>
+      <p>{videos[p.id]?.intro[lang]}</p>
+      {covers[p.id]?.parts>1&&<div class="chapters">
+        <h3>{english?'Chapters':'选集'} <span>{covers[p.id].parts}</span></h3>
+        {Array.from({length:covers[p.id].parts},(_,i)=>{
+          const part=videos[p.id]?.chapters?.[i];
+          return <button type="button" data-part={i+1}><b>{String(i+1).padStart(2,'0')}</b><span>{part?.[lang]||'P'+(i+1)}</span><small>{part&&duration(part[2])}</small></button>
+        })}
+      </div>}
+    </template>
+  )}
+  <dialog id="guide-player" aria-labelledby="video-title">
+    <div class="watch">
+      <iframe title={english?'Bilibili player':'B 站播放器'} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <div class="video-info">
+        <button type="button" class="dismiss" autofocus aria-label={english?'Close':'关闭'}>×</button>
+        <div class="video-content"></div>
+        <a class="source-link" target="_blank" rel="noopener noreferrer">{english?'Watch on Bilibili ↗':'在 B 站观看 ↗'}</a>
+      </div>
+    </div>
+  </dialog>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[role=search]')!;
+  const input = form.querySelector('input')!;
+  const author = form.querySelector('select')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  const rows = document.querySelectorAll<HTMLAnchorElement>('.list a[data-author]');
+  const player=document.querySelector<HTMLDialogElement>('#guide-player')!;
+  const frame=player.querySelector('iframe')!;
+  const content=player.querySelector<HTMLElement>('.video-content')!;
+  const original=player.querySelector('a')!;
+
+  player.querySelector('button')!.onclick=()=>player.close();
+  player.onclick=e=>{if(e.target===player)player.close()};
+  player.onclose=()=>frame.removeAttribute('src');
+  for(const row of rows){
+    const id=row.dataset.video;
+    if(!id)continue;
+    row.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+      e.preventDefault();
+      const template=document.getElementById('about-'+id) as HTMLTemplateElement;
+      content.replaceChildren(template.content.cloneNode(true));
+      frame.title=content.querySelector('h2')!.textContent!;
+      const chapters=content.querySelectorAll<HTMLButtonElement>('button[data-part]');
+      function play(part:string){
+        const url=new URL(row.href);
+        if(chapters.length)url.searchParams.set('p',part);
+        original.href=url.href;
+        chapters.forEach(btn=>btn.setAttribute('aria-current',String(btn.dataset.part===part)));
+        frame.src='https://player.bilibili.com/player.html?bvid='+id+'&p='+part+'&autoplay=1&danmaku=0';
+      }
+      chapters.forEach(btn=>btn.onclick=()=>{
+        if(btn.getAttribute('aria-current')!=='true')play(btn.dataset.part!);
+      });
+      player.showModal();
+      content.scrollTop=player.scrollTop=0;
+      play('1');
+    };
+  }
+  const sort=document.querySelector<HTMLSelectElement>('#sort-guides')!;
+  const list=rows[0].parentElement!;
+  function reorder(){
+    const ordered=Array.from(rows);
+    list.append(...(sort.value==='asc'?ordered.reverse():ordered));
+  }
+  sort.onchange=reorder;
+  reorder();
+  let topic = '-1';
+  function update(){
+    const q = input.value.trim().toLowerCase();
+    let count=0;
+    for(const row of rows){
+      row.hidden = (author.value!=='' && author.value!==row.dataset.author) ||
+        (topic!=='-1' && topic!==row.dataset.type) || !row.dataset.search!.includes(q);
+      if(!row.hidden) count++;
+    }
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
+    document.querySelector<HTMLOutputElement>('.heading output')!.value=String(count);
+    document.getElementById('empty')!.hidden=count!==0;
+  }
+  buttons.forEach(b=>b.onclick=()=>{topic=b.dataset.topic!;update()});
+  form.oninput=update;
+  form.onsubmit=e=>e.preventDefault();
+  form.onreset=()=>{topic='-1';requestAnimationFrame(()=>{reorder();update()})};
+  update();
+  const featured=Array.from(rows).find(row=>row.dataset.video && row.dataset.video===location.hash.slice(1));
+  if(featured){
+    history.replaceState(null,'',location.pathname+location.search);
+    featured.click();
+  }
+</script>
+<style>
+  section{max-width:1480px;padding:24px clamp(18px,5.5vw,88px) 60px;margin:auto;min-height:72vh}
+  h1{font-size:clamp(30px,3.5vw,46px);margin:0 0 4px;letter-spacing:-.03em}
+  p,small,output{color:#58696e}p{font-size:15px;line-height:1.7;margin:0}
+  .authors,.tabs,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .authors{margin:9px 0 18px;gap:20px;font-size:14px}
+  .authors a,b{color:var(--red)}a{text-decoration:none}a:hover strong{color:var(--red)}.authors a:hover{text-decoration:underline;text-underline-offset:4px}
+  input,select,button{padding:10px 14px;font:inherit;font-size:14px;border:1px solid var(--line);background:white;border-radius:6px;color:var(--ink)}
+  button,select{cursor:pointer}input{flex:1;min-width:130px}
+  .tabs{margin:8px 0 0;gap:6px;border-bottom:2px solid var(--ink)}
+  .tabs button{background:none;border:none;border-radius:0;padding:12px 10px;border-bottom:3px solid transparent}
+  button[aria-pressed=true]{color:var(--red);border-color:var(--red);font-weight:700}
+  .heading{display:flex;align-items:baseline;gap:14px}output{font:600 16px monospace;color:var(--red)}
+
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,3vw,46px)}
+  .list a:not([hidden]){display:grid;grid-template-columns:41% minmax(0,1fr);gap:clamp(12px,1.4vw,22px);padding:18px 0;align-items:center;border-bottom:1px solid var(--line)}
+  .cover{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:#e1e9eb;color:#70878e;border-radius:5px}
+  .cover img{width:100%;height:100%;object-fit:cover;position:absolute}
+  .cover svg{width:22%}
+  .runtime{display:flex;align-items:center;gap:6px;position:absolute;bottom:7px;left:7px;font:600 12px/1.25 system-ui;font-variant-numeric:tabular-nums;background:#101618db;color:white;padding:4px 7px;border-radius:3px}
+  .runtime i{border-left:7px solid white;border-block:4px solid transparent}
+  .copy{display:grid;gap:7px;overflow-wrap:anywhere}
+  .copy small{font-weight:600;color:var(--red);font-size:12px}
+  strong{font-size:clamp(16px,1.25vw,19px);line-height:1.42}
+  .creator-line{display:flex;justify-content:space-between;color:#58696e;font-size:13px}
+  :global(html:has(#guide-player[open])){overflow:hidden}
+  time,.video-meta span{margin-left:12px;font:400 12px system-ui;color:#66777c}
+  #guide-player{width:min(94vw,1380px,calc(150dvh + 350px));max-width:none;max-height:92dvh;padding:0;margin:auto;border:0;border-radius:14px;background:#fafcfc;color:var(--ink);box-shadow:0 25px 90px #0005;overscroll-behavior:contain}
+  #guide-player::backdrop{background:rgba(7,13,17,.74);backdrop-filter:blur(7px)}
+  .watch{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,366px);align-items:center;background:#050607}
+  iframe{display:block;border:0;width:100%;aspect-ratio:16/9;background:black}
+  .video-info{position:relative;align-self:stretch;display:flex;flex-direction:column;background:#fafcfc;min-height:0}
+  .dismiss{position:absolute;top:12px;right:12px;width:34px;height:34px;line-height:1;font-size:23px;border:0;border-radius:50%;padding:0;background:#e9eeee;z-index:1}
+  .dismiss:hover{background:#dce4e5}
+  .video-content{position:absolute;inset:0 0 50px;overflow:auto;padding:22px 23px 12px;scrollbar-width:thin}
+  .video-meta{font-size:13px;font-weight:700;color:var(--red);padding-right:32px}
+  .video-content h2{font-size:21px;line-height:1.38;letter-spacing:-.02em;margin:15px 0 7px;text-wrap:pretty}
+  .uploader{font-size:13px;font-weight:600;color:#52666a}
+  .video-content p{font-size:14px;line-height:1.75;margin:15px 0;color:#43565a}
+  .chapters{border-top:1px solid var(--line);padding-top:15px}
+  .chapters h3{font-size:14px;margin:0 0 9px}
+  .chapters h3 span{color:#718185;margin-left:5px;font-weight:400}
+  .chapters button{display:grid;grid-template-columns:20px 1fr auto;align-items:center;width:100%;gap:7px;background:transparent;border:0;padding:10px 8px;text-align:left;font-size:13px}
+  .chapters button:hover{background:#edf1f1}
+  .chapters button[aria-current=true]{background:#f8e8e5;color:var(--red);font-weight:700}
+  .chapters b,.chapters small{font:12px monospace;color:#68787d}
+  .chapters button[aria-current=true] :is(b,small){color:inherit}
+  .source-link{margin-top:auto;padding:15px 23px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+  .source-link:hover,.uploader:hover{color:var(--red)}
+  @media(max-width:940px){
+    #guide-player{width:min(94vw,700px)}
+    .watch{display:block}
+    .video-content{position:static;padding:18px;max-height:max(170px,calc(89dvh - min(53vw,394px) - 54px))}
+    .video-content h2{font-size:18px;margin-top:10px}
+    .source-link{padding:13px 18px}
+    .dismiss{top:8px;right:8px}
+  }
+  @media(max-width:650px){
+    form input{order:-1;flex-basis:100%;width:100%}
+    form select{flex:1;min-width:0}
+    time{margin-left:7px;font-size:11px}
+  }
+  #empty{padding:30px 0}
+  @media(max-width:940px){.list{grid-template-columns:1fr}.list a:not([hidden]){grid-template-columns:min(36%,240px) 1fr}}
+  @media(max-width:650px){
+    section{padding-top:16px}.authors{gap:12px;font-size:13px;margin-bottom:14px}
+    .tabs{gap:4px}.tabs button{font-size:13px;padding:9px 4px}form{gap:6px}input,select,button{padding:9px 7px}
+    input{min-width:0;width:0}select{max-width:39%}
+    .list a:not([hidden]){padding:13px 0;grid-template-columns:39% minmax(0,1fr);gap:12px}
+    strong{font-size:15px}.copy{gap:4px}.creator-line{font-size:12px}
+    .runtime{font-size:10px;bottom:4px;left:4px;padding:3px 5px;gap:4px}
+  }
+</style>

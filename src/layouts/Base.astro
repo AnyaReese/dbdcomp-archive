@@ -1,17 +1,12 @@
 ---
 import '../styles/global.css';
 import ArchiveCredits from '../components/ArchiveCredits.astro';
-import issues from '../data/issues.json';
-import { englishReports } from '../data/english-catalog';
-const latest = issues[0];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { lang = 'zh-CN', alternatePath } = Astro.props;
 const english = lang === 'en';
 const { title = english ? 'DBDCOMP Competitive Archive' : 'DBDCOMP 赛事简报档案',
   description = english ? 'English editions of the DBDCOMP competitive reports.' : '非官方赛事简报整理站' } = Astro.props;
 const home = english ? `${base}en/` : base;
-const latestEnglish = englishReports[0]?.issue;
-const featured = english ? latestEnglish : latest;
 const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
 ---
 <!doctype html>
@@ -31,32 +26,71 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
         <span><strong>DBDCOMP</strong><small>{english ? 'Competitive Archive' : '赛事简报档案'}</small></span>
       </a>
       <nav aria-label={english ? 'Main navigation' : '主导航'}>
-        {featured && <a class="latest-link" href={`${home}issues/${featured.slug}/`}>
-          {english ? 'Latest' : '最新简报'} <strong>{featured.volume ? `Vol. ${featured.volume}` : english ? 'Special Report' : '特别报道'}</strong>
-        </a>}
         <a href={`${home}#issues`}>{english ? 'Reports' : '全部简报'}</a>
         <a class="ask-link" href={`${home}#ask`}>{english ? 'Ask AI' : 'AI 问答'}</a>
+        <a href={`${home}balance/`}>{english ? 'Tournament balance' : '赛事平衡'}</a>
+        <a href={`${home}guides/`}>{english ? 'Community' : '社区专栏'}</a>
         <ArchiveCredits lang={lang} />
         <a href={switchUrl} lang={english ? 'zh-CN' : 'en'} hreflang={english ? 'zh-CN' : 'en'}>{english ? '中文' : 'English'}</a>
       </nav>
     </header>
     <main><slot /></main>
     <footer>
-      <p>{english ? 'Archived with the creator’s permission. Rights remain with the original creator.' : '经创作者联系授权整理 · 内容版权归原作者所有'}</p>
-      <p>{english ? 'Unofficial archive. Each report links to the Bilibili original.' : '本站为非官方资料档案，每篇均保留 B 站原文链接。'}</p>
-      <p>{english ? 'Site maintained by ' : '网站整理与维护 · '}<a href="https://anyareese.me/">Anya Lin ↗</a></p>
+      <div>
+        <p>{english?'DBDCOMP · Unofficial competitive Dead by Daylight archive':'DBDCOMP · 黎明杀机非官方赛事档案'}</p>
+        <p>{english?'Reports are archived with permission. Creators retain rights to their work. Game assets belong to their respective rights holders.':'简报经授权整理。简报、视频与图文版权归各自作者所有，游戏素材归相应权利人所有。'}</p>
+      </div>
+      <div>
+        <p><a href={home+'#sources'}>{english?'Sources and credits':'来源与署名'}</a> · <a href={base+'glossary/'}>{english?'Glossary (中文)':'术语对照'}</a></p>
+        <p>{english?'Maintained by ':'网站整理与维护 · '}<a href="https://anyareese.me/">Anya Lin ↗</a></p>
+      </div>
+      <p id="archive-views" hidden title={english?'Page loads, including refreshes':'按页面加载次数累计，含刷新'}>{english?'Site views':'全站浏览量'} <strong></strong></p>
     </footer>
+    <script>
+      async function countVisit(){
+        if(location.origin!=='https://anyareese.me'||window.self!==window.top)return;
+        try{
+          const res=await fetch('https://dbdcomp-archive-api.anyalin.workers.dev/api/views',{
+            method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
+          });
+          if(!res.ok)return;
+          const {total}=await res.json();
+          if(!Number.isSafeInteger(total)||total<1)return;
+          const label=document.getElementById('archive-views')!;
+          label.querySelector('strong')!.textContent=total.toLocaleString(document.documentElement.lang);
+          label.hidden=false;
+        }catch{ /* Statistics are optional. */ }
+      }
+      if(document.visibilityState==='visible')countVisit();
+      else document.addEventListener('visibilitychange',function visible(){
+        if(document.visibilityState!=='visible')return;
+        document.removeEventListener('visibilitychange',visible);
+        countVisit();
+      });
+    </script>
   </body>
 </html>
 
 <style>
-  .site-header nav .latest-link { display: inline-block; white-space: nowrap; }
+  footer{align-items:baseline;flex-wrap:wrap;padding-block:26px;line-height:1.65}
+  footer div p:first-child{color:#edf2f2;font-size:14px;margin-bottom:5px}
+  #archive-views{white-space:nowrap} #archive-views strong{color:white;font-variant-numeric:tabular-nums}
   .site-header nav { align-items: center; }
-  .latest-link strong { margin-inline-start: .35em; color: #f38c79; }
   .site-header nav .ask-link { white-space: nowrap; }
+  @media (max-width: 1120px) {
+    .site-header { height:auto; min-height:82px; padding-block:12px; gap:12px; }
+    .site-header nav { flex-wrap:wrap; justify-content:flex-end; gap:12px 18px; }
+    .site-header nav a { white-space:nowrap; }
+  }
+  @media (max-width: 700px) {
+    .site-header { position:relative; flex-direction:column; align-items:flex-start; }
+    .site-header nav a[hreflang] { position:absolute; top:29px; right:22px; }
+    .site-header nav { width:100%; justify-content:flex-start; }
+    .site-header nav a[href$="#issues"] { display:inline-block; }
+  }
   @media (max-width: 800px) {
-    .site-header nav a[href$="#issues"] { display: none; }
-    .site-header nav { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .site-header nav { gap: 10px 14px; flex-wrap: wrap; }
     .site-header nav a { font-size: 12px; }
   }
   @media (max-width: 380px) {

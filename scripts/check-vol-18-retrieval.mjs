@@ -29,6 +29,8 @@ for (const [zh, en, evidence] of cases) {
   const chinese = retrieve(zh);
   const english = retrieve(en);
   assert.ok(chinese && english, zh);
+  assert.equal(chinese.slug, 'vol-18');
+  assert.equal(chinese.slug, english.slug);
   assert.equal(chinese.index, english.index, zh);
   assert.match(chinese.text, evidence);
   console.log(`${sourceFor(chinese.index).section} / block ${chinese.index} · 中英文命中同一段`);
@@ -40,7 +42,7 @@ assert.equal(noah[0].team, 'Elysium');
 assert.ok(noah[0].date && noah[0].source.url);
 const boletar = playerTeams('Boletar 代表过哪些队伍？');
 assert.deepEqual(boletar, playerTeams('Which teams did Boletar represent?'));
-assert.deepEqual(boletar.map(({ team, role }) => [team, role]), [['Jinx', 'guest'], ['Saudi Arabia', 'national']]);
+assert.deepEqual(boletar.map(({ team, role }) => [team, role]), [['Jinx', 'guest'], ['Saudi Arabia', 'national'], ['Praxis', undefined]]);
 assert.deepEqual(playerTeams('UnknownHandle 在哪个队？'), []);
 assert.equal(playerTeams('Note 为什么没参加对 Serein 的比赛？'), null);
 console.log('中英文队伍查询返回同一组带出处的历史记录');
@@ -68,3 +70,39 @@ assert.deepEqual(general.sources, []);
 assert.match(general.answer, /extend a chase/);
 assert.deepEqual(await (await ask('Which team is UnlistedPlayer on?')).json(), { answer: null, sources: [] });
 console.log('通用 DBD 问题可直接解释，未知阵容保留无记录状态');
+
+for (const [zh, en, slug, index] of [
+  ['世界杯决赛谁赢了？', 'Who won the World Cup final?', 'vol-3', 15],
+  ['Zaka 什么时候加入 INV 的？', 'When did Zaka join Invictus?', 'vol-15', 3],
+  ['第19期 INV 对 ELY 谁赢了？', 'Who won INV vs ELY in Vol. 19?', 'vol-19', 7],
+  ['大师赛决赛比分？', 'What was the Masters final score?', 'special-53619180', 6],
+]) {
+  for (const question of [zh, en]) {
+    const hit = retrieve(question);
+    assert.equal(hit?.slug, slug, question);
+    assert.equal(hit.index, index);
+    assert.ok(sourceFor(index, slug).url.includes('bilibili.com'));
+  }
+}
+const friendly = playerTeams('树海友谊赛 X9 的阵容是什么？');
+assert.deepEqual(friendly, playerTeams('Who played for X9 in the Treesea friendly?'));
+assert.deepEqual(friendly.map(r => r.handle), ['Note', 'Wispy', 'Jah', 'Angelz']);
+assert.deepEqual(playerTeams('Serein 阵容'), playerTeams('What is the Serein roster?'));
+assert.equal(playerTeams('Serein 阵容').length, 6);
+assert.equal(playerTeams('Noah 在 LAN 效力哪支队？')[0].role, 'guest');
+assert.equal(playerTeams('哪个队有 PotatoLegion？')[0].team, 'Invasion');
+console.log('跨期检索、目录快照、历史阵容通过');
+
+const mixed = 'ASC 对 ELY 时 Xeno 打了什么？ asc和ely都是啥，bp又是啥。你怎么评价上队员了';
+for (const question of [mixed,'ASC 对 ELY 时 Xeno 打了啥杀手？','Which killers did Xeno play against Ascent?','Xeno 对阵 Ascent 时前两局成绩如何？','How did Xeno do in the first two games against Ascent?']){
+  assert.equal(playerTeams(question),null);
+  const reply=await (await ask(question)).json();
+  assert.match(reply.answer,/3s1f.*5s4f/);
+  assert.equal(reply.sources[0].title,'DBDCOMP Vol. 18');
+  assert.match(reply.sources[1].url,/BV1RPsc6dEmi/);
+  assert.match(reply.answer,/地狱修士.*3s1f.*幽灵.*5s4f|Cenobite.*3s1f.*Wraith.*5s4f/);
+  if(question===mixed)for(const term of ['ASC = Ascent','ELY = Elysium','禁选','推断'])assert(reply.answer.includes(term));
+}
+assert.equal(playerTeams('你怎么评价 ASC 的队员？'),null);
+assert.deepEqual(playerTeams('Serein 有哪些队员？'),playerTeams('Serein 阵容'));
+console.log('复合问题、缩写与选手战绩通过');

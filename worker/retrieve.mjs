@@ -1,30 +1,92 @@
+import results from '../src/data/knowledge/matches.json' with { type: 'json' };
 import knowledge from '../src/data/knowledge/vol-18.json' with { type: 'json' };
-import issue from './issue.generated.json' with { type: 'json' };
+import directory from '../src/data/knowledge/directory.json' with { type: 'json' };
+import reference from '../src/data/knowledge/reference.json' with { type: 'json' };
+import archive from './issue.generated.json' with { type: 'json' };
 import { matches, normalize } from '../src/data/knowledge/player-teams.mjs';
 export { playerTeams } from '../src/data/knowledge/player-teams.mjs';
 
 const concepts = [
   ...knowledge.glossary.map(({ zh, en, aliases }) => [zh, en, ...aliases]),
   ...knowledge.teams.map(({ name, aliases }) => [name, ...aliases]),
-  ...knowledge.playerRecords.map(({ handle, aliases = [] }) => [handle, ...aliases])
-].map((entry) => (Array.isArray(entry) ? entry : [entry]).map(normalize));
+  ...reference.killers.map(({ name, aliases }) => [name, name.replace(/^The /, ''), ...aliases]),
+  ['树海', 'treesea', 'tree sea'], ['友谊赛', 'friendly', 'scrim'],
+  ['大师赛', 'master series', 'masters'], ['世界杯', 'world cup'],
+  ['决赛', 'final', 'finals'], ['胜者组', 'upper bracket', 'winners bracket'],
+  ['转会', '加入', '加盟', 'join', 'joined', 'transfer', 'signed'],
+  ['阵容', 'roster', 'lineup'], ['缺席', '没来', 'miss', 'absent'],
+  ['dbdlan', 'lan', '线下赛'], ['knightlight', 'kl'], ['boletar', 'ward'],
+].map(group => group.map(normalize));
+
+const normalizedDocs = archive.documents.map(doc => normalize(doc.text));
+const ignored = new Set('what which the when who did why was are for and in a of play played on against to at from is with does do how can you team vs teams were win won vol volume dbd where'.split(' '));
 
 export function retrieve(question) {
   const query = normalize(question);
-  const requested = concepts.filter((aliases) => aliases.some((alias) => matches(query, alias)));
-  return issue.paragraphs.flatMap((text, index) => {
-    const normalized = normalize(text);
-    const score = requested.filter((aliases) => aliases.some((alias) => matches(normalized, alias))).length;
-    return score ? [{ index, text, score }] : [];
-  }).sort((a, b) => b.score - a.score || a.index - b.index)[0];
+  const volume = query.match(/(?:vol(?:ume)? |第\s*)(\d+)/)?.[1];
+  if (/谁赢|胜者是谁|冠军|比分|who won|score|winner|result|谁夺冠/.test(query) && !/小世界杯|mini world cup/.test(query)) {
+    const result = results.find(r => (!volume || String(archive.metadata[r.slug].volume) === volume)
+      && r.aliases.some(a => matches(query, normalize(a))));
+    if (result) {
+      const doc = archive.documents.find(d => d.slug === result.slug && d.index === result.block);
+      if (doc) return { ...doc, text: result.event + ' · ' + result.teams.join(' vs ') +
+        ' · Winner: ' + result.winner + ' ' + result.score + '\n' + doc.text };
+    }
+  }
+  const requested = concepts.filter(group => group.some(alias => matches(query, alias)));
+  const tokens = new Set(query.match(/[a-z][a-z0-9]+/g));
+  const scores = new Map();
+  function add(id, points) {
+    const doc = archive.documents[id];
+    if (volume && String(archive.metadata[doc.slug].volume) !== volume) return;
+    scores.set(id, (scores.get(id) ?? 0) + points);
+  }
+  for (const token of tokens) {
+    if (ignored.has(token) || requested.some(group => group.includes(token))) continue;
+    if (!Object.hasOwn(archive.postings, token)) continue;
+    for (const id of archive.postings[token]) add(id, 3);
+  }
+  const chinese = [...query.matchAll(/(?=(\p{Script=Han}{2}))/gu)].map(m => m[1])
+    .filter(pair => !/什么|哪个|哪些|怎么|为什么|了吗|是谁|多少|时候|比赛|队伍|有没有/.test(pair));
+  for (const [id, doc] of archive.documents.entries()) {
+    if (!requested.length && !chinese.length) break;
+    const normalized = normalizedDocs[id];
+    for (const group of requested) {
+      if (group.some(alias => matches(normalized, alias))) add(id, 3);
+    }
+    const overlap = new Set(chinese.filter(pair => doc.text.includes(pair))).size;
+    if (overlap) add(id, Math.min(overlap, 3));
+  }
+  for (const [id, score] of scores) {
+    const doc = archive.documents[id];
+    if (score < 3) continue;
+    if (/加入|转会|join|signed/.test(query) && /公告|宣布/.test(doc.text)) add(id, 2);
+  }
+  const best = [...scores].sort((a, b) => b[1] - a[1])[0];
+  if (!best || best[1] < 3 && !volume) return;
+  return { ...archive.documents[best[0]], score: best[1] };
 }
 
-export function sourceFor(index) {
-  const section = knowledge.sections.find(({ blockRange: [start, end] }) => start <= index && index < end);
+export function sourceFor(index, slug = 'vol-18') {
+  const section = slug === 'vol-18' && knowledge.sections.find(({ blockRange: [start, end] }) => start <= index && index < end);
+  const { title, url, date } = archive.metadata[slug];
+  return { title, section: section?.en, url, date, block: index };
+}
+
+export function schedule(question) {
+  if (!/赛程|几点|什么时候|scheduled|schedule|when|what time/i.test(question)) return;
+  const query = normalize(question);
+  const fixtures = directory.organisations.flatMap(org => (org.fixtures ?? []).map(f => ({ ...f, org })));
+  if (/第\s*\d+\s*期|\bvol|加入|转会|join|signed|who won|什么时候.*了/.test(query)) return;
+  const terms = query.split(' ').filter(t => t.length >= 2 && !ignored.has(t) &&
+    fixtures.some(x => matches(normalize(x.title + ' ' + x.org.name), t)));
+  if (!terms.length) return;
+  const hits = fixtures.filter(f => Date.parse(f.utc) > Date.now() &&
+    terms.every(t => matches(normalize(f.title + ' ' + f.org.name), t)));
+  if (!hits.length) return;
   return {
-    title: issue.title,
-    section: section?.en,
-    url: knowledge.sourceUrl,
-    block: index,
+    kind: 'archive',
+    answer: hits.map(f => '- ' + f.utc.slice(0, 16).replace('T', ' ') + ' UTC · ' + f.title).join('\n'),
+    sources: [...new Set(hits.map(f => f.org))].map(org => ({ title: org.name + ' · ' + directory.collectedOn, url: org.url })),
   };
 }
