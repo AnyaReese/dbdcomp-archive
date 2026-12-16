@@ -7,6 +7,11 @@ import archive from '../worker/issue.generated.json' with {type:'json'};
 assert.equal(glossary('老杨 叮当')['老杨'],'Doctor');
 assert.equal(glossary('叮当')['叮当'],'Wraith');
 assert.throws(()=>checkPair('BO4 老杨','BO4 Wraith'));
+await translateBatch({run:async(_,input)=>{
+  const {glossary:terms}=JSON.parse(input.messages[1].content);
+  assert.deepEqual([terms['金木'],terms['迈尔斯']],['Ghoul','Myers']);
+  return {response:'["BO5 Ghoul, Myers"]'};
+}},'test',['BO5 金木 迈尔斯']);
 assert.throws(()=>checkPair('3s1f','5s4f'));
 assert.throws(()=>checkPair('原文 https://example.org','Original'));
 await assert.rejects(translateBatch({run:async()=>({response:'[]'})},'test',['标题']));
