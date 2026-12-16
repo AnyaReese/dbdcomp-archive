@@ -1,6 +1,6 @@
 // Short names and score codes alone do not establish a language.
 export function wrongLanguage(text,english){
-  if(english===undefined)return false;
+  if(english===undefined||/^SEARCH: [^\n]{1,90}$/.test(text.trim()))return false;
   if(english)return /\p{Script=Han}{3}/u.test(text);
   return !/\p{Script=Han}/u.test(text) && (text.match(/[a-z]+/gi)?.length??0)>=5;
 }

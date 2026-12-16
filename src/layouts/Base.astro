@@ -59,23 +59,12 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
         <p><a href={home+'#sources'}>{english?'Sources and credits':'来源与署名'}</a> · <a href={base+'glossary/'}>{english?'Glossary (中文)':'术语对照'}</a></p>
         <p>{english?'Maintained by ':'网站整理与维护 · '}<a href="https://anyareese.me/">Anya Lin ↗</a></p>
       </div>
-      <p id="archive-views" hidden title={english?'Page loads, including refreshes':'按页面加载次数累计，含刷新'}>{english?'Total page views':'累计浏览量'} <strong></strong></p>
+      <p id="archive-views" hidden title={english?'Same page counted once per browser per 30 minutes. Daily visitors are browsers, counted in UTC.':'同一浏览器同一页面 30 分钟内只计一次。今日访客按浏览器去重，按 UTC 日统计。'}>
+        <span>{english?'Total page views':'累计浏览量'} <strong data-total></strong></span> · <span>{english?'Visitors today':'今日访客'} <strong data-today></strong></span>
+      </p>
     </footer>
     <script>
-      async function countVisit(){
-        if(location.origin!=='https://anyareese.me'||window.self!==window.top)return;
-        try{
-          const res=await fetch('https://dbdcomp-archive-api.anyalin.workers.dev/api/views',{
-            method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true
-          });
-          if(!res.ok)return;
-          const {total}=await res.json();
-          if(!Number.isSafeInteger(total)||total<1)return;
-          const label=document.getElementById('archive-views')!;
-          label.querySelector('strong')!.textContent=total.toLocaleString(document.documentElement.lang);
-          label.hidden=false;
-        }catch{ /* Statistics are optional. */ }
-      }
+      import {countVisit} from '../scripts/visits.mjs';
       if(document.visibilityState==='visible')countVisit();
       else document.addEventListener('visibilitychange',function visible(){
         if(document.visibilityState!=='visible')return;
@@ -89,7 +78,7 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
 <style>
   footer{align-items:baseline;flex-wrap:wrap;padding-block:26px;line-height:1.65}
   footer div p:first-child{color:#edf2f2;font-size:14px;margin-bottom:5px}
-  #archive-views{white-space:nowrap} #archive-views strong{color:white;font-variant-numeric:tabular-nums}
+  #archive-views span{white-space:nowrap} #archive-views strong{color:white;font-variant-numeric:tabular-nums}
   .site-header nav { align-items: center; }
   .site-header nav .ask-link { white-space: nowrap; }
   @media (max-width: 1120px) {

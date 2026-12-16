@@ -22,7 +22,7 @@
 [查看大图](docs/architecture.png) · [下载可编辑的 Excalidraw 源文件](https://raw.githubusercontent.com/AnyaReese/dbdcomp-archive/main/docs/architecture.excalidraw) · [打开 Excalidraw](https://excalidraw.com/)
 
 1. **发布**　GitHub Actions 每天在 UTC 02:23 和 14:23 检查 B 站合集，按文章 ID 导入新稿。Astro 将简报、社区精选和赛事规则构建为静态页面。GitHub Pages 和 Cloudflare Worker 从同一版归档数据分别部署。
-2. **问答**　Worker 优先查询已收录的阵容、赛程和术语。成功生成的短问题回答可缓存 30 分钟。需要生成回答时优先调用 Workers AI，失败时可由 Gemini 摘要公开简报，模型均不可用时返回匹配原文。赛事问题缺少依据时会提示资料不足。当前每次提问独立处理，建议写全选手、对手和赛事。浏览量由单独的 Durable Object 累计，刷新也可能计数。
+2. **问答**　Worker 优先查询已收录的阵容、赛程和术语。成功生成的短问题回答可缓存 30 分钟。需要生成回答时优先调用 Workers AI，失败时可由 Gemini 摘要公开简报，模型均不可用时返回匹配原文。赛事问题缺少依据时会提示资料不足。当前页面保留最近三轮对话，点「新对话」或刷新即可清空。追问先由 Workers AI 补全指代，再重新检索，不使用共享回答缓存。浏览量由单独的 Durable Object 累计，同一浏览器同一页面每 30 分钟最多一次。今日访客按 UTC 日对浏览器去重。
 3. **翻译**　Worker 每两小时的第 17 分钟检查待译简报，匹配术语后分批调用 Gemma 4。译稿与进度保存在私有 Durable Object 中。**生成草稿不会自动发布英文版。**
 
 ## 本地运行
@@ -38,7 +38,7 @@ npm run dev
 
 打开 [localhost:4321/dbdcomp-archive/](http://localhost:4321/dbdcomp-archive/)。端口被占用时，以终端显示的地址为准，并保留 `/dbdcomp-archive/` 路径。
 
-本地浏览静态页面无需 Cloudflare 凭据。**本地问答会代理到线上 Worker**，请勿输入未公开的资料。修改本地知识库后，可用下方的检索检查验证结果。
+本地浏览静态页面无需 Cloudflare 凭据。预览中，历史问题回顾、Steam 公告和部分追问在本地处理。**其他问答仍会代理到线上 Worker**，请勿输入未公开的资料。预览不会将整段对话转给旧版接口，因此无法代替新版 Worker 的多轮模型测试。修改本地知识库后，可用下方的检索检查验证结果。
 
 ## 维护简报
 
@@ -108,6 +108,7 @@ npm run preview
 
 | 内容 | 主要来源 | 收录方式与限制 |
 | --- | --- | --- |
+| 问答联网补查 | [Steam 官方公告](https://store.steampowered.com/news/app/381210/) · [Comp DBD Wiki](https://compdbd.fyi/) · [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg/) | 游戏更新读取近期公告。资料不足时可补查一次社区 Wiki。赛事目录在 Worker 内检索，游戏 Wiki 只接收站内词表中的公开名称。查询时间不代表资料更新时间。 |
 | 中文简报、图片与署名 | [奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260/dynamic) · [B 站文章合集](https://www.bilibili.com/read/readlist/rl1059902) | 定时检查新文章。已收录内容如有更正，需要重新导入。 |
 | 英文简报与译名 | 作者团队提供的 7 份英文 Match Brief、[站内术语表](src/data/knowledge/reference.json)及各期中文原文 | 英文稿用于核对术语和写法。新机器译稿单独存放，发布时注明翻译状态。 |
 | 社区专栏 | [深海藻球](https://space.bilibili.com/18794056) · [kakanon-o](https://space.bilibili.com/3493119649647095) · [冬不拉和狗](https://space.bilibili.com/8746295) | [人工选材](src/data/creator-picks.ts)，视频使用 B 站播放器，图文链接到原帖。 |

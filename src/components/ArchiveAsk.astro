@@ -7,7 +7,7 @@ const copy = english ? {
   label: 'Your question',
   placeholder: 'Ask about a player, team or match',
   submit: 'Ask',
-  examples: ['What is cross-ping?', 'Which teams did Boletar represent?', 'How did Xeno do in the first two games against Ascent?'],
+  examples: ['What’s in the latest DBD patch?', 'Which teams did Boletar represent?', 'How did Xeno do in the first two games against Ascent?'],
   loading: 'Looking up the archive…',
   ready: 'Answer ready.',
   empty: 'The archive has no matching evidence for this question.',
@@ -28,7 +28,7 @@ const copy = english ? {
   label: '你的问题',
   placeholder: '输入选手、队伍或赛事…',
   submit: '提问',
-  examples: ['跨区延迟平衡是什么？', 'Boletar 代表过哪些队伍？', 'Xeno 对阵 Ascent 时前两局成绩如何？'],
+  examples: ['最新的游戏补丁改了什么？', 'Boletar 代表过哪些队伍？', 'Xeno 对阵 Ascent 时前两局成绩如何？'],
   loading: '正在查找简报资料…',
   ready: '回答已显示。',
   empty: '档案里暂时没有能回答这个问题的资料。',
@@ -54,6 +54,12 @@ const copy = english ? {
       <h2 id="archive-ask-title">{copy.title}</h2>
       <p>{copy.description}</p>
     </header>
+    <div class="conversation" hidden>
+      <div class="thread-tools"><span>{english ? 'Last 3 turns in this tab' : '仅在本页保留最近 3 轮'}</span>
+        <button type="button" data-clear>{english ? 'New chat' : '新对话'}</button>
+      </div>
+      <div data-turns></div>
+    </div>
     <form>
       <label class="question-label" for="archive-question">{copy.label}</label>
       <input type="text" id="archive-question" name="question" maxlength="320" placeholder={copy.placeholder} aria-describedby="archive-ask-title" required />
@@ -68,6 +74,7 @@ const copy = english ? {
 </archive-ask>
 
 <script>
+  import { recall } from '../../worker/conversation.mjs';
   import { basicDbdAnswer } from '../data/knowledge/dbd-basics.mjs';
   import { playerTeams } from '../data/knowledge/player-teams.mjs';
 
@@ -128,6 +135,21 @@ const copy = english ? {
       const status = this.querySelector<HTMLElement>('.ask-status')!;
       const result = this.querySelector<HTMLElement>('.ask-result')!;
       const copy = JSON.parse(this.dataset.copy!);
+      const en = document.documentElement.lang === 'en';
+      const conversation=this.querySelector<HTMLElement>('.conversation')!;
+      const turns=this.querySelector<HTMLElement>('[data-turns]')!;
+      const clear=this.querySelector<HTMLButtonElement>('[data-clear]')!;
+      const history: {question:string;answer:string}[]=[];
+      clear.addEventListener('click',()=>{
+        history.length=0;
+        turns.replaceChildren();
+        conversation.hidden=result.hidden=true;
+        result.replaceChildren();
+        status.textContent='';
+        questionField.value='';
+        questionField.placeholder=copy.placeholder;
+        questionField.focus();
+      });
 
       this.querySelectorAll<HTMLButtonElement>('button[data-example]').forEach((button) => {
         button.addEventListener('click', () => {
@@ -140,20 +162,43 @@ const copy = english ? {
         event.preventDefault();
         const question = questionField.value.trim();
         if (!question || submit.disabled) return;
-        submit.disabled = true;
+        submit.disabled = clear.disabled = true;
+        if(history.length && !result.hidden && !result.dataset.failed){
+          const prior=document.createElement('details');
+          prior.append(this.text('summary',history.at(-1)!.question));
+          const saved=document.createElement('div');
+          saved.append(...result.childNodes);
+          saved.querySelector('p:first-child')?.remove();
+          saved.querySelector('h3')?.removeAttribute('id');
+          prior.append(saved);
+          turns.append(prior);
+          while(turns.childElementCount>2)turns.firstElementChild?.remove();
+        }
+        result.dataset.failed='true';
         result.hidden = true;
         result.replaceChildren();
         delete status.dataset.state;
-        status.textContent = copy.loading;
+        status.textContent = history.length ? (en?'Reading the conversation…':'正在理解追问…') : copy.loading;
 
         try {
           const records = playerTeams(question);
-          const knownAnswer = records?.length ? { rosters: records } : basicDbdAnswer(question);
-          const response = knownAnswer && localPreview ? Response.json(knownAnswer) : await fetch(endpoint, {
+          const knownAnswer = history.length ? null : records?.length ? { rosters: records } : basicDbdAnswer(question);
+          let instant = recall(question,history) ?? (localPreview ? knownAnswer : null);
+          let query=question;
+          if(localPreview && !instant){
+            const preview=await fetch(endpoint.replace(/ask$/, 'chat'),{
+              method:'POST', headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history})
+            });
+            if(!preview.ok)throw Error('Local preview unavailable');
+            const data=await preview.json();
+            if(data.forward)query=data.forward;
+            else instant=data;
+          }
+          const response = instant ? Response.json(instant) : await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/x-ndjson' },
-            body: JSON.stringify({ question }),
-            signal: AbortSignal.timeout(25000),
+            body: JSON.stringify(localPreview?{question:query}:{ question, history }),
+            signal: AbortSignal.timeout(38000),
           }).catch(error=>{ if(knownAnswer) return Response.json(knownAnswer); throw error; });
           if (response.status === 429) {
             status.textContent = copy.limited;
@@ -172,6 +217,12 @@ const copy = english ? {
               for (const line of lines) {
                 const event = JSON.parse(line);
                 if (event.error) throw Error('Stream failed');
+                if (event.stage === 'refine') status.textContent = en ? 'Refining the search…' : '正在改写检索问题…';
+                if (event.stage === 'web') status.textContent = event.term
+                  ? (en ? 'Searching DBD Wiki for ' : '正在搜索 DBD Wiki · ') + event.term + '…'
+                  : (en ? 'Checking Comp DBD Wiki…' : '正在查阅 Comp DBD Wiki…');
+                if (event.stage === 'steam') status.textContent = en ? 'Checking official Steam announcements…' : '正在查询 Steam 官方公告…';
+                if (event.stage === 'compare') status.textContent = en ? `Comparing ${event.count} passages…` : `正在对照 ${event.count} 段资料…`;
                 if (event.reset) {
                   paragraph.textContent = '';
                   result.hidden = true;
@@ -195,7 +246,12 @@ const copy = english ? {
           if (!response.ok && !sources.length) throw new Error('Request failed');
           const title = this.text('h3', rosters.length ? copy.roster : kind === 'general' ? copy.general : copy.heading);
           title.id = 'archive-answer-title';
-          result.append(title);
+          result.append(this.text('p',question),title);
+          const via = payload.via==='wiki' ? 'Wiki' : 'Steam';
+          if (payload.checkedAt) {
+            const checked = new Date(payload.checkedAt).toLocaleString(document.documentElement.lang);
+            result.append(this.text('small', document.documentElement.lang === 'en' ? `${via} · Checked ${checked} · Up to 5 min cached` : `${via} · 查询于 ${checked} · 缓存最多 5 分钟`));
+          }
           if (rosters.length) {
             result.append(this.text('p', copy.rosterHelp));
             const list = document.createElement('ul');
@@ -226,6 +282,13 @@ const copy = english ? {
             }
           }
           result.hidden = false;
+          const context=answer || rosters.map(r=>r.handle+' · '+r.team+' · '+r.date).join(' / ') || copy.empty;
+          history.push({question,answer:Array.from(context).slice(0,450).join('')});
+          if(history.length>3)history.shift();
+          conversation.hidden=false;
+          delete result.dataset.failed;
+          if(questionField.value.trim()===question)questionField.value='';
+          questionField.placeholder=en?'Ask a follow-up…':'继续追问…';
           status.dataset.state = 'ready';
           status.textContent = copy.ready;
         } catch {
@@ -233,7 +296,7 @@ const copy = english ? {
           result.replaceChildren();
           status.textContent = copy.error;
         } finally {
-          submit.disabled = false;
+          submit.disabled = clear.disabled = false;
         }
       });
     }
@@ -302,6 +365,12 @@ const copy = english ? {
   .examples { display: flex; flex-wrap: wrap; gap: 4px 8px; }
   .examples button { padding: 4px 9px; border: 0; border-radius: 999px; background: #ffffff9c; color: #495d65; text-align: start; font-size: 12px; }
   .examples button:hover { background: var(--bone); color: var(--red); }
+  .thread-tools { display:flex; align-items:center; justify-content:space-between; color:#52646b; font-size:12px; margin-top:10px; }
+  .thread-tools button { background:none; border:0; color:var(--red); padding:5px; }
+  .conversation :global(details) { padding:7px 0; border-bottom:1px solid #cad8db; overflow-wrap:anywhere; font-size:14px; }
+  .conversation :global(summary) { cursor:pointer; color:#39515a; }
+  .conversation :global(a) { color:var(--red); }
+  .ask-result :global(> p:first-child) { font-weight:600; }
   .ask-status { margin-top: 8px; }
   .ask-status:empty { display: none; }
   .ask-result { margin-top: 14px; padding: 14px clamp(12px, 2vw, 22px); border: 1px solid #d5e0e2; border-radius: 12px; background: #fbfdfe; line-height: 1.65; overflow-wrap: anywhere; }

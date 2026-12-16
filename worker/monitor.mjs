@@ -36,7 +36,7 @@ export async function readMonitor(request,env,queueStatus) {
   try {
     const counter=env.VIEWS.get(env.VIEWS.idFromName('archive'));
     const result=await counter.fetch('https://counter.internal/total');
-    if(result.ok) data.total=(await result.json()).total;
+    if(result.ok){const counts=await result.json();data.total=counts.total;data.visitorsToday=counts.today;}
   } catch { /* Other checks remain available during a counter outage. */ }
   if(queueStatus && env.TRANSLATIONS){
     try { data.translations=await queueStatus(env); }
@@ -93,7 +93,10 @@ export function update(state,event,now) {
   for(const key of Object.keys(state.days)) if(key<date(now-28*day)) delete state.days[key];
   switch(event.type) {
     case 'route': row[event.name]=(row[event.name]||0)+1;break;
-    case 'view': row.views++;break;
+    case 'view':
+      if(event.counted!==false)row.views++;
+      if(event.unique)row.visitors=(row.visitors??0)+1;
+      break;
     case 'ask': row.asks++; if(event.miss) row.misses++; break;
     case 'ai': {
       row.tasks??={};

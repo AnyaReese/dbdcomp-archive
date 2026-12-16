@@ -96,5 +96,11 @@ for(const {handle,aliases=[]} of records){
 
 export function mentionedPlayers(question){
   const q=normalize(question);
-  return [...new Set([...handles].filter(([alias])=>matches(q,alias)).map(([,handle])=>handle))];
+  const found=new Set([...handles].filter(([alias])=>matches(q,alias)).map(([,handle])=>handle));
+  // Informal English may omit the apostrophe. An exact ID always wins.
+  if(!found.size)for(const token of q.split(' ').slice(0,-1)){
+    const stem=token.slice(0,-1);
+    if(token.endsWith('s')&&handles.has(stem))found.add(handles.get(stem));
+  }
+  return [...found];
 }

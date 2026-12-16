@@ -167,3 +167,25 @@ const unknown=await (await ask('Never heard of Momo, give me the rundown',{...en
 }}})).json();
 assert.match(JSON.parse(prompts[1][1].content).excerpt,/Momo.*United States roster/);
 assert.ok(unknown.sources.some(s=>/12/.test(s.title)));
+
+const informalRating='hows momos performance? isnt his performance recorded in the docs?';
+assert.deepEqual(understand(informalRating).players,['Momo']);
+const {playerContext}=await import('../worker/retrieve.mjs');
+for(const q of [informalRating,"How's Momo’s performance?",'Momo表现怎么样？']){
+  const bundle=playerContext(q,understand(q),retrieve(q));
+  assert.ok(bundle.sources.some(s=>s.block===7&&/11/.test(s.title)));
+  assert.ok(bundle.sources.some(s=>s.block===15&&/11/.test(s.title)));
+  assert.ok(bundle.sources.some(s=>/17/.test(s.title)));
+  assert.doesNotMatch(bundle.text,/docs.google.com/);
+  assert.ok(Buffer.byteLength(bundle.text)<=11000);
+}
+const scoped='Momo performance in Vol. 11';
+assert.ok(playerContext(scoped,understand(scoped),retrieve(scoped)).sources.every(s=>s.title.endsWith('11')));
+const multi=await (await ask(informalRating,{...envIntent,AI:{run:async(_,input)=>{
+  const {excerpt}=JSON.parse(input.messages[1].content);
+  const id=excerpt.match(/\[(\d+)\] DBDCOMP Vol. 11 .*\nGame 1 was Blight/)[1];
+  return {response:'Momo posted a 4k1 on Blight ['+id+'].'};
+}}})).json();
+assert.equal(multi.sources.length,1);
+assert.equal(multi.sources[0].block,7);
+console.log('Cross-report player evidence, scope and selected citations passed');

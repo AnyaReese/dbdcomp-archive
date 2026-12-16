@@ -49,6 +49,54 @@ export function playerAnswer(question) {
   return {kind:'archive',answer:[rating&&example?example:identity,!rating&&example,caveat].filter(Boolean).join(zh?'':' '),sources:[source]};
 }
 
+// Give the model passages from different issues before spending the remaining
+// context budget on more mentions from the same issue.
+export function playerContext(question,plan,first){
+  if(plan.players.length!==1 || !['performance','other'].includes(plan.intent))return first;
+  const handle=plan.players[0],key=normalize(handle);
+  const english=!/\p{Script=Han}/u.test(question);
+  const volume=normalize(question).match(/(?:\bvol(?:ume)?\s*|第\s*)(\d+)/)?.[1];
+  const groups=new Map();
+  for(const [id,doc] of archive.documents.entries()){
+    const meta=archive.metadata[doc.slug];
+    if(volume&&String(meta.volume)!==volume)continue;
+    if(!matches(normalizedDocs[id],key)&&!matches(normalize(doc.en||''),key))continue;
+    const text=english&&doc.en?doc.en:doc.text;
+    const offset=text.toLowerCase().indexOf(handle.toLowerCase());
+    if(offset<0)continue;
+    const start=text.length<=850?0:Math.max(0,offset-210);
+    const snippet=(start?'…':'')+text.slice(start,start+850)+(text.length>start+850?'…':'');
+    if(!groups.has(doc.slug))groups.set(doc.slug,[]);
+    const group=groups.get(doc.slug);
+    const item={doc,snippet};
+    if(first?.slug===doc.slug&&first.index===doc.index)group.unshift(item);
+    else group.push(item);
+  }
+  if(!groups.size)return plan.intent==='performance'?undefined:first;
+  const queues=[...groups.values()].sort(([a],[b])=>Number(b.doc.slug===first?.slug)-Number(a.doc.slug===first?.slug));
+  const sources=[],parts=[],seen=new Set(),encoder=new TextEncoder();
+  let remaining=11000,lead;
+  while(queues.some(q=>q.length)){
+    for(const queue of queues){
+      const entry=queue.shift();
+      if(!entry||seen.has(entry.snippet))continue;
+      const {doc,snippet}=entry;
+      const source=sourceFor(doc.index,doc.slug);
+      const meta=archive.metadata[doc.slug];
+      if(english&&meta.volume)source.title='DBDCOMP Vol. '+meta.volume;
+      const part=`[${sources.length+1}] ${source.title} (${source.date})\n${snippet}`;
+      const size=encoder.encode(part).length+2;
+      if(size>remaining)continue;
+      lead??=doc;
+      remaining-=size;
+      seen.add(snippet);
+      sources.push(source);
+      parts.push(part);
+    }
+  }
+  return {...lead,handle,sources,text:parts.join('\n\n')};
+}
+
 export function retrieve(question,plan=understand(question)) {
   const english=!/\p{Script=Han}/u.test(question);
   const localize=doc=>english&&doc?.en?{...doc,text:doc.en}:doc;

@@ -109,7 +109,8 @@ function showChoices(title,current,choices,choose,kind){
   const weight=g=>g==='—'?999:g.startsWith('T')?Number(g.slice(1))||100:'SABCD'.indexOf(g);
   levels.sort((a,b)=>weight(a)-weight(b));
   tierFilter.hidden=sortOrder.hidden=levels.length<2;
-  sortOrder.value='default';
+  sortOrder.value=kind==='killer'&&levels.length>1?'tier':'default';
+  sortOrder.querySelector('[value=default]').textContent=kind==='killer'?t('原始顺序','Original order'):t('默认顺序','Default order');
   sortOrder.querySelector('[value=pick]').hidden=!perkMode;
   tierFilter.replaceChildren(new Option(t('全部分级','All tiers'),''),...levels.map(g=>new Option(g==='—'?(perkMode?t('未评级','Unrated'):t('未分组','Ungrouped')):g,g)));
   info.hidden=!hasEffects && !levels.length;

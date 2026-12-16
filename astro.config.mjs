@@ -1,8 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+import {previewAsk} from './scripts/preview-ask.mjs';
+
 const base = '/dbdcomp-archive';
 const proxy = {
+  [`^${base}/__preview/chat$`]: {
+    bypass: async (req,res) => {
+      await previewAsk(req,res);
+      return req.url;
+    },
+  },
   [`^${base}/__preview/ask$`]: {
     target: 'https://dbdcomp-archive-api.anyalin.workers.dev',
     changeOrigin: true,

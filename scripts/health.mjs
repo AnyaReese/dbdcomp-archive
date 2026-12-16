@@ -16,9 +16,10 @@ const data=await response.json();
 console.log('GitHub Actions',data.github?'正常':data.githubError||'未知');
 console.log('备用额度预留',data.pool??{});
 console.log('累计浏览量',data.total??'暂不可用');
+console.log('今日访客 (UTC)',data.visitorsToday??'暂无数据');
 console.log('开始统计',new Date(data.start).toISOString(),'· UTC，首日及当天为部分数据');
 console.table(Object.entries(data.days??{[new Date().toISOString().slice(0,10)]:data.today}).sort(([a],[b])=>a.localeCompare(b)).map(([date,row])=>({
-  date,缓存:row.cacheHits??0,免费备用:row.free??0,付费备用:row.paid??0,浏览量:row.views,问答:row.asks,未命中或不可用:row.misses,新增简报:row.reports,新增专栏:row.guides,译稿:row.translated,估算Neurons:Math.round(row.neurons),缺用量:row.unknown
+  date,缓存:row.cacheHits??0,免费备用:row.free??0,付费备用:row.paid??0,浏览量:row.views,访客:row.visitors??"—",问答:row.asks,未命中或不可用:row.misses,新增简报:row.reports,新增专栏:row.guides,译稿:row.translated,估算Neurons:Math.round(row.neurons),缺用量:row.unknown
 })));
 console.log('连续模型异常',data.failures,'· 译稿异常',Object.keys(data.errors).length,'· 超期队伍',data.kb.teams.length,'· 疑似冲突',data.kb.conflicts);
 console.log('线上归档',data.pages??'暂不可用','最近成功同步所在任务',data.github?.sync?.lastSuccess??'未知');

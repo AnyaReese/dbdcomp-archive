@@ -10,7 +10,7 @@ const cues={
 };
 export const instructions={
   identity:'Identify the player first. Include the documented event and team without claiming current membership.',
-  performance:'Describe specific plays and distinguish them from any overall skill assessment.',
+  performance:'Compare documented tournament plays before drawing conclusions. Keep ladder games, streaks and commentary separate from match results. Never attribute a teammate’s score to the player. Explain what the evidence supports and its limits.',
   organizer:'Focus on who ran the tournament and in what capacity.',
   affiliation:'Give dated team affiliations and distinguish guest or national appearances.',
   result:'Identify the match, winner and score if documented.',

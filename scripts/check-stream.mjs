@@ -55,3 +55,93 @@ const slow={AI:{run:async()=>new ReadableStream({cancel(){cancelled=true;}})}};
 await assert.rejects(meteredAI(slow,500,'ask',()=>{},true,10).run('test',{}),/timeout/);
 assert(cancelled);
 await assert.rejects(collect(bytes(sse({response:'This answer is in English.'})+'data: [DONE]\n'),'cloudflare',()=>{},signal,false),/Wrong language/);
+
+// Stream only factual progress. Feed requests never carry the question.
+let feedURL;
+globalThis.fetch=async url=>{
+  feedURL=url;
+  return new Response('<item><title>Update</title><link><![CDATA[https://store.steampowered.com/news/app/381210/view/123]]></link><pubDate>Thu, 10 Dec 2026 16:03:39 +0000</pubDate><description>Patch details</description></item>');
+};
+env.AI.run=async()=>bytes(sse({response:'Patch details [1].'})+'data: [DONE]\n');
+const news=(await (await ask('Latest DBD patch USER-SECRET')).text()).trim().split('\n').map(JSON.parse);
+assert.equal(feedURL,'https://store.steampowered.com/feeds/news/app/381210/?l=english');
+assert.equal(news[0].stage,'steam');
+assert.equal(news[1].stage,'compare');
+assert.match(news.at(-1).final.sources[0].url,/view\/123$/);
+assert.ok(news.at(-1).final.checkedAt);
+globalThis.fetch=async()=>new Response('unavailable',{status:503});
+const offline=JSON.parse((await (await ask('最新游戏补丁')).text()).trim().split('\n').at(-1)).final;
+assert.ok(offline.unverified);
+assert.match(offline.answer,/无法核实/);
+console.log('Live feed progress, source URL, privacy and outage handling passed');
+
+const chat=async(question,history)=>worker.fetch(new Request('https://test/api/ask',{method:'POST',
+  headers:{Accept:'application/x-ndjson','Content-Type':'application/json'},body:JSON.stringify({question,history})}),env);
+const history=[{question:'Xeno 对阵 Ascent 时前两局成绩如何？',answer:'3s1f 和 5s4f'}];
+env.AI.run=async(_,input)=>{
+  assert.deepEqual(JSON.parse(input.messages[1].content).history,history);
+  return {response:'Xeno 对阵 Ascent 时第二局用的什么杀手？'};
+};
+const follow=await (await chat('第二局呢？',history)).json();
+assert.match(follow.answer,/幽灵.*5s4f/);
+history.push({question:'第二局呢？',answer:follow.answer.slice(0,450)});
+env.AI.run=async()=>({response:'Momo是谁'});
+assert.match((await (await chat('换成 Momo 呢?',history)).json()).answer,/美国队/);
+env.AI.run=async()=>{throw Error('unavailable')};
+assert.equal((await (await chat('他呢？',history)).json()).unverified,true);
+let requests=0;
+globalThis.fetch=async url=>{
+  assert.equal(url,'https://compdbd.fyi/static/contentIndex.json');
+  requests++;
+  return Response.json({'Teams/Praxis':{slug:'Teams/Praxis',title:'Team Praxis',content:'Team Praxis merged.'}});
+};
+env.AI.run=async(_,input)=>input.messages[0].content.includes('community wiki')
+  ?bytes(sse({response:'Team Praxis merged [1].'})+'data: [DONE]\n')
+  :bytes(sse({response:'SEA'})+sse({response:'RCH: Praxis'})+'data: [DONE]\n');
+const toolEvents=(await (await ask('How did Praxis play against Invictus? PRIVATE')).text()).trim().split('\n').map(JSON.parse);
+assert.equal(requests,1);
+assert.equal(toolEvents[0].stage,'web');
+assert.equal(toolEvents.at(-1).final.via,'wiki');
+assert(!JSON.stringify(toolEvents).includes('SEARCH:'));
+assert.equal(toolEvents.at(-1).final.sources[0].url,'https://compdbd.fyi/Teams/Praxis');
+console.log('Follow-up, topic switch, unavailable model and private search passed');
+env.AI.run=async()=>({response:'CLARIFY'});
+const ambiguous=await (await chat('What about him?',[{question:'Compare V1 and Momo',answer:'Both appeared in the archive.'}])).json();
+assert.equal(ambiguous.unverified,true);
+env.AI.run=async()=>({response:'Who is Zaka?'});
+assert.equal((await (await chat('Who is V1?',history)).json()).unverified,true);
+const {research}=await import('../worker/research.mjs');
+const oldRoster=await research({env,query:'Praxis',question:'Who plays for Praxis now?',english:true,reply:r=>r});
+assert.equal(oldRoster.unverified,true);
+assert.match(oldRoster.answer,/couldn’t verify/);
+assert.equal(oldRoster.sources.length,1);
+console.log('Ambiguous pronouns, invented names and historical roster safeguards passed');
+globalThis.fetch=async url=>{
+  const target=new URL(url);
+  assert.equal(target.origin,'https://deadbydaylight.wiki.gg');
+  assert.equal(target.searchParams.get('gsrsearch'),'The Blight');
+  assert(!target.href.includes('PRIVATE'));
+  return Response.json({query:{pages:[{title:'Talbot Grimes',pageid:17801,extract:'The Blight.'}]}});
+};
+env.AI.run=async()=>({response:'The Blight [1].'});
+const wiki=await research({env,question:'PRIVATE',query:'the blight',english:true,reply:r=>r});
+assert.equal(wiki.sources[0].url,'https://deadbydaylight.wiki.gg/?curid=17801');
+assert.ok(wiki.checkedAt);
+console.log('Canonical game topic search and dated sources passed');
+const patchHistory=[{question:'最新的游戏补丁改了什么？',answer:'Steam 官方公告'}];
+const recalled=await (await chat('我刚刚问了什么',patchHistory)).json();
+assert.match(recalled.answer,/最新的游戏补丁改了什么/);
+const contextTurns=[{question:'Who is Momo?',answer:'Momo played at DBDLAN.'}];
+let sawContext=false;
+env.AI.run=async(_,input)=>{
+  const body=JSON.parse(input.messages[1].content);
+  if(input.messages[0].content.startsWith('Rewrite'))return {response:'How was Momo’s performance?'};
+  assert.deepEqual(body.history,contextTurns);
+  assert.equal(body.original,'How did he do?');
+  assert.match(body.excerpt,/4k1/);
+  sawContext=true;
+  return {response:'Momo played Blight.'};
+};
+await (await chat('How did he do?',contextTurns)).text();
+assert.ok(sawContext);
+console.log('Original follow-up and earlier turns reach the answer model');
