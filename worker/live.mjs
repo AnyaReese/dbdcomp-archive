@@ -6,7 +6,7 @@ export function wantsNews(question){
     || /latest|recent|newest|最新|最近|近期/i.test(question)&&/\b(?:news|updates?|announcements?|events?)\b|新闻|公告|游戏活动|游戏更新/i.test(question);
 }
 
-export async function announcements(){
+async function rssItems(){
   const response=await fetch(feed,{redirect:'error',signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300}});
   if(!response.ok)throw Error('Feed unavailable');
   const xml=await response.text();
@@ -18,6 +18,25 @@ export async function announcements(){
     const contents=clean(item.match(/<description>([\s\S]*?)<\/description>/)?.[1]);
     if(url&&title&&contents&&Number.isFinite(time))items.push({url,title,contents,time});
   }
+  return items;
+}
+
+// Steam news IDs differ from store event IDs. Link to the official archive
+// rather than constructing a broken event URL from a news ID.
+async function apiItems(){
+  const url='https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=381210&count=6&maxlength=4500&feeds=steam_community_announcements';
+  const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(3500)});
+  if(!response.ok)throw Error('News API unavailable');
+  const {appnews}=await response.json();
+  if(appnews?.appid!==381210)return [];
+  return appnews.newsitems.filter(n=>n.appid===381210&&n.feedname==='steam_community_announcements')
+    .map(n=>({url:newsUrl,title:clean(n.title).slice(0,150),contents:clean(n.contents).replace(/\[\/?[a-z][^\]]*\]/gi,' '),time:n.date*1000}))
+    .filter(n=>n.title&&n.contents&&Number.isFinite(new Date(n.time).getTime()));
+}
+
+export async function announcements(){
+  let items=await rssItems().catch(()=>[]);
+  if(!items.length)items=await apiItems();
   if(!items.length)throw Error('No official announcements');
   const recent=items.sort((a,b)=>b.time-a.time).slice(0,6);
   const sources=recent.map(({title,url,time})=>({title,url,date:new Date(time).toISOString().slice(0,10)}));

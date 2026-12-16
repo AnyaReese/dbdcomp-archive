@@ -69,6 +69,17 @@ assert.equal(news[0].stage,'steam');
 assert.equal(news[1].stage,'compare');
 assert.match(news.at(-1).final.sources[0].url,/view\/123$/);
 assert.ok(news.at(-1).final.checkedAt);
+globalThis.fetch=async url=>{
+  if(url===feedURL)return new Response('blocked',{status:403});
+  assert.equal(new URL(url).hostname,'api.steampowered.com');
+  assert.ok(!url.includes('USER-SECRET'));
+  const item={appid:381210,feedname:'steam_community_announcements',date:1796918619,title:'Update',contents:'Patch details'};
+  return Response.json({appnews:{appid:381210,newsitems:[{...item,feedname:'other'},item]}});
+};
+const backup=JSON.parse((await (await ask('Latest DBD patch USER-SECRET')).text()).trim().split('\n').at(-1)).final;
+assert.equal(backup.sources.length,1);
+assert.equal(backup.sources[0].date,'2026-12-10');
+assert.equal(backup.sources[0].url,'https://store.steampowered.com/news/app/381210/');
 globalThis.fetch=async()=>new Response('unavailable',{status:503});
 const offline=JSON.parse((await (await ask('最新游戏补丁')).text()).trim().split('\n').at(-1)).final;
 assert.ok(offline.unverified);
