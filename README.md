@@ -1,40 +1,106 @@
-# DBDCOMP 赛事简报档案
+# DBDCOMP · 赛事简报档案
 
-整理 B 站创作者「奥奥猫与拖把狗」发布的 DBDCOMP 赛事简报。本站保留作者署名、原文和动态链接；内容版权归原作者所有。
+[中文站](https://anyareese.me/dbdcomp-archive/) · [English](https://anyareese.me/dbdcomp-archive/en/) · [全部简报](https://anyareese.me/dbdcomp-archive/#issues) · [部署记录](https://github.com/AnyaReese/dbdcomp-archive/actions/workflows/deploy.yml)
+
+《黎明杀机》非官方双语赛事档案。按期阅读简报、查找选手在某场比赛中的表现，或在赛前核对一套配装是否符合赛事规则。
+
+*An independent Chinese and English archive of competitive Dead by Daylight reports, with source-linked Q&A, tournament rules and community videos.*
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 读简报、核对原文 | [简报档案](https://anyareese.me/dbdcomp-archive/#issues)保留作者署名、配图和 B 站原文入口。可对照阅读 [Vol. 19 中文版](https://anyareese.me/dbdcomp-archive/issues/vol-19/)与[英文版](https://anyareese.me/dbdcomp-archive/en/issues/vol-19/)。 |
+| 查比赛、选手和术语 | 在 [AI 问答](https://anyareese.me/dbdcomp-archive/#ask)中试试「ASC 对 ELY 时 Xeno 打了什么？」。队名简称和杀手别称见[术语对照](https://anyareese.me/dbdcomp-archive/glossary/)。 |
+| 检查比赛配装 | 在[赛事平衡](https://anyareese.me/dbdcomp-archive/balance/)选择赛事和杀手，查看地图、技能、配件、祭品和禁用组合。 |
+| 找教学和比赛录像 | 在[社区专栏](https://anyareese.me/dbdcomp-archive/guides/)按作者、主题和日期筛选。视频支持站内播放和切换分 P，图文链接到原帖。 |
+
+## 系统架构
+
+[![DBDCOMP 系统架构。简报经 GitHub Actions 和 Astro 发布到 GitHub Pages，问答由 Cloudflare Worker 检索资料，定时翻译生成私有草稿。](docs/architecture.png)](docs/architecture.png)
+
+[查看大图](docs/architecture.png) · [下载可编辑的 Excalidraw 源文件](https://raw.githubusercontent.com/AnyaReese/dbdcomp-archive/main/docs/architecture.excalidraw) · [打开 Excalidraw](https://excalidraw.com/)
+
+1. **发布**　GitHub Actions 每天在 UTC 02:23 和 14:23 检查 B 站合集，按文章 ID 导入新稿。Astro 将简报、社区精选和赛事规则构建为静态页面。GitHub Pages 和 Cloudflare Worker 从同一版归档数据分别部署。
+2. **问答**　Worker 优先查询已收录的阵容、赛程和术语。需要生成回答时，再调用 Workers AI。赛事问题缺少依据时会提示资料不足。当前每次提问独立处理，建议写全选手、对手和赛事。浏览量由单独的 Durable Object 累计，刷新也可能计数。
+3. **翻译**　Worker 每两小时的第 17 分钟检查待译简报，匹配术语后分批调用 Gemma 4。译稿与进度保存在私有 Durable Object 中。**生成草稿不会自动发布英文版。**
 
 ## 本地运行
 
-```bash
-npm install
+使用与部署环境一致的 Node.js 24 和 npm。
+
+```sh
+git clone https://github.com/AnyaReese/dbdcomp-archive.git
+cd dbdcomp-archive
+npm ci
 npm run dev
 ```
 
-## 导入新一期
+打开 [localhost:4321/dbdcomp-archive/](http://localhost:4321/dbdcomp-archive/)。端口被占用时，以终端显示的地址为准，并保留 `/dbdcomp-archive/` 路径。
 
-从 B 站文章 URL `https://www.bilibili.com/read/cv53577928/` 取出数字 ID：
+本地浏览静态页面无需 Cloudflare 凭据。**本地问答会代理到线上 Worker**，请勿输入未公开的资料。修改本地知识库后，可用下方的检索检查验证结果。
 
-```bash
+## 维护简报
+
+### 检查与导入
+
+```sh
+# 仅检查合集是否有新文章
+node scripts/sync-bilibili.mjs --check
+
+# 导入已获授权的文章。示例取自 B 站链接中的 cv53577928
 npm run import:bilibili -- 53577928
 ```
 
-脚本会读取公开文章接口、下载文章内图片并更新 `src/data/issues.json`。请仅导入已获授权的内容，避免短时间批量请求。
+导入会更新 [issues.json](src/data/issues.json) 和 [文章图片](public/images/issues/)，相同 ID 的本地记录会被替换。定时同步会跳过已有 ID，原文更正后需重新导入并对照译稿。两篇简报可能共用期号，请用文章 ID 或 `slug` 区分。
 
-## 发布
+### 读取与发布英文稿
 
-推送到 `main` 后，GitHub Actions 会构建并发布 GitHub Pages。
+自动队列处理 2026 年 12 月 4 日起发布、尚无英文稿的简报。每天最多调用模型 12 次，重试也占次数。这个限制按调用次数计算，实际 Neurons 消耗取决于输入和输出长度。
 
-### Private translation drafts
+以下命令仅在配置过收件箱签名密钥的维护设备上运行。将 `vol-20` 换成目标文章的 `slug`。
 
-The Worker checks for reports from Vol. 19 onward at minute 17 every two hours UTC.
-Only reports without an English draft in the repository enter the queue. Workers AI
-receives the source fragments and matching glossary entries. The translation
-Durable Object stores progress, limits generation to 12 model calls per UTC day
-(including retries), and keeps finished drafts off the public site. This is a
-call limit, not a guaranteed Neuron or spending limit.
+```sh
+# 查看状态，已完成时将草稿保存到本机
+node scripts/translation-draft.mjs read vol-20
 
-On the inbox computer, use `node scripts/translation-draft.mjs read vol-20`
-to save a completed draft under the private inbox's translations directory.
-Use `run` instead of `read` to advance a pending report manually. Both actions
-require the inbox signing key. To publish after review, match the source blocks
-to the draft, add the draft and edition metadata to the English catalog data
-files and build the site. Never commit the inbox or signing key.
+# 可选，手动推进待译任务，会占用当日额度
+node scripts/translation-draft.mjs run vol-20
+```
+
+1. 从本机收件箱的 `translations/` 目录读取草稿，核对原文版本、选手名、比分、时间、链接和署名。
+2. 将审核后的正文按 `slug` 写入 [english-drafts.json](src/data/english-drafts.json)，在 [english-editions.json](src/data/english-editions.json) 补齐标题、摘要和翻译状态。段落与原文节点一一对应，保留链接和强调格式。
+3. 构建后检查英文首页和文章页。签名私钥、未审核草稿和收件箱原始材料均留在本机或私有存储。
+
+## 检查与部署
+
+```sh
+npm run build
+node scripts/check-vol-18-retrieval.mjs
+node scripts/check-translations.mjs
+node scripts/check-balance.mjs
+npm run preview
+```
+
+检索检查会先生成 Worker 所需的索引，需在翻译检查之前运行。赛事平衡检查目前需单独执行。
+
+推送到 `main` 会触发[部署工作流](.github/workflows/deploy.yml)。普通推送只构建和部署。如需同时检查 B 站，在 GitHub Actions 手动运行时勾选 `sync`。部署后分别查看 `deploy` 和 `deploy-worker` 的结果。
+
+<details>
+<summary>维护入口与部署配置</summary>
+
+| 位置 | 用途 |
+| --- | --- |
+| [src/pages](src/pages/) · [src/components](src/components/) | 中英文页面、阅读器、问答框和社区播放器 |
+| [src/data/knowledge](src/data/knowledge/) | 选手记录、历史阵容、比赛出处和别名 |
+| [creator-picks.ts](src/data/creator-picks.ts) · [guide-videos.ts](src/data/guide-videos.ts) | 社区选材、双语简介和分 P 信息 |
+| [public/balance-data](public/balance-data/) · [balance.mjs](src/data/balance.mjs) | 赛事规则快照与配装检查逻辑 |
+| [worker](worker/) · [scripts](scripts/) | 问答、签名接口、定时翻译、同步和回归检查 |
+
+自托管时需配置 GitHub Pages 和仓库 Secrets `CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`。核对 [Astro 基础路径与代理](astro.config.mjs)、[Worker 绑定与定时任务](worker/wrangler.jsonc)，并将前端 API 地址、允许的来源域名及签名公钥替换为自己的配置。
+
+</details>
+
+## 来源与署名
+
+- 简报由 B 站账号[奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260/dynamic)发布，本站经授权整理。各期作者及记者署名见原文。社区内容版权归各自创作者所有。
+- 赛事规则参考 [Balanced by Daylight](https://balancedbydaylight.com/)，具体比赛以主办方最新公告为准。[DBD Toolbox](https://dbdtoolbox.wiki/perk-ranking/) 的 NightLight 评级反映社区对局表现，不能据此判断赛事是否允许携带某项技能。
+- 队伍资料参考 [DBD Comp](https://dbdcomp.com/teams) 和各期报道。历史记录只说明对应日期和场次的情况。更多资料见[来源与署名](https://anyareese.me/dbdcomp-archive/#sources)。
