@@ -1,5 +1,623 @@
 [
   {
+    "id": 54446567,
+    "slug": "vol-20",
+    "volume": 20,
+    "title": "DBDCOMP赛事简报 vol.20（AHL+RDL+DBDR+其他）",
+    "summary": "阅前须知： 本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​​​ 有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​​​ 至此大雪时节，AHL赛季也终于落下帷幕。在回顾这两周的比赛之前，小报提醒大家，记得及时增添衣物，注意身体健康。（咳） 一年一度的COMP Award正在投票中，欢迎大家为自己",
+    "publishedAt": "2026-12-18T08:41:34.000Z",
+    "author": "奥奥猫与拖把狗",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "dynamicUrl": "https://t.bilibili.com/1283099523819765762",
+    "cover": "/images/issues/vol-20/01.jpg",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "阅前须知：",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本赛事简报旨在解析赛事逻辑、科普选手背景，具有一定阅读门槛。建议不了解比赛规则等基本信息的朋友先观看此入门教学视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机联赛入坑指南大全！你想知道的都在这里！​​​​​​​​​​​​​​​​​​",
+            "href": "https://www.bilibili.com/video/BV1cj5467E6F?spm_id_from=333.1369.0.0"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "有关最新赛季AHL（万圣赛季）的详细信息，请参考新视频：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况​​​​",
+            "href": "https://www.bilibili.com/video/BV1EGJ96YEp6?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "至此大雪时节，AHL赛季也终于落下帷幕。在回顾这两周的比赛之前，小报提醒大家，记得及时增添衣物，注意身体健康。（咳）",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "一年一度的",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "COMP Award正在投票中",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "，欢迎大家为自己关注的选手投上一票！具体细节可参考此动态：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "2026COMPDBD年度评奖",
+            "href": "https://www.bilibili.com/opus/1282745979293925378?spm_id_from=333.1387.0.0"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "此外，恭喜几位知名选手在本周正式拿到了官方合作的机会。在DBD游戏本体内购买暗金细胞时输入",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "Knightlight, Momo7th, Zaka, Spitzz",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "，购买暗金的费用将会同时给选手带来一些收益。大家在充值时，记得顺带帮助一下喜欢的选手噢！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Praxis夺冠！最后一届DBDL万圣赛季",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "/images/issues/vol-20/01.jpg",
+        "alt": "11人超级大家庭！（and ObiiHz 99（"
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "AHL赛季的倒数第二周中，我们看到Praxis先是顺利战胜了近期势头强劲的Mercy，接着在败者组成功3比1拿下INV，进入决赛。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "INV的失利，的确有一定的运气成分，但也有明显的心态问题。这场临时增加的比赛和另一场比赛时间上撞了车。第一局在大优势下掉线，重开后却没能维持优势，后续还出现了队员ragequit（意译：不想玩了.jpg）导致临时调整阵容的情况。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "但无论怎样，在决赛中看到Praxis和Elysium这两支队伍无疑是有趣的。在过去的半年中我们已经看到太多INV与X9的决赛了。这两支队伍总体上会有更多失误，但也多了让人眼前一亮的逆风翻盘的场面。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "AHL决赛的BP结果，是钉子头、金木、杰森、弗莱迪、鬼面、一号和巫妖。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "ELY缺少副屠的情况下，一部分对局例如杰森和巫妖明显处理得比较吃力。但新成员在遛鬼过程中都拿出了相当不错的表现，或许这样的队伍配置更适合Xeno独树一帜的领队风格呢。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Praxis在过去的几个月一直以终局阶段的“Praxis tech”（救人失误导致白送很多挂数）著称，然而这次的比赛中人队总体发挥优异，没有出现类似的情况。遗憾的是屠夫那边又送了起来。Obii的钉子头和杰森都屡次因为贪控机导致找不到减员位，开局大优的四杀节奏变成只能拿挂数的节奏，甚至杰森局在一遛秒倒的情况下最终只拿到5挂。好在这局人队处理得相当完美，最终也只给出五挂拿下平局。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "最终，PRX拿下钉子头，弗莱迪，一号和巫妖，进入Joker set重赛弗莱迪并同样成功拿下。最终夺得冠军。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "恭喜他们！即便没有奖金，这无疑对Praxis来说也是一场振奋人心的胜利。在Zaka离开后，Praxis不被许多人看好，也的确一度陷入低迷。",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "他们需要一场胜利，来告诉观众，也告诉自己，Praxis依然是一支强大的队伍，并且还会继续向前。",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "这次的决赛中，几乎每名Praxis的选手都有自己的高光瞬间。Silhey和Kekso的一遛两台半，PedroHz在一号和重赛弗莱迪局的残血抗压，都给人留下了深刻的印象。再次恭喜你们！",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "赛场上没有无理取闹的借口，没有团队叙事的包装，唯有用双手赢得的胜利，才是真正属于你们的勋章。",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDL2026万圣赛季决赛】Elysium🆚Praxis【BO7+jokerset钉子头+金木+Jason+弗莱迪+鬼面+一号+巫妖+弗莱迪】",
+            "href": "https://www.bilibili.com/video/BV1SdCXzoE9y?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Mercy夺亚复苏杯",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "Revival漫长的十四周赛程终于接近尾声，Mercy在与Sinners的比赛中拿下两胜一平的好成绩，和Praxis在胜率（即每局小分）上打平，并列第二。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "这场BO4中，Mircht拿到了碾压级的威斯克4k3和电锯4k3，人队也用正确的修机思路顺利达到了获胜条件。而在枪手局，Weejason也拿出了相当惊艳的表现，打出的超远枪和缝隙枪迅速实现了击倒，但是Mercy人队成功通过照手电和挡刀的配合保住了4k1的下限。Mircht的枪手发挥也相当精彩，双方在此局打平。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "面对曾经的Mercy，小报写苔花如米小，也学牡丹开；而现在的Mercy，值得一句，数风流人物，还看今朝。",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "作为主屠和人队核心力量，Mircht的发挥在这半年取得了十足的进步，带动Mercy逐步成长为一流强队。这无疑为期待新鲜血液的COMP环境注入了新的活力，也为更多想要登上比赛舞台的新人增加了一分信心。",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "期待未来在更多决赛中看到这支队伍的身影！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【Revival积分赛】Mercy vs Sinners【Mercy/官台解说视角】",
+            "href": "https://www.bilibili.com/video/BV1BUmSzzEPa?spm_id_from=333.1007.top_right_bar_window_dynamic.content.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "INV回归DBDR总决赛",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "在被X9以一挂之差送进败者组后，INV艰难战胜PRX，回归DBDR Haunted Championship总决赛，与X9再次巅峰相见。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本场BO7中，前两局均为平局，战况十分焦灼。第一局枯萎者INV整体处理较为保守，没能争到更多挂数；第二局鬼武士则是毫厘之差，Zaka差一秒控住倒数第二台机，而人队差一秒修开最后一台，最终4k1打平。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "之后的三局中，INV连下三分。小学德古拉局中INV果断放弃救人，一挂升天换来三台危险位置电机，战术上取得极大成功。疗程教室叮当局Pedro在葡萄牙刀气的帮助下拿到优秀的先手4k3，而永一迈叔局INV人队用精彩（且画面非常搞笑）的终局救援在几乎不带技能的条件下只给出6挂。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "然而在接下来的三局中，PRX就像今年夏天的那把DBDL小组赛一样，及时调整状态，同样连下三分。不痛不痒巴布局中Obii在终局抓住机会攒够挂数，克拉苏局中Aki大胆顶板拿下快速减员，枯萎局人队更是拿出了极佳的状态，Hz和Kekso把自诩世界第一枯萎的Pedro遛得明显红温，甚至还成功照到了手电，最终Pedro只拿到6挂。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "最后一把鬼武士，INV人队先手通过相当不错的三人局处理顺利修开电机，并抓住Obii终局的思路问题实现三跑，只给出4挂。Zaka后手屠夫也是轻松拿下。至此，这场打成了BO9的BO7终于结束，INV晋级决赛，再次面对X9。在恭喜INV之余，希望两支队伍在决赛都能好好发挥，不要留下遗憾。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "回放：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "【DBDR2026万圣赛季败者组决赛】Invictus🆚Praxis【BO7 枯萎+鬼武士+德古拉+叮当+迈尔斯+bubba+克拉苏+枯萎+克拉苏】",
+            "href": "https://www.bilibili.com/video/BV1oJUTzpEU1?spm_id_from=333.1387.list.card_archive.click"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "nodes": [
+          {
+            "type": "text",
+            "text": "其他新闻",
+            "bold": true
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "这两周还发生了不少大事：世界杯，澳洲杯，以及选手直播中出现的各种content……",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "首先，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "27年的Reudinger世界杯",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "已经结束了报名阶段，并在上周举办了第一次表演赛。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本次世界杯阵容和去年相比变化不小，最主要的是西班牙整体替换为预备队伍，竞争力大幅下降。目前，",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "最有潜力的队伍仍然是葡萄牙",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "，保留了去年的Pedro屠夫+Dan指挥+Rocket+Silhey的阵容。此外，还有",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "约等于X9的美国队和约等于Ariandel的俄罗斯队",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "，只要不像去年一样大送特送，也是竞争冠军的劲旅。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "第二梯队的队伍包括",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "中国队，澳洲队，波兰队，沙特队和阿根廷队",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "，这些队伍都有相对强势的屠夫选手，有机会在高延迟的对局中拿到高于预期的成绩。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "而",
+            "bold": false
+          },
+          {
+            "type": "text",
+            "text": "新一届澳洲杯",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": "也进入了紧锣密鼓的筹备阶段。预选赛将于这个周末结束，澳洲杯即将迎来Ward的参赛。我们将会在新的赛季看到欧美选手的绝对碾压，还是中国队伍的成功卫冕？在那之前，如果愿意为比赛做一份自己的贡献，欢迎通过现有捐赠渠道支持主办方，也期待在未来的募款直播中看到诸位！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "这两周的选手直播间也贡献了许多有趣的内容。首先是Zaka和Ivan开始进行娱乐向双排，对喜欢两位选手的人来说绝对不容错过；同时还有Wispy匿名狙击队友连胜，屡次尝试未果，遗憾离场；此外，Knightlight尝试无配件无技能连胜时使用审判者连续两小时有余才终于拿下四杀，打到李奶奶时又看着拔线的bot爬出大门，接下来还在Revival面对ELY的比赛中枯等半小时才得知对方弃权，最终绝望地在美服打起了夹哥。可惜此次直播回放已成为失传媒体，期待它重见天日的那一天。",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "GEEG！",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "——————————————————",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "本台记者：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "冬不拉和狗的空间",
+            "href": "https://space.bilibili.com/8746295"
+          },
+          {
+            "type": "link",
+            "text": "kakanon-o的空间",
+            "href": "https://space.bilibili.com/3493119649647095"
+          },
+          {
+            "type": "link",
+            "text": "深海藻球的空间",
+            "href": "https://space.bilibili.com/18794056"
+          },
+          {
+            "type": "link",
+            "text": "D_via的空间",
+            "href": "https://space.bilibili.com/18140584"
+          },
+          {
+            "type": "text",
+            "text": "为您报道",
+            "bold": false
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "nodes": [
+          {
+            "type": "text",
+            "text": "特别感谢：",
+            "bold": false
+          },
+          {
+            "type": "link",
+            "text": "奶味沐浴露w的空间",
+            "href": "https://space.bilibili.com/382051238"
+          },
+          {
+            "type": "link",
+            "text": "离枯Starry的空间",
+            "href": "https://space.bilibili.com/29553970"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 54228291,
     "slug": "vol-19",
     "volume": 19,
