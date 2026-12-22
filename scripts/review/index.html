@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/replays.css"><title>英文审稿 · DBDCOMP</title><link rel="stylesheet" href="/style.css">
+<header><b>DBDCOMP</b> <span>英文审稿</span><small>本机试用 · 邮件和正式发布已关闭</small></header>
+<div id="msg" role="status">正在打开审稿台…</div>
+<section id="login" hidden>
+<h1>打开英文审稿台</h1>
+<p>这个标签页还没有登录。请从本机选择 <b>open.html</b>，文件只在浏览器内读取。</p>
+<button class="primary" id="choose">选择本机登录文件</button>
+<input type="file" accept=".html" id="file" hidden>
+<h3>在哪里找？</h3>
+<p>在文件选择框中按 ⌘ ⇧ G，粘贴下面的路径并回车。</p>
+<code>~/Library/Application Support/DBDCOMP/review/open.html</code>
+<button id="copy">复制路径</button>
+<p>请勿转发登录文件。登录过期时，请双击同目录的「启动审稿台.command」。</p>
+</section>
+<main hidden>
+<aside>
+<h1 id="title"></h1><div id="who"></div>
+<progress id="progress"></progress><div id="count"></div>
+<button id="full" class="primary">全文预览</button>
+<button id="next">跳到下一处待审 ↓</button>
+<div id="manage" hidden>
+<h3>本期校对</h3><input type="email" id="proof" aria-label="本期校对邮箱"><button id="proofSave">保存校对</button><button id="proofClear">撤销校对</button><h3>本期编辑</h3>
+<input id="email" type="email" aria-label="本期编辑邮箱" placeholder="输入邮箱">
+<p>可修改、提交和发布本期英文稿。更换邮箱后，原权限立即失效。</p>
+<button id="assign">保存分配</button><button id="remove">撤销</button>
+<button id="preview">试用编辑视角 ↗</button>
+</div>
+<div id="actions"></div>
+<p>试发布只生成本机文件。每次修改译文后，需重新确认该段。</p>
+</aside>
+<section><div id="list"></div></section>
+</main><script src="/app.js" type="module"></script></html>

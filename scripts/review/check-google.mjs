@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {generateKeyPair,SignJWT} from 'jose';
+import {googleEmail} from './google.mjs';
+import {review} from './engine.mjs';
+const {publicKey,privateKey}=await generateKeyPair('RS256');
+const aud='review-test',email='editor.test@gmail.com';
+const sign=(changes={})=>new SignJWT({iss:'https://accounts.google.com',aud,sub:'123',email,email_verified:true,...changes})
+ .setProtectedHeader({alg:'RS256'}).setIssuedAt().setExpirationTime('5m').sign(privateKey);
+const verified=await googleEmail(await sign(),aud,publicKey);
+assert.equal(verified,email);
+assert.equal(await googleEmail(await sign({email_verified:false}),aud,publicKey),'');
+assert.equal(await googleEmail(await sign({email:'other@example.org'}),aud,publicKey),'');
+await assert.rejects(googleEmail(await sign(),'other',publicKey));
+await assert.rejects(googleEmail(await sign({iss:'https://example.org'}),aud,publicKey));
+const e=review({owner:'owner@gmail.com',editor:email,source:{slug:'vol-20',title:'标题',blocks:[]},draft:{title:'Title',draft:[],slug:'vol-20',status:'ready',version:'1'},version:'1'});
+assert.equal(e.request({action:'read'},verified).admin,false);
+assert.throws(()=>e.request({action:'read'},'other@gmail.com'));
+e.request({action:'assign',email:'',rev:0},'owner@gmail.com');
+assert.throws(()=>e.request({action:'read'},verified));
+console.log('Google identity and per-issue permissions OK');

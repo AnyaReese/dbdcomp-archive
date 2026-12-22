@@ -1,0 +1,2 @@
+.replay-window { grid-column:1/-1; width:min(100%,480px); margin:14px 0 20px; font:14px/1.5 system-ui; }
+.replay-window iframe { display:block; width:100%; aspect-ratio:16/9; background:#152327; border:0; border-radius:10px; margin-bottom:6px; }

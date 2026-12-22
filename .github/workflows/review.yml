@@ -1,0 +1,48 @@
+name: Deploy review service
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: review-service
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm ci --prefix scripts/review --ignore-scripts
+          node scripts/review/check-google.mjs
+          node scripts/review/check.mjs
+          node scripts/review/assets.mjs
+          npm install --prefix "$RUNNER_TEMP/review-cli" wrangler@4.169.1
+      - name: Deploy protected editor and read-only feed
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          REVIEW_OWNER: ${{ secrets.REVIEW_OWNER }}
+          REVIEW_CLIENT_ID: ${{ vars.REVIEW_CLIENT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$REVIEW_OWNER" && test -n "$REVIEW_CLIENT_ID" || exit 1
+          umask 077
+          file="$RUNNER_TEMP/review-config.json"
+          trap 'rm -f "$file"' EXIT
+          node --input-type=module > "$file" <<'JS'
+          import {sourceVersion} from './worker/source-version.mjs';
+          import issues from './src/data/issues.json' with {type:'json'};
+          console.log(JSON.stringify({
+            OWNER_EMAIL:process.env.REVIEW_OWNER,
+            GOOGLE_CLIENT_ID:process.env.REVIEW_CLIENT_ID,
+            SOURCE_VERSION:await sourceVersion(issues.find(i=>i.slug==='vol-20'))
+          }));
+          JS
+          wr="$RUNNER_TEMP/review-cli/node_modules/.bin/wrangler"
+          "$wr" deploy -c scripts/review/wrangler.jsonc --secrets-file "$file"
+          "$wr" deploy -c scripts/review/feed.jsonc

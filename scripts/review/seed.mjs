@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {homedir} from 'node:os';
+import {sourceVersion} from '../../worker/source-version.mjs';
+import {review} from './engine.mjs';
+const root=join(homedir(),'Library/Application Support/DBDCOMP/review');
+const read=file=>JSON.parse(readFileSync(join(root,file)));
+const source=read('vol-20.json'),version=await sourceVersion(source);
+const {owner,editor}=read('settings.json');
+const {title,draft,status,slug,version:original}=read('../translations/'+version.replace(':','-')+'.json');
+const data={source,draft:{title,draft,status,slug,version:original},editor:read('vol-20-state.json').editor??editor};
+review({...data,owner,version});
+writeFileSync(join(root,'vol-20-seed.json'),JSON.stringify(data),{mode:0o600,flag:'wx'});
+console.log('Private initial translation package created. No local edits or publication history included.');

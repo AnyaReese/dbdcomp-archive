@@ -1,0 +1,8 @@
+{
+  "name":"dbdcomp-editions",
+  "main":"feed.mjs",
+  "compatibility_date":"2026-10-01",
+  "preview_urls":false,
+  "workers_dev":true,
+  "services":[{"binding":"PUBLISHED","service":"dbdcomp-review","entrypoint":"PublishedOnly"}]
+}
