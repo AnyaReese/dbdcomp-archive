@@ -14,6 +14,7 @@ async function post(path,data,code=200){
   const signature=sign('sha256',Buffer.from('POST '+path+'\n'+time+'\n'+body),{key,dsaEncoding:'ieee-p1363'}).toString('base64');
   const res=await fetch(host+path,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
     headers:{'X-Archive-Time':time,'X-Archive-Signature':signature,'Content-Type':'application/json'},body});
+  if(res.status!==code)console.error(res.headers.get("cf-ray"),res.headers.get("content-type"));
   assert.equal(res.status,code,path+' '+(data.action||'seed')+' HTTP '+res.status);
   return res.json();
 }

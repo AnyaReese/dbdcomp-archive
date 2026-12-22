@@ -64,6 +64,15 @@ const switchUrl = `${base}${alternatePath ?? (english ? '' : 'en/')}`;
       </p>
     </footer>
     <script>
+      import { replayWindows } from '../scripts/replays.js';
+      import '../scripts/replays.css';
+      const englishReplay = document.documentElement.lang.startsWith('en');
+      for (const block of document.querySelectorAll('.article-content :is(p,li,h3)')) {
+        const links = Array.from(block.querySelectorAll('a[href]')).filter(a => a.closest('p,li,h3') === block);
+        const players = replayWindows(links, englishReplay);
+        if (block.matches('li')) block.append(players);
+        else block.after(players);
+      }
       import {countVisit} from '../scripts/visits.mjs';
       if(document.visibilityState==='visible')countVisit();
       else document.addEventListener('visibilitychange',function visible(){

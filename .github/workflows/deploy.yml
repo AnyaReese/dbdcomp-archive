@@ -7,6 +7,10 @@ on:
     - cron: '23 2,14 * * *'
   workflow_dispatch:
     inputs:
+      verify_only:
+        description: Check the release build without syncing or deploying
+        type: boolean
+        default: false
       sync:
         description: Check Bilibili before deploying
         type: boolean
@@ -35,8 +39,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Discover and import new issues
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         run: node scripts/sync-bilibili.mjs
+      - name: Import published English edition only
+        if: github.ref == 'refs/heads/main' && vars.REVIEW_VOL20_ENABLED == 'true'
+        run: node scripts/review/import-release.mjs
       - run: npm run build
       - run: node scripts/check-share.mjs
       - name: Check Vol. 18 bilingual retrieval
@@ -51,7 +58,7 @@ jobs:
           node scripts/check-stream.mjs
           node scripts/check-balance.mjs
       - name: Commit validated archive updates
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.sync == true)
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         run: |
           git add src/data/issues.json public/images/issues/
           if ! git diff --cached --quiet; then
@@ -71,10 +78,11 @@ jobs:
           writeFileSync('dist/archive-version.json',JSON.stringify({revision,latestId:latest.id,slug:latest.slug}));
           NODE
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ !inputs.verify_only }}
         with:
           path: dist
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.verify_only
     permissions:
       pages: write
       id-token: write
@@ -89,7 +97,7 @@ jobs:
         uses: actions/deploy-pages@v4
 
   deploy-worker:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.verify_only
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

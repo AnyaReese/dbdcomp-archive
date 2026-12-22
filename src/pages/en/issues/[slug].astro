@@ -19,7 +19,8 @@ const { report } = Astro.props;
 const { issue, draft } = report;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/Shanghai' });
-const subtitle = issue.volume ? report.title.split(' — ')[1] : undefined;
+const reviewed = report.status === 'Reviewed';
+const subtitle = issue.volume && !reviewed ? report.title.split(' — ')[1] : undefined;
 const sourceText = (index: number) => blockText(issue.blocks[index]);
 const translatedText = (index: number) => {
   const block = draft[index];
@@ -36,7 +37,7 @@ for (const [index, block] of issue.blocks.entries()) {
     sections.at(-1).indexes.push(index);
   }
 }
-const visibleSections = sections.filter(({ indexes }) => indexes.length);
+const visibleSections = sections.filter(({ indexes,id }) => indexes.length || (reviewed && id !== 'intro'));
 
 ---
 <Base lang="en" alternatePath={`issues/${issue.slug}/`} title={`DBDCOMP ${report.title}`}>
@@ -50,7 +51,7 @@ const visibleSections = sections.filter(({ indexes }) => indexes.length);
           <span>By {issue.author}</span>
         </div>
       </div>
-      <h1>{issue.volume ? `DBDCOMP Report Vol. ${issue.volume}` : report.title}
+      <h1>{issue.volume && !reviewed ? `DBDCOMP Report Vol. ${issue.volume}` : report.title}
         {subtitle && <span class="report-subtitle">{subtitle}</span>}
       </h1>
       {report.status === 'Machine translation' && <p class="translation-note">Machine translation. Consult the Chinese original for competition terminology and results.</p>}
@@ -64,7 +65,7 @@ const visibleSections = sections.filter(({ indexes }) => indexes.length);
       <div class="article-content">
         {visibleSections.map(({ id, title, indexes, schedule, results }, sectionIndex) => {
           const blocks = indexes.map((index) => ({ ...issue.blocks[index], index }));
-          const items = schedule ? scheduleItems(blocks, ({ index }) => draft[index]) : blocks.map((block) => ({ block }));
+          const items = schedule && !reviewed ? scheduleItems(blocks, ({ index }) => draft[index]) : blocks.map((block) => ({ block }));
           return <section class="content-section" id={id}>
           <div class="section-kicker"><span>{String(sectionIndex + 1).padStart(2, '0')}</span><i></i></div>
           <h2>{title}</h2>

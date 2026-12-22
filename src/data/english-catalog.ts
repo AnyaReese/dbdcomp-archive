@@ -1,3 +1,4 @@
+import releases from './review-releases.json';
 import issues from './issues.json';
 import published from './english-editions.json';
 import drafts from './english-drafts.json';
@@ -22,6 +23,13 @@ const titles: Record<string, string> = {
 const articleDrafts: Record<string, Array<string | string[]>> = drafts;
 
 export const englishReports = issues.flatMap((issue) => {
+  const release = releases.find(item => item.slug === issue.slug);
+  if (release) {
+    const blocks = release.ids.map((id, i) => id === null
+      ? {type:'paragraph',nodes:[{type:'text',text:release.draft[i][0]}]}
+      : issue.blocks[id]);
+    return [{issue:{...issue,blocks},slug:issue.slug,title:release.title,status:'Reviewed',summary:'',draft:release.draft}];
+  }
   const edition = published.find(({ slug }) => slug === issue.slug);
   const draft = articleDrafts[issue.slug];
   if (edition && issue.slug === 'vol-18') return [{ issue, ...edition, draft: null }];
