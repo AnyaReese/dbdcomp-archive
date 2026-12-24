@@ -8,6 +8,8 @@
 
 | 日期 | 进展 | 验证与边界 |
 | --- | --- | --- |
+| 2026-12-24 | [停用高频轮询和修复联网查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531067894) · [补查指令处理](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51532405034) | 已移除本机 30 秒与 Actions 10 分钟轮询，保留每日两次同步。正式站补丁问答 11.2 秒返回 Steam 实时公告、时间和链接。增加流式分段及正文后附检索指令测试。正式站 Praxis 队史查询约 3.1 秒返回两条社区来源，未显示检索指令。 |
+| 2026-12-24 | [中英文专栏更新](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51529742968) · [审稿服务](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530927007) · [正式版本部署](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530216741) · [云端测试稿触发构建](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531016863) | 作者筛选可见 8 条（含合作），撤下的私人杂谈已加入排除名单，原封面返回 404。应用限定单仓库，测试稿仅触发构建，未发布。Mac 改为每天 10:15 和登录时检查备份，首次执行成功。Google 监控已改每日，旧触发器最后运行正常，新周期待观察。私有脚本安装函数和一次性欢迎邮件未同步模板。 |
 | 2026-12-24 | [审稿服务](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527082043) · [队列触发部署](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527265260) · [专栏更新](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527533560) | Vol.20 英文正式上线，版本标识 live-125，独立副本读回与公开稿一致。隔离云端测试通过，失败和重试为模拟验证。首页三档宽度中英文封面一致，导读保留链接，正文三处回放。专栏增加三场比赛和一条大师课。B 站动态可能为空或返回 -352，仍会漏稿。 |
 | 2026-12-22 | [独立审稿后台上线](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51146892969) · [发布接口构建验收](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51147520506) | 主编 Google 登录成功，Vol. 20 共 46 项未确认。独立测试稿通过云端保存、编辑发布、主编撤回和回滚。正式接口仍为空，网站构建通过，跳过部署。编辑本人尚未登录验收。 |
 | 2026-12-16 | [Steam 公告备用接口与快照](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/49800732535) | 正式站实时请求仍失败。实测已按部署时抓取的 Steam 公告生成中文摘要并标明快照时间，超过 24 小时停用。仍需排查 Worker 直连，未开放全网搜索。 |
@@ -22,10 +24,10 @@
 
 ## 当前状态
 
-- 中文 22 篇，英文 14 篇。两篇 Vol. 15 分开计数，另有一篇特别报道。Vol. 19 已双语上线。Vol. 20 [英文版](https://anyareese.me/dbdcomp-archive/en/issues/vol-20/)已上线。[审稿后台](https://dbdcomp-review.anyalin.workers.dev/)提交发布、撤回或回滚后由本机与 GitHub 轮询触发构建，详见[运维说明](scripts/review/README.md)。
+- 中文 22 篇，英文 14 篇。两篇 Vol. 15 分开计数，另有一篇特别报道。Vol. 19 已双语上线。Vol. 20 [英文版](https://anyareese.me/dbdcomp-archive/en/issues/vol-20/)已上线。[审稿后台](https://dbdcomp-review.anyalin.workers.dev/)提交发布、撤回或回滚后由审稿服务直接触发构建，重试不会新增稿件版本，详见[运维说明](scripts/review/README.md)。
 - GitHub Actions 每天 02:23、14:23 UTC 计划检查 B 站合集。普通代码推送触发部署，不触发抓取。
 - Cloudflare 每两小时的第 17 分钟检查已部署的翻译队列。2026-12-04 起缺英文稿的简报进入队列。译稿保存在私有存储，**不会自动公开**。Vol. 19 已手动触发线上模型验证，下一期的无人值守流程仍待验证。
-- 社区专栏现有 21 条，已撤下 4 条。线上问答保留最近三轮，支持查阅限定的公开来源，结合选手档案、双语简报检索和模型回答。单名选手的模糊提问会尝试识别意图。翻译按段匹配术语。公开简报已接入 Gemini 免费备用，尚未接入向量检索。
+- 社区专栏现有 28 条，已排除 5 条。线上问答保留最近三轮，支持查阅限定的公开来源，结合选手档案、双语简报检索和模型回答。单名选手的模糊提问会尝试识别意图。翻译按段匹配术语。公开简报已接入 Gemini 免费备用，尚未接入向量检索。
 
 ## P0 · 下次同步或推广前
 
