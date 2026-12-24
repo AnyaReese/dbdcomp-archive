@@ -193,6 +193,7 @@ export default {
       text: `Player profile (${background.sources[0].date}): ${background.answer}\nReport excerpt:\n${passage.text}`
     } : passage;
     if (requiresEvidence && !evidence) return missing();
+    if(/(?:查|搜|参考|根据|看)\s*(?:社区|赛事|游戏)?\s*wiki|\b(?:check|search|consult|use)\s+(?:the\s+)?(?:community\s+)?wiki\b/i.test(question))return missing();
     const general = !evidence;
 
     const sources = evidence?.sources?.slice() ?? (evidence ? [sourceFor(evidence.index, evidence.slug)] : []);
@@ -206,7 +207,7 @@ export default {
     if (background && !sources.some(s=>s.url===background.sources[0].url && s.block===background.sources[0].block))
       sources.push(background.sources[0]);
     const kind = general ? 'general' : 'archive';
-    const cache=history.length?null:await answerCache(request,question,evidence,model+":research-v2:"+plan.intent);
+    const cache=history.length?null:await answerCache(request,question,evidence,model+":research-v3:"+plan.intent);
     const cached=await cache?.read();
     if(cached){
       ctx?.waitUntil(track(env,{type:'route',name:'cacheHits'}));
@@ -225,18 +226,16 @@ export default {
         if(!env.AI)throw Error("No AI binding");
         if(evidence?.sources)send?.({stage:'compare',count:evidence.sources.length});
         // Keep a potential tool request out of the visible token stream.
-        const directive=/^[ \t]*SEARCH[:：]/im;
+        const directive=/\bSEARCH(?:[ \t]*[:：]|[ \t]+)|^[ \t]*search[:：]/m;
         let buffer='',sent=0;
         const relay=send?event=>{
           if(event.reset){buffer='';sent=0;}
           if(!event.delta)return send(event);
           buffer+=event.delta;
-          // A model may preface a tool request with a sentence. Hold only
-          // a possible directive at the start of a line, even across chunks.
+          // Some responses append the directive without a colon or newline.
           const start=buffer.search(directive);
-          const line=buffer.lastIndexOf('\n')+1;
-          const partial='SEARCH:'.startsWith(buffer.slice(line).trimStart().toUpperCase());
-          const end=start>=0?start:partial?line:buffer.length;
+          const partial=buffer.match(/\bS(?:E(?:A(?:R(?:C(?:H)?)?)?)?)?$/i);
+          const end=start>=0?start:partial?partial.index:buffer.length;
           if(end>sent){send({delta:buffer.slice(sent,end)});sent=end;}
         }:undefined;
         const result = await pool(env,'ask',publicPrompt(question,evidence,plan.intent),relay,english).run(model, {

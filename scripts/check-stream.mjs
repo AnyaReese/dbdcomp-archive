@@ -125,6 +125,12 @@ const mixed=(await (await ask('How did Praxis play against Invictus?')).text()).
 assert(mixed.some(e=>e.reset&&e.stage==='web'));
 assert.equal(mixed.at(-1).final.via,'wiki');
 assert(!mixed.map(e=>e.delta).join('').includes('SEARCH'));
+env.AI.run=async(_,input)=>input.messages[0].content.includes('community wiki')
+  ?bytes(sse({response:'Team Praxis merged [1].'})+'data: [DONE]\n')
+  :bytes(sse({response:'Missing details。SEARCH'})+sse({response:' Praxis'})+'data: [DONE]\n');
+const inline=(await (await ask('How did Praxis play against Invictus?')).text()).trim().split('\n').map(JSON.parse);
+assert.equal(inline.at(-1).final.via,'wiki');
+assert(!JSON.stringify(inline).includes('SEARCH'));
 console.log('Follow-up, topic switch, unavailable model and private search passed');
 env.AI.run=async()=>({response:'CLARIFY'});
 const ambiguous=await (await chat('What about him?',[{question:'Compare V1 and Momo',answer:'Both appeared in the archive.'}])).json();
