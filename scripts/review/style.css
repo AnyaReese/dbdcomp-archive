@@ -1,6 +1,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#172427;font:15px/1.6 system-ui,sans-serif}
 header{display:flex;gap:18px;align-items:center;background:#12191b;color:white;padding:16px 5%;flex-wrap:wrap}
 header b{letter-spacing:2px;font-size:20px}small{margin-left:auto;color:#c2d0d2}
+#logout{color:#172427;background:white}
 #msg{position:sticky;top:0;z-index:2;text-align:center;background:#deeee9;color:#17634e;padding:8px;font-size:14px}
 #msg.error{background:#ffe5de;color:#9f271b}
 main:not([hidden]){max-width:1500px;display:grid;grid-template-columns:260px 1fr;gap:28px;margin:24px auto;padding:0 4%}
