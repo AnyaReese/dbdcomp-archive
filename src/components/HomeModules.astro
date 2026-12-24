@@ -1,4 +1,5 @@
 ---
+import {cardTitle} from '../data/card-title';
 import issues from '../data/issues.json';
 import {englishReports} from '../data/english-catalog';
 import {authors,topics} from '../data/creator-picks';
@@ -19,7 +20,7 @@ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'});
       <div class="visual report"><img src={base.slice(0,-1)+latest.cover} alt="" fetchpriority="high"/></div>
       <div class="caption">
         <small>{t('最新简报','Latest report')} <time>{date.format(new Date(latest.publishedAt))}</time></small>
-        <h2>{english?englishReports[0].title:latest.title.replace(/^DBDCOMP赛事简报\s*/i,'').replace(/^vol\./i,'Vol. ')}</h2>
+        <h2>{cardTitle(english?englishReports[0].title:latest.title,english)}</h2>
       </div>
     </a>
     <a class="more" href="#issues">{t('全部简报','All reports')} <span>↓</span></a>

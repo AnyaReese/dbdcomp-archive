@@ -41,6 +41,11 @@ jobs:
       - name: Discover and import new issues
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         run: node scripts/sync-bilibili.mjs
+      - name: Discover community tournament recordings
+        if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: node scripts/sync-community.mjs
       - name: Import published English edition only
         if: github.ref == 'refs/heads/main' && vars.REVIEW_VOL20_ENABLED == 'true'
         run: node scripts/review/import-release.mjs
@@ -60,7 +65,7 @@ jobs:
       - name: Commit validated archive updates
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         run: |
-          git add src/data/issues.json public/images/issues/
+          git add src/data/issues.json public/images/issues/ src/data/community-auto.json src/data/guide-{covers,dates}.json public/images/guides/
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sync Bilibili competition reports'
             git push origin HEAD:main

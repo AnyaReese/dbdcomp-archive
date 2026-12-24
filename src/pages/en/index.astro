@@ -1,4 +1,5 @@
 ---
+import {cardTitle} from '../../data/card-title';
 import Base from '../../layouts/Base.astro';
 import ArchiveSources from '../../components/ArchiveSources.astro';
 import HomeModules from '../../components/HomeModules.astro';
@@ -21,13 +22,13 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'Asia/
     {englishReports.map(({ issue, ...report }) => {
       const url = `${base}en/issues/${report.slug}/`;
       return <article class="issue-card">
-        <a class="issue-cover" href={url} aria-label={report.title}>
+        <a class="issue-cover" href={url} aria-label={cardTitle(report.title,true)}>
           <img src={`${base.slice(0, -1)}${issue.cover}`} alt="" />
           <span>{issue.volume ? `VOL.${issue.volume}` : 'SPECIAL REPORT'}</span>
         </a>
         <div class="issue-meta">
           <p>{date.format(new Date(issue.publishedAt))} · {report.status}</p>
-          <h2><a href={url}>{report.title}</a></h2>
+          <h2><a href={url}>{cardTitle(report.title,true)}</a></h2>
           {report.summary && <p>{report.summary}</p>}
           <a class="read-more" href={url}>Read in English <span aria-hidden="true">→</span></a>
         </div>

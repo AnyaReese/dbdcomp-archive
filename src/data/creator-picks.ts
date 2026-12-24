@@ -1,3 +1,4 @@
+import automatic from './community-auto.json' with {type:'json'};
 export const authors = [
   {name:'深海藻球', uid:'18794056'},
   {name:'kakanon-o', uid:'3493119649647095'},
@@ -24,7 +25,9 @@ const entries: [number, number, string, string, string][] = [
   [1,3,'1188091338264936449','Xeno 与 Zaka 日常及赛事存档 · 2026 年 3–4 月','Xeno and Zaka on and off the field · March–April 2026'],
   [0,4,'1238491323501117464','DBDL LAN 选手签名存档','Player autographs from DBDL LAN'],
 ];
-export const picks = entries.map(([author, topic, id, zh, en]) => {
+export const picks = [...automatic,...entries.map(([author, topic, id, zh, en]) => {
+  return {author,topic,id,zh,en};
+})].map(({author,topic,id,zh,en})=>{
   const video = id.startsWith('BV');
   return {author, topic, id, zh, en, video, url:'https://www.bilibili.com/'+(video?'video/':'opus/')+id};
 });
