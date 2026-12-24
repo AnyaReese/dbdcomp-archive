@@ -131,6 +131,9 @@ env.AI.run=async(_,input)=>input.messages[0].content.includes('community wiki')
 const inline=(await (await ask('How did Praxis play against Invictus?')).text()).trim().split('\n').map(JSON.parse);
 assert.equal(inline.at(-1).final.via,'wiki');
 assert(!JSON.stringify(inline).includes('SEARCH'));
+const named=(await (await ask('请查社区 Wiki，Praxis 战队的前身和成立经过是什么？')).text()).trim().split('\n').map(JSON.parse);
+assert.equal(named[0].stage,'web');
+assert(named.some(e=>e.stage==='compare'));
 console.log('Follow-up, topic switch, unavailable model and private search passed');
 env.AI.run=async()=>({response:'CLARIFY'});
 const ambiguous=await (await chat('What about him?',[{question:'Compare V1 and Momo',answer:'Both appeared in the archive.'}])).json();

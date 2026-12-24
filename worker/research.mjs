@@ -1,4 +1,5 @@
 import {meteredAI} from './monitor.mjs';
+import knowledge from '../src/data/knowledge/vol-18.json' with {type:'json'};
 import terms from '../src/data/balance-zh.json' with {type:'json'};
 import {normalize,matches,mentionedPlayers} from '../src/data/knowledge/player-teams.mjs';
 
@@ -57,6 +58,13 @@ async function game(term){
 export async function research({env,model,question,send,english,reply,query,dialog={}}){
   const empty=()=>reply({answer:english?'I couldn’t verify this in the archive or the public sources available here. Can you specify the event, player or date?':'站内和可查的公开来源都不足以核实这一点。能补充赛事、选手或日期吗？',sources:[],unverified:true});
   try{
+    // A named team can be looked up locally in the public index even when
+    // the intent model cannot rewrite a mixed-language Wiki request.
+    if(!query&&/wiki/i.test(question)){
+      const text=normalize(question);
+      const teams=knowledge.teams.filter(t=>[t.name,...t.aliases].some(n=>matches(text,normalize(n))));
+      if(teams.length===1)query=teams[0].name;
+    }
     if(!query){
       send?.({stage:'refine'});
       const result=await meteredAI(env,3000,'intent').run(model,{
