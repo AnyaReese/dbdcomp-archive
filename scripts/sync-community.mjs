@@ -9,13 +9,21 @@ function api(path){
   if(code!==0||!data)throw Error('Bilibili '+code);
   return data;
 }
-// Only public, recent tournament match recordings with explicit teams and format.
+// Only public, recent tournament matches and the original publisher’s coaching series.
 export function match(video,author,now){
   const {bvid,title,owner,duration,pubdate,videos,pic}=video;
   if(!/^BV[a-zA-Z0-9]{10}$/.test(bvid)||excluded.has(bvid)||String(owner?.mid)!==authors[author].uid||
     !Number.isInteger(pubdate)||pubdate<now-30*86400||pubdate>now||
-    !Number.isInteger(duration)||duration<600||!Number.isInteger(videos)||videos<1||videos>100||
+    !Number.isInteger(duration)||duration<60||!Number.isInteger(videos)||videos<1||videos>100||
     video.state!==0||video.rights?.pay||!/^(?:https?:)\/\/i\d+\.hdslb\.com\/bfs\/[\w/.-]+$/.test(pic))return;
+  if(String(owner.mid)==='3546631626558260'&&/^【大师课系列】.{2,100}$/u.test(title)&&!/整活|娱乐|剪辑|同人|假如|模拟/.test(title)){
+    const en=/人员配置.*BP原理/i.test(title)?'Tournament prep and the logic behind team lineups, bans and picks':
+      /BP|禁选/i.test(title)?'Bans and picks':/地图/.test(title)?'Map strategy':
+      /人队|逃生者/.test(title)?'Survivor strategy':/屠夫|杀手/.test(title)?'Killer strategy':'Competitive DBD';
+    const day=new Date((pubdate+28800)*1000).toISOString().slice(0,10);
+    return {author,topic:0,id:bvid,zh:title.replace(/^【大师课系列】/,'大师课 · '),en:'Masterclass · '+en+(en.length<30?' · '+day:'')};
+  }
+  if(duration<600)return;
   const parts=title.match(/^【(DBDR|DBDL|Arcadia|AshenTrials|COTF|AHL|RDL)([\d 年第季赛万圣春夏秋冬常规后胜败者组总上下半强轮复活小淘汰]*决赛)】\s*([\w .-]{1,35})\s*(?:🆚|\bvs\.?\s+)\s*([\w .-]{1,35})\s*【BO([3579])[^】]*】\s*$/iu);
   if(!parts||/剪辑|整活|同人|娱乐|手书|假如|模拟|精彩|混剪/.test(title))return;
   const [,league,stage,a,b,bo]=parts;
@@ -59,6 +67,6 @@ async function sync(){
     }catch(e){console.warn('::warning::'+id+' '+e.message.slice(0,90))}
   }
   if(count)for(const [path,value] of [[file,entries],[dates,days],[covers,images]])writeFileSync(path,JSON.stringify(value,null,2)+'\n');
-  console.log('New community matches:',count);
+  console.log('New community videos:',count);
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href)await sync();

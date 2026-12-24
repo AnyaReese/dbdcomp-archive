@@ -1,5 +1,8 @@
 // Editorial summaries based on the creators' Bilibili descriptions. Part lengths are in seconds.
 export const videos: Record<string, { intro: [string,string], chapters?: [string,string,number][] }> = {
+  BV1szUUzDEvg:{
+    intro:['赛前该怎么安排选手？这期大师课从人员配置讲到 BP（禁选），介绍两者如何相互影响。','How does a team decide who plays? This masterclass explores how roster choices shape tournament bans and picks.']
+  },
   BV1Tg1LzQEM3: {
     intro:['面对南美战队 Sinners，Zaka 边打边讲如何判断全局节奏、处理眼前的追逐。三局分别使用地狱修士、鬼武士和怨灵，可以直接选想学的角色。','Zaka talks through both map pressure and individual chases against South American team Sinners. Pick a Killer below to jump to that match.'],
     chapters:[['地狱修士','The Cenobite',2350],['鬼武士','The Oni',1868],['怨灵','The Spirit',1062]]

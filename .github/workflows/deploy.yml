@@ -45,7 +45,7 @@ jobs:
       - name: Discover and import new issues
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         run: node scripts/sync-bilibili.mjs
-      - name: Discover community tournament recordings
+      - name: Discover community matches and coaching videos
         if: github.ref == 'refs/heads/main' && !inputs.verify_only && (github.event_name == 'schedule' || inputs.sync == true)
         timeout-minutes: 4
         continue-on-error: true

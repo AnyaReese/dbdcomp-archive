@@ -36,3 +36,7 @@ const video={bvid:'BV1NkUDz4Eyp',title:'【AshenTrials半决赛】Invictus🆚Me
 assert.equal(match(video,1,124).topic,2);
 assert(!match(video,2,124));assert(!match({...video,title:'剪辑'},1,124));assert(!match(video,1,3000000));
 console.log('Review audit, access, dispatch, release verification, retry, withdrawal and community filters OK');
+const lesson={...video,owner:{mid:'3546631626558260'},title:'【大师课系列】赛前准备篇：人员配置与BP原理',duration:496};
+assert.equal(match(lesson,3,124).topic,0);
+assert(!match({...lesson,rights:{pay:1}},3,124));
+assert(!match({...lesson,title:'日常分享'},3,124));

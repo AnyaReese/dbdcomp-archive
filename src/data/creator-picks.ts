@@ -3,6 +3,7 @@ export const authors = [
   {name:'深海藻球', uid:'18794056'},
   {name:'kakanon-o', uid:'3493119649647095'},
   {name:'冬不拉和狗', uid:'8746295'},
+  {name:'奥奥猫与拖把狗', uid:'3546631626558260'},
 ];
 export const topics = [['教学','Guides'],['分析复盘','Analysis'],['比赛录像','Matches'],['选手与队伍','Players & teams'],['社区分享','Community']];
 // Curate competitive coverage. Exclude fictional player scenarios, fan edits and private-life posts.
