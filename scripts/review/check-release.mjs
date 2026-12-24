@@ -62,7 +62,7 @@ await trigger(app,job.id,async(url,request)=>{
   return new Response(null,{status:204});
 });
 assert.equal(requests.length,3);
-await assert.rejects(trigger(app,job.id,async()=>reply({repository_selection:'all'})),/mismatch/);
+await assert.rejects(trigger(app,job.id,async()=>reply({repository_selection:'all'})),/权限范围/);
 await assert.rejects(trigger(app,job.id,async()=>reply({},403)),/HTTP 403/);
 assert(!match({...lesson,bvid:'BV1tLSczREMr'},3,124));
 await trigger(app,job.id,async(url,request)=>{

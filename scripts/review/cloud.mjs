@@ -1,4 +1,4 @@
-import {trigger} from './github.mjs';
+import {trigger,DispatchError} from './github.mjs';
 import {selection,status} from './release.mjs';
 import {signedBody} from '../../worker/auth.mjs';
 import backupKey from './backup-public.json' with {type:'json'};
@@ -117,7 +117,7 @@ export class ReviewStore extends DurableObject{
         const {id}=engine.state.delivery;
         this.ctx.waitUntil(trigger(this.env.RELEASE_APP,id,fetch,trial).catch(error=>{
           if(this.load('state').delivery?.id!==id)return;
-          const detail=/^GitHub HTTP \d{3}$/.test(error.message)?error.message:'请检查发布授权或网络';
+          const detail=error instanceof DispatchError?error.message:'请检查发布授权或网络';
           this.ctx.storage.transactionSync(()=>this.save('dispatchFailure',{id,reason:'未能触发部署，'+detail+'。稿件已保存，可重试同步。'}));
         }));
       }

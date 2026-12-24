@@ -46,6 +46,11 @@ if(process.argv.includes('--initialize')){
   const verifyDispatch=process.argv.includes('--verify-dispatch');
   const published=await act('publish',{verifyDispatch});
   if(verifyDispatch)console.log('Check build only: review-'+published.delivery.id);
+  if(verifyDispatch){
+    await new Promise(resolve=>setTimeout(resolve,4500));
+    const check=await post('/ops/trial',{run,action:'deliveryStatus'});
+    console.log(check.result);
+  }
   const target=rev;
   const live=await act('current');
   assert.equal(live.edition.draft[0][0],marker);
