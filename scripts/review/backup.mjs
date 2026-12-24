@@ -1,7 +1,6 @@
 import {sign} from 'node:crypto';
 import {readFileSync,writeFileSync,renameSync,mkdirSync,readdirSync} from 'node:fs';
 import {homedir} from 'node:os';
-import {dispatch} from './dispatch.mjs';
 import {review} from './engine.mjs';
 const root=homedir()+'/Library/Application Support/DBDCOMP/release/';
 async function backup(){
@@ -25,6 +24,4 @@ async function backup(){
   renameSync(file+'.tmp',file);
   console.log('Verified backup revision',state.rev);
 }
-const jobs=[backup()];
-if(!process.argv.includes('--backup-only'))jobs.push(dispatch());
-for(const r of await Promise.allSettled(jobs))if(r.status==='rejected'){console.error(r.reason.message);process.exitCode=1}
+await backup();

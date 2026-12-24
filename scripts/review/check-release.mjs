@@ -43,3 +43,24 @@ assert(!match({...lesson,title:'日常分享'},3,124));
 assert.equal(match({...lesson,title:'DBDCOMP的欧美选手都是怎么看赛事小报的（2）'},3,124).topic,3);
 assert.equal(match({...lesson,title:'杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况'},3,124).topic,0);
 assert(!match({...lesson,title:'DBDCOMP二创艺作'},3,124));
+const {trigger}=await import('./github.mjs');
+const {generateKeyPairSync}=await import('node:crypto');
+const key=generateKeyPairSync('rsa',{modulusLength:2048}).privateKey.export({format:'pem',type:'pkcs8'});
+const app=JSON.stringify({id:123,key});
+const requests=[];
+await trigger(app,job.id,async(url,request)=>{
+  requests.push(url);
+  assert.equal(request.redirect,'error');
+  if(url.endsWith('/installation'))return reply({account:{login:'AnyaReese'},repository_selection:'selected',permissions:{actions:'write'},id:9});
+  if(url.endsWith('/9/access_tokens')){
+    assert.deepEqual(JSON.parse(request.body),{repository_ids:[1432550824],permissions:{actions:'write'}});
+    return reply({token:'installation'});
+  }
+  assert(url.endsWith('/AnyaReese/dbdcomp-archive/actions/workflows/deploy.yml/dispatches'));
+  assert.equal(request.headers.Authorization,'Bearer installation');
+  assert.deepEqual(JSON.parse(request.body),{ref:'main',inputs:{sync:'false',release:job.id}});
+  return new Response(null,{status:204});
+});
+assert.equal(requests.length,3);
+await assert.rejects(trigger(app,job.id,async()=>reply({repository_selection:'all'})),/mismatch/);
+await assert.rejects(trigger(app,job.id,async()=>reply({},403)),/HTTP 403/);

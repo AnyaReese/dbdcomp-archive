@@ -1,3 +1,4 @@
+import {trigger} from './github.mjs';
 import {selection,status} from './release.mjs';
 import {signedBody} from '../../worker/auth.mjs';
 import backupKey from './backup-public.json' with {type:'json'};
@@ -100,11 +101,25 @@ export class ReviewStore extends DurableObject{
       if(!trial&&['publish','rollback'].includes(input.action)&&seed.version!==this.env.SOURCE_VERSION)fail(409,'原文已变更。');
       if(input.action==='deliveryStatus'){
         engine.request({action:'read'},email);
-        return json({job:selection(engine.state),live:engine.state.live,result:await status(selection(engine.state),engine.state.live)});
+        const job=selection(engine.state),live=engine.state.live;
+        const result=await status(job,live);
+        const failure=this.load('dispatchFailure');
+        if(failure&&failure.id===job?.id&&result.phase==='发布中'&&!result.reason.includes('构建'))
+          return json({job,live,result:{phase:'发布失败',reason:failure.reason}});
+        return json({job,live,result});
       }
+      const previous=engine.state.delivery?.id;
       const view=engine.request(input,email);
       view.delivery=selection(engine.state);
       if(input.action!=='read')this.ctx.storage.transactionSync(()=>this.save('state',engine.state));
+      if(!trial&&this.env.RELEASE_APP&&engine.state.delivery&&previous!==engine.state.delivery.id){
+        const {id}=engine.state.delivery;
+        this.ctx.waitUntil(trigger(this.env.RELEASE_APP,id).catch(error=>{
+          if(this.load('state').delivery?.id!==id)return;
+          const detail=/^GitHub HTTP \d{3}$/.test(error.message)?error.message:'请检查发布授权或网络';
+          this.ctx.storage.transactionSync(()=>this.save('dispatchFailure',{id,reason:'未能触发部署，'+detail+'。稿件已保存，可重试同步。'}));
+        }));
+      }
       return json(view);
     }catch(e){return Number.isInteger(e.code)&&e.code>=400&&e.code<500?json({error:e.message},e.code):json({error:'读取或保存失败。'},500)}
   }

@@ -26,6 +26,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          RELEASE_APP: ${{ secrets.RELEASE_APP }}
           REVIEW_OWNER: ${{ secrets.REVIEW_OWNER }}
           REVIEW_CLIENT_ID: ${{ vars.REVIEW_CLIENT_ID }}
           WRANGLER_SEND_METRICS: 'false'
@@ -39,6 +40,7 @@ jobs:
           import {sourceVersion} from './worker/source-version.mjs';
           import issues from './src/data/issues.json' with {type:'json'};
           console.log(JSON.stringify({
+            RELEASE_APP:process.env.RELEASE_APP||undefined,
             OWNER_EMAIL:process.env.REVIEW_OWNER,
             GOOGLE_CLIENT_ID:process.env.REVIEW_CLIENT_ID,
             SOURCE_VERSION:await sourceVersion(issues.find(i=>i.slug==='vol-20'))

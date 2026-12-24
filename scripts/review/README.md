@@ -22,6 +22,10 @@
 
 发布、回滚、撤回或重试会生成新的同步标识。公开接口仅导出已选稿件和同步标识。release-watch.yml 计划每十分钟检查一次，实际启动时间受 GitHub 排队影响。只在标识不一致且没有同次部署记录或在途构建时触发 deploy.yml，关闭 B 站抓取。后台检查网站 review-version.json 和英文页 HTTP 状态，显示失败步骤或超时。重试不增加稿件版本。主编能看到操作记录，新记录含操作者，旧记录只显示已有角色。
 
-本机用户任务 me.anyareese.dbdcomp-release 每 30 秒运行一次，使用本机 gh 登录检查同一队列，并单独备份有变化的修订。电脑休眠期间由 GitHub 继续检查，唤醒后备份最新状态。任务使用 ~/Library/Application Support/DBDCOMP/release 下的 backup.mjs、dispatch.mjs、engine.mjs 独立副本，升级时同步这三个文件。检查 launchctl print gui/$(id -u)/me.anyareese.dbdcomp-release 和同目录 errors.log。停用本机任务可运行 `launchctl bootout gui/$(id -u)/me.anyareese.dbdcomp-release` 并移走对应的用户 LaunchAgents 配置。
+本机用户任务 me.anyareese.dbdcomp-release 每天本机时间 10:15 及登录时检查备份，睡眠错过的任务在唤醒后补做，仅保存有变化的修订。任务使用 ~/Library/Application Support/DBDCOMP/release 下的 backup.mjs、engine.mjs 独立副本，升级时同步这两个文件。检查 launchctl print gui/$(id -u)/me.anyareese.dbdcomp-release 和同目录 errors.log。停用本机任务可运行 `launchctl bootout gui/$(id -u)/me.anyareese.dbdcomp-release` 并移走对应的用户 LaunchAgents 配置。
 
 只读备份接口独立校验 backup-public.json 对应的签名。私钥 backup.pem 和 snapshots 目录仅限本机用户，禁止提交。运行 `node scripts/review/backup.mjs --backup-only` 只拉取变更并读回校验。副本含人员、批注和历史记录，未单独加密。恢复时在隔离目录读取副本，以 review({...seed,owner},state) 重新载入并核实发布版本、段落和权限。没有自动覆盖线上数据的恢复入口。
+
+### 发布触发器
+
+设置仓库机密 RELEASE_APP 后重新运行 review.yml 才会启用主动触发。值为包含 GitHub App 数字 id 和 PKCS#8 PEM 格式 key 的 JSON。应用只安装到本站仓库，权限为 Actions 读写和只读元数据。Worker 只在正式发布标识改变并写入成功后请求短期安装令牌，指定仓库 ID 和 Actions 权限，仅调用 main 的 deploy.yml。测试稿不会触发。先验证真实部署，再停掉 release-watch.yml。每日两次的正常站点同步也会读取已发布版本。编辑停止输入两秒后保存，发布中每 15 秒核对，完成或失败即停止。
