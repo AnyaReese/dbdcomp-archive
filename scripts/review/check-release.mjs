@@ -40,3 +40,6 @@ const lesson={...video,owner:{mid:'3546631626558260'},title:'【大师课系列�
 assert.equal(match(lesson,3,124).topic,0);
 assert(!match({...lesson,rights:{pay:1}},3,124));
 assert(!match({...lesson,title:'日常分享'},3,124));
+assert.equal(match({...lesson,title:'DBDCOMP的欧美选手都是怎么看赛事小报的（2）'},3,124).topic,3);
+assert.equal(match({...lesson,title:'杀机赛事DBDL万圣赛季即日开始！抢先了解赛程、规则与队伍情况'},3,124).topic,0);
+assert(!match({...lesson,title:'DBDCOMP二创艺作'},3,124));

@@ -9,7 +9,7 @@ function install() {
     .map(b=>('0'+(b&255).toString(16)).slice(-2)).join('');
   console.log('MONITOR_KEY_SHA256 = '+digest);
   if (!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='checkArchive'))
-    ScriptApp.newTrigger('checkArchive').timeBased().everyMinutes(5).create();
+    ScriptApp.newTrigger('checkArchive').timeBased().atHour(0).everyDays(1).create();
 }
 
 const site = 'https://anyareese.me/dbdcomp-archive/';
@@ -134,7 +134,7 @@ function checkArchive(){
     store.setProperty('history',JSON.stringify(history));
     if(!data)return;
     if(!p.active){
-      send('DBDCOMP | 监控已启用','这是首次连接确认。每 5 分钟检查网站、同步、部署和 Worker 状态。每周一按 UTC 汇总上一周，首周仅包含启用后的数据。');
+      send('DBDCOMP | 监控已启用','这是首次连接确认。每天检查网站、同步、部署和 Worker 状态。每周一按 UTC 汇总上一周，首周仅包含启用后的数据。');
       store.setProperties({active:'yes',week:data.week.to});
       console.log('Monitoring active');return;
     }

@@ -1,6 +1,6 @@
 # 站点监控
 
-[Health.gs](Health.gs) 在独立的 Google Apps Script 项目运行。脚本每 5 分钟检查一次首页、GitHub Actions 和 Worker 的只读统计接口。GitHub 自带的失败通知独立于脚本，可能先到。Cloudflare 每两小时检查已收录的 11 套赛事规则版本，不自动覆盖规则。
+[Health.gs](Health.gs) 在独立的 Google Apps Script 项目运行。脚本每天检查一次首页、GitHub Actions 和 Worker 的只读统计接口。GitHub 自带的失败通知独立于脚本，可能先到。Cloudflare 每两小时检查已收录的 11 套赛事规则版本，不自动覆盖规则。
 
 ## 查看访问数据
 

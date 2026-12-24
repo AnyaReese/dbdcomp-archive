@@ -101,6 +101,7 @@ function deliveryPanel(){
   const panel=$('delivery')||node('div');
   panel.id='delivery';panel.setAttribute('role','status');
   $('who').after(panel);panel.textContent='正在核对网站版本…';
+  let errors=0;
   const poll=async()=>{
     try{
       const {job,result}=await api('deliveryStatus');
@@ -118,17 +119,20 @@ function deliveryPanel(){
         const a=node('a','查看失败步骤 ↗');
         a.href='https://github.com/AnyaReese/dbdcomp-archive/actions/runs/'+result.run;a.target='_blank';a.rel='noopener';panel.append(a);
       }
-      if(result.phase!=='发布中'&&!doc.isReviewer){
+      if(result.phase!=='发布中'&&doc.isReviewer)return;
+      if(result.phase!=='发布中'){
         const retry=button('重试同步',()=>command('retry','重新同步当前公开版本？不会更改稿件。'));
         retry.disabled=blocked||Date.now()-job.at<60000;
         panel.append(retry);
+        if(retry.disabled)setTimeout(()=>{retry.disabled=blocked},Math.max(0,job.at+61000-Date.now()));
+        return;
       }
     }catch(e){
       if(deliveryId!==id)return;
       panel.textContent='暂时无法核对发布状态。'+e.message;
-      if(e.message.includes('登录'))return;
+      if(e.message.includes('登录')||++errors>=3)return;
     }
-    polling=setTimeout(poll,20000);
+    polling=setTimeout(poll,15000);
   };
   poll();
 }
@@ -283,7 +287,7 @@ function card(src,i){
       const data={index:i,texts:fields.map(f=>f.value),note:note.value};
       run(async()=>{await update('save',data);paint()});
     };
-    save.timer=setTimeout(save,500);timers.set(i,save);
+    save.timer=setTimeout(save,2000);timers.set(i,save);
   }
   note.oninput=changed;
   const fields=src.nodes.map((n,j)=>{

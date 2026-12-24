@@ -9,13 +9,19 @@ function api(path){
   if(code!==0||!data)throw Error('Bilibili '+code);
   return data;
 }
-// Only public, recent tournament matches and the original publisher’s coaching series.
+// Public competition videos only. Keep ambiguous commentary for manual review.
 export function match(video,author,now){
   const {bvid,title,owner,duration,pubdate,videos,pic}=video;
   if(!/^BV[a-zA-Z0-9]{10}$/.test(bvid)||excluded.has(bvid)||String(owner?.mid)!==authors[author].uid||
     !Number.isInteger(pubdate)||pubdate<now-30*86400||pubdate>now||
     !Number.isInteger(duration)||duration<60||!Number.isInteger(videos)||videos<1||videos>100||
     video.state!==0||video.rights?.pay||!/^(?:https?:)\/\/i\d+\.hdslb\.com\/bfs\/[\w/.-]+$/.test(pic))return;
+  if(String(owner.mid)==='3546631626558260'&&!/整活|娱乐|剪辑|同人|假如|模拟|二创|广告/.test(title)){
+    const reaction=title.match(/^DBDCOMP的欧美选手都是怎么看赛事小报的[（(](\d{1,3})[）)]$/i);
+    if(reaction)return {author,topic:3,id:bvid,zh:title,en:'European and North American players react to the DBDCOMP brief · Part '+reaction[1]};
+    if(/^杀机赛事DBDL万圣赛季.*赛程、规则与队伍情况$/u.test(title))
+      return {author,topic:0,id:bvid,zh:title,en:'DBDL All Hallows · Schedule, rules and teams'};
+  }
   if(String(owner.mid)==='3546631626558260'&&/^【大师课系列】.{2,100}$/u.test(title)&&!/整活|娱乐|剪辑|同人|假如|模拟/.test(title)){
     const en=/人员配置.*BP原理/i.test(title)?'Tournament prep and the logic behind team lineups, bans and picks':
       /BP|禁选/i.test(title)?'Bans and picks':/地图/.test(title)?'Map strategy':
@@ -38,7 +44,8 @@ async function sync(){
   const known=new Set([...picks.map(p=>p.id),...excluded]);
   let count=0;
   const candidates=new Set(process.argv.slice(2));
-  for(const {uid,name} of authors){
+  for(const {uid,name,collaborator} of authors){
+    if(collaborator!==undefined)continue;
     try{
       const {items}=api('x/polymer/web-dynamic/v1/feed/space?host_mid='+uid);
       if(!items?.length)throw Error('Empty feed');
@@ -55,7 +62,7 @@ async function sync(){
     try{
       const v=api('x/web-interface/view?bvid='+id);
       const author=authors.findIndex(a=>a.uid===String(v.owner?.mid));
-      if(author<0)continue;
+      if(author<0||authors[author].collaborator!==undefined)continue;
       const entry=match(v,author,Date.now()/1000);
       if(!entry||entry.id!==id)continue;
       const img=get(v.pic.replace(/^http:/,'https:')+'@640w.webp');
