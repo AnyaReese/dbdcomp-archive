@@ -15,7 +15,7 @@ export async function trigger(secret,id,send=null,verifyOnly=false){
       const controller=new AbortController();
       const timer=setTimeout(()=>controller.abort(),8000);
       const init={
-        method:body?'POST':'GET',redirect:'error',signal:controller.signal,
+        method:body?'POST':'GET',redirect:'manual',signal:controller.signal,
         headers:{Authorization:'Bearer '+token,'User-Agent':'DBDCOMP-release','Content-Type':'application/json',Accept:'application/vnd.github+json'},
         ...(body?{body:JSON.stringify(body)}:{})
       };

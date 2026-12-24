@@ -6,7 +6,7 @@ export function selection(state){
 export async function status(job,live,get=fetch){
   if(!job)return null;
   const read=async url=>{
-    const r=await get(url,{headers:{'User-Agent':'DBDCOMP-review'},redirect:'error',signal:AbortSignal.timeout(4500)});
+    const r=await get(url,{headers:{'User-Agent':'DBDCOMP-review'},redirect:'manual',signal:AbortSignal.timeout(4500)});
     if(!r.ok)throw Error(String(r.status));
     return r.json();
   };
@@ -14,7 +14,7 @@ export async function status(job,live,get=fetch){
   try{
     const marker=await read(site+'review-version.json?t='+Math.floor(Date.now()/15000));
     if(marker.id===job.id&&marker.live===!!live){
-      const page=await get(site+'en/issues/vol-20/?release='+job.id,{redirect:'error',signal:AbortSignal.timeout(4500)});
+      const page=await get(site+'en/issues/vol-20/?release='+job.id,{redirect:'manual',signal:AbortSignal.timeout(4500)});
       await page.body?.cancel();
       if(page.status===(live?200:404))return {phase:live?'已上线':'已撤回'};
     }

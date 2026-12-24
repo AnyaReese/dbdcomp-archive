@@ -50,7 +50,7 @@ const app=JSON.stringify({id:123,key});
 const requests=[];
 await trigger(app,job.id,async(url,request)=>{
   requests.push(url);
-  assert.equal(request.redirect,'error');
+  assert.equal(request.redirect,'manual');
   if(url.endsWith('/installation'))return reply({account:{login:'AnyaReese'},repository_selection:'selected',permissions:{actions:'write'},id:9});
   if(url.endsWith('/9/access_tokens')){
     assert.deepEqual(JSON.parse(request.body),{repository_ids:[1432550824],permissions:{actions:'write'}});
@@ -71,3 +71,4 @@ await trigger(app,job.id,async(url,request)=>{
   assert.equal(JSON.parse(request.body).inputs.verify_only,'true');
   return new Response(null,{status:204});
 },true);
+await assert.rejects(trigger(app,job.id,async()=>reply({},302)),/HTTP 302/);
