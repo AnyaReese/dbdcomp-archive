@@ -226,7 +226,7 @@ const copy = english ? {
                 if (event.reset) {
                   paragraph.textContent = '';
                   result.hidden = true;
-                  status.textContent = document.documentElement.lang === 'en' ? 'Checking the source with Gemini…' : '正在用 Gemini 核对资料…';
+                  if (event.stage !== 'web') status.textContent = document.documentElement.lang === 'en' ? 'Checking the source with Gemini…' : '正在用 Gemini 核对资料…';
                 }
                 if (event.delta) {
                   if (!paragraph.isConnected) result.replaceChildren(this.text('h3', copy.heading), paragraph);

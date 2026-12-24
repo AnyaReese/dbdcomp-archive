@@ -118,6 +118,13 @@ assert.equal(toolEvents[0].stage,'web');
 assert.equal(toolEvents.at(-1).final.via,'wiki');
 assert(!JSON.stringify(toolEvents).includes('SEARCH:'));
 assert.equal(toolEvents.at(-1).final.sources[0].url,'https://compdbd.fyi/Teams/Praxis');
+env.AI.run=async(_,input)=>input.messages[0].content.includes('community wiki')
+  ?bytes(sse({response:'Team Praxis merged [1].'})+'data: [DONE]\n')
+  :bytes(sse({response:'Missing details.\n\nSE'})+sse({response:'ARCH: Praxis'})+'data: [DONE]\n');
+const mixed=(await (await ask('How did Praxis play against Invictus?')).text()).trim().split('\n').map(JSON.parse);
+assert(mixed.some(e=>e.reset&&e.stage==='web'));
+assert.equal(mixed.at(-1).final.via,'wiki');
+assert(!mixed.map(e=>e.delta).join('').includes('SEARCH'));
 console.log('Follow-up, topic switch, unavailable model and private search passed');
 env.AI.run=async()=>({response:'CLARIFY'});
 const ambiguous=await (await chat('What about him?',[{question:'Compare V1 and Momo',answer:'Both appeared in the archive.'}])).json();

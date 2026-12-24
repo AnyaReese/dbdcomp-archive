@@ -206,7 +206,7 @@ export default {
     if (background && !sources.some(s=>s.url===background.sources[0].url && s.block===background.sources[0].block))
       sources.push(background.sources[0]);
     const kind = general ? 'general' : 'archive';
-    const cache=history.length?null:await answerCache(request,question,evidence,model+":research-v1:"+plan.intent);
+    const cache=history.length?null:await answerCache(request,question,evidence,model+":research-v2:"+plan.intent);
     const cached=await cache?.read();
     if(cached){
       ctx?.waitUntil(track(env,{type:'route',name:'cacheHits'}));
@@ -225,14 +225,19 @@ export default {
         if(!env.AI)throw Error("No AI binding");
         if(evidence?.sources)send?.({stage:'compare',count:evidence.sources.length});
         // Keep a potential tool request out of the visible token stream.
-        let pending='',forward=false;
+        const directive=/^[ \t]*SEARCH[:：]/im;
+        let buffer='',sent=0;
         const relay=send?event=>{
-          if(event.reset){pending='';forward=true;}
-          if(forward||!event.delta)return send(event);
-          pending+=event.delta;
-          if('SEARCH:'.startsWith(pending.trimStart())||pending.trimStart().startsWith('SEARCH:'))return;
-          forward=true;
-          send({delta:pending});
+          if(event.reset){buffer='';sent=0;}
+          if(!event.delta)return send(event);
+          buffer+=event.delta;
+          // A model may preface a tool request with a sentence. Hold only
+          // a possible directive at the start of a line, even across chunks.
+          const start=buffer.search(directive);
+          const line=buffer.lastIndexOf('\n')+1;
+          const partial='SEARCH:'.startsWith(buffer.slice(line).trimStart().toUpperCase());
+          const end=start>=0?start:partial?line:buffer.length;
+          if(end>sent){send({delta:buffer.slice(sent,end)});sent=end;}
         }:undefined;
         const result = await pool(env,'ask',publicPrompt(question,evidence,plan.intent),relay,english).run(model, {
           messages: [
@@ -245,7 +250,12 @@ export default {
         });
         const answer = result.choices?.[0]?.message?.content ?? result.response;
         if (typeof answer !== 'string' || !answer.trim()) return answerResponse({ error: 'No answer was generated.', sources }, 502);
-        if(!result.provider&&answer.trim().startsWith('SEARCH:'))return search(send,answer.trim().slice(7).trim());
+        const requestSearch=directive.exec(answer);
+        if(requestSearch){
+          if(sent)send?.({reset:true,stage:'web'});
+          const query=answer.slice(requestSearch.index+requestSearch[0].length).trim().split(/\r?\n/)[0];
+          return search(send,query);
+        }
         const directAnswer = answer.trim().replace(/^(?:(?:yes|no)\s*,|(?:是的|不是|没有|有的)\s*[，,])\s*/i, '');
         const summary=result.provider?(/\p{Script=Han}/u.test(question)?'相关简报摘要（Gemini）':'Related report summary (Gemini)')+'\n\n':'';
         const data={answer:summary+(directAnswer||answer.trim()),kind,sources:evidence?.sources?references(answer,sources):sources};
