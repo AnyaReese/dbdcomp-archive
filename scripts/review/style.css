@@ -47,3 +47,6 @@ dialog [aria-pressed=true]{background:#193e3c;color:white}
 .tools button:nth-child(2){color:#994136}
 .removed{background:#eef1f2;color:#54676b}
 .top{flex-wrap:wrap}
+#delivery{margin:12px 0;padding:12px;background:#deeee9;border-radius:8px;overflow-wrap:anywhere}
+#delivery a{display:block;margin-top:6px;color:#17564e}
+#actions details{max-height:40vh;overflow:auto}

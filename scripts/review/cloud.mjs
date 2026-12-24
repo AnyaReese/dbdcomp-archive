@@ -1,3 +1,6 @@
+import {selection,status} from './release.mjs';
+import {signedBody} from '../../worker/auth.mjs';
+import backupKey from './backup-public.json' with {type:'json'};
 import {operation} from './operations.mjs';
 import {DurableObject} from 'cloudflare:workers';
 import {googleEmail} from './google.mjs';
@@ -11,6 +14,11 @@ const json=(data,status=200)=>Response.json(data,{status,headers});
 export default {
   async fetch(req,env){
     const {pathname,origin}=new URL(req.url);
+    if(pathname==='/ops/backup'){
+      const raw=await signedBody(req,pathname,backupKey);
+      if(typeof raw!=='string')return raw;
+      return json(await env.REVIEWS.getByName(slug).backup(JSON.parse(raw).rev));
+    }
     if(['/ops/initialize','/ops/trial'].includes(pathname))return operation(req,env,pathname);
     if(req.method==='GET'&&pathname==='/login-config')return json({clientId:env.GOOGLE_CLIENT_ID||''});
     if(req.method==='GET'&&['/','/app.js','/style.css','/replays.js','/replays.css'].includes(pathname)){
@@ -53,10 +61,18 @@ export class ReviewStore extends DurableObject{
       i=end;
     }
   }
-  current(){
+  backup(rev){
+    const state=this.load('state');
+    if(!state||rev===state.rev)return {unchanged:true};
+    return {schema:1,seed:this.load('seed'),state};
+  }
+  current(includeRelease=false){
     const seed=this.load('seed');
     if(!seed)throw Error('Not initialized');
-    return {slug,edition:review({...seed,owner:this.env.OWNER_EMAIL},this.load('state')).published()};
+    const state=this.load('state');
+    const result={slug,edition:review({...seed,owner:this.env.OWNER_EMAIL},state).published()};
+    if(includeRelease)result.release=selection(state)?.id??null;
+    return result;
   }
   async fetch(req){
     try{
@@ -82,7 +98,12 @@ export class ReviewStore extends DurableObject{
       if(!seed)fail(403,'尚未分配。');
       const engine=review({...seed,owner},this.load('state'));
       if(!trial&&['publish','rollback'].includes(input.action)&&seed.version!==this.env.SOURCE_VERSION)fail(409,'原文已变更。');
+      if(input.action==='deliveryStatus'){
+        engine.request({action:'read'},email);
+        return json({job:selection(engine.state),live:engine.state.live,result:await status(selection(engine.state),engine.state.live)});
+      }
       const view=engine.request(input,email);
+      view.delivery=selection(engine.state);
       if(input.action!=='read')this.ctx.storage.transactionSync(()=>this.save('state',engine.state));
       return json(view);
     }catch(e){return Number.isInteger(e.code)&&e.code>=400&&e.code<500?json({error:e.message},e.code):json({error:'读取或保存失败。'},500)}
@@ -93,6 +114,6 @@ export class ReviewStore extends DurableObject{
 import {WorkerEntrypoint} from 'cloudflare:workers';
 export class PublishedOnly extends WorkerEntrypoint {
   async current(){
-    return this.env.REVIEWS.getByName(slug).current();
+    return this.env.REVIEWS.getByName(slug).current(true);
   }
 }

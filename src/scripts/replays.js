@@ -5,6 +5,8 @@ export function replayWindows(nodes, english = true) {
     const match = /^https?:\/\/(?:(?:www|m)\.)?bilibili\.com\/video\/(BV[a-zA-Z0-9]{10})\/?(?:[?#]|$)/.exec(href);
     if (!match) continue;
     const bv = match[1];
+    // The recurring league primer and season guide stay as inline links.
+    if (bv === 'BV1cj5467E6F' || bv === 'BV1EGJ96YEp6') continue;
     const raw = new URL(href).searchParams.get('p');
     const part = /^[1-9]\d{0,3}$/.test(raw) ? raw : '1';
     const key = bv + '-' + part;

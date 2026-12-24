@@ -30,6 +30,8 @@ export async function project(payload,issues){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const response=await fetch('https://dbdcomp-editions.anyalin.workers.dev/vol-20',{redirect:'error',signal:AbortSignal.timeout(12000)});
   if(!response.ok)throw Error('Edition feed unavailable');
-  const released=await project(await response.json(),JSON.parse(readFileSync('src/data/issues.json')));
+  const payload=await response.json();
+  const released=await project(payload,JSON.parse(readFileSync('src/data/issues.json')));
+  if(process.env.RUNNER_TEMP)writeFileSync(process.env.RUNNER_TEMP+'/review-version.json',JSON.stringify({id:payload.release??null,live:released.length>0}));
   writeFileSync('src/data/review-releases.json',JSON.stringify(released)+'\n');
 }

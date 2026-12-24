@@ -1,0 +1,21 @@
+name: Check English release queue
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency: review-watcher
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && vars.REVIEW_VOL20_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/review/dispatch.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

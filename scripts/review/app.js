@@ -79,14 +79,69 @@ function command(action,text,data={}){
   flush();
   run(async()=>{await update(action,data);render()});
 }
+function activityPanel(actions){
+  const labels={assign:'调整分配',save:'保存修改',submit:'提交审核',reopen:'退回修改',confirm:'切换确认',publish:'发布',withdraw:'撤回',rollback:'回滚',restore:'恢复段落',move:'移动',remove:'移除',include:'重新加入',insert:'新增',retry:'重试同步'};
+  const panel=node('details');
+  panel.append(node('summary','操作记录 · '+doc.history.length));
+  panel.ontoggle=()=>{
+    if(!panel.open||panel.childElementCount>1)return;
+    for(const h of [...doc.history].reverse()){
+      const target=h.index===0?'标题':h.index?'第 '+h.index+' 段':h.target?'v'+h.target:h.field?(h.field==='editor'?'编辑':'校对')+' '+(h.assigned||'已撤销'):'';
+      panel.append(node('div',[new Date(h.at).toLocaleString(),h.role,h.actor,labels[h.action]||h.action,target].filter(Boolean).join(' · '),'log'));
+    }
+  };
+  actions.append(panel);
+}
+let polling,deliveryId;
+function deliveryPanel(){
+  const id=doc.delivery?.id;
+  if(!id||deliveryId===id)return;
+  deliveryId=id;
+  clearTimeout(polling);
+  const panel=$('delivery')||node('div');
+  panel.id='delivery';panel.setAttribute('role','status');
+  $('who').after(panel);panel.textContent='正在核对网站版本…';
+  const poll=async()=>{
+    try{
+      const {job,result}=await api('deliveryStatus');
+      if(deliveryId!==id)return;
+      if(job?.id!==id){panel.textContent='其他窗口已更新发布版本，请在保存后重新打开。';return}
+      panel.replaceChildren(node('strong',result.phase));
+      if(result.reason)panel.append(node('p',result.reason));
+      if(result.phase==='已上线'){
+        const a=node('a','阅读英文版 ↗');
+        a.href='https://anyareese.me/dbdcomp-archive/en/issues/vol-20/';a.target='_blank';a.rel='noopener';
+        panel.append(a);return;
+      }
+      if(result.phase==='已撤回')return;
+      if(result.run){
+        const a=node('a','查看失败步骤 ↗');
+        a.href='https://github.com/AnyaReese/dbdcomp-archive/actions/runs/'+result.run;a.target='_blank';a.rel='noopener';panel.append(a);
+      }
+      if(result.phase!=='发布中'&&!doc.isReviewer){
+        const retry=button('重试同步',()=>command('retry','重新同步当前公开版本？不会更改稿件。'));
+        retry.disabled=blocked||Date.now()-job.at<60000;
+        panel.append(retry);
+      }
+    }catch(e){
+      if(deliveryId!==id)return;
+      panel.textContent='暂时无法核对发布状态。'+e.message;
+      if(e.message.includes('登录'))return;
+    }
+    polling=setTimeout(poll,20000);
+  };
+  poll();
+}
 function sidebar(){
   const total=doc.rows.filter(r=>!r.removed).length,done=doc.rows.filter(r=>r.done).length;
   $('progress').max=total;$('progress').value=done;
   $('count').textContent='已确认 '+done+' / '+total+'（含标题）';
-  $('who').textContent=(doc.admin?'主编':doc.isReviewer?'校对':'编辑')+' · '+({editing:'审核中',submitted:'待发布',published:remote?'已提交发布':'已在本机试发布'})[doc.status];
+  $('who').textContent=(doc.admin?'主编':doc.isReviewer?'校对':'编辑')+' · '+({editing:'审核中',submitted:'待发布',published:remote?'已定稿':'已在本机试发布'})[doc.status];
   $('next').disabled=done===total;
   $('preview').disabled=$('remove').disabled=!doc.editor;
   const actions=$('actions');actions.replaceChildren();
+  if(remote)deliveryPanel();
+  if(doc.admin)activityPanel(actions);
   if(doc.admin){
     if(doc.live)actions.append(button(remote?'撤回英文版':'撤回试发布',()=>command('withdraw','撤回当前英文版？保留历史版本和中文原稿。')));
     if(doc.versions?.length){

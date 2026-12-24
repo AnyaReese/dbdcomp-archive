@@ -19,6 +19,7 @@ jobs:
           npm ci --prefix scripts/review --ignore-scripts
           node scripts/review/check-google.mjs
           node scripts/review/check.mjs
+          node scripts/review/check-release.mjs
           node scripts/review/assets.mjs
           npm install --prefix "$RUNNER_TEMP/review-cli" wrangler@4.169.1
       - name: Deploy protected editor and read-only feed

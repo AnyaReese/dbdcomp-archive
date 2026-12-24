@@ -35,19 +35,21 @@ function edition(state){
 state.versions??=[];
 state.live??=null;
 state.reviewer??='';
-function apply(input,admin,reviewer){
+function apply(input,admin,reviewer,actor){
   if(reviewer&&['publish','submit','assign','rollback','withdraw','reopen'].includes(input.action))fail(403,'仅限编辑或主编。');
   if(input.rev!==state.rev)fail(409,'其他窗口已更新，请复制未保存的内容后刷新。');
   const {action,index}=input;
   const next=structuredClone(state);
   const row=next.rows[index];
-  const record={action,role:admin?'主编':reviewer?'校对':'编辑',at:Date.now()};
-  if(action==='assign'&&admin){
+  const record={action,actor,role:admin?'主编':reviewer?'校对':'编辑',at:Date.now()};
+  if(action==='retry'&&!reviewer&&(state.delivery||state.live)){
+    if(Date.now()-(state.delivery?.at??0)<60000)fail(429,'请稍后重试。');
+  }else if(action==='assign'&&admin){
     const email=String(input.email??'').trim().toLowerCase();
     if(email&&(email===owner||email.length>254||!/^\S+@[^@\s]+\.\S+$/.test(email)))fail(400,'请填写有效的编辑邮箱。');
     const field=input.role==='reviewer'?'reviewer':'editor';
     if(email&&email===state[field==='editor'?'reviewer':'editor'])fail(400,'同一邮箱不能同时担任两个角色。');
-    next[field]=email;
+    record.field=field;record.assigned=email;next[field]=email;
   }else if(action==='withdraw'&&admin&&state.live){
     next.live=null;
     if(state.status==='published')next.status='editing';
@@ -107,6 +109,9 @@ function apply(input,admin,reviewer){
     next.live=state.rev+1;
     next.versions.push({id:next.live,at:record.at,role:record.role,target:record.target,rows:structuredClone(snapshot.rows),order:[...snapshot.order]});
   }
+  if(['publish','rollback','withdraw','retry'].includes(action)){
+    next.delivery={id:crypto.randomUUID(),at:record.at};
+  }
   next.history.push(record);
   next.rev++;
   state=next;
@@ -114,10 +119,11 @@ function apply(input,admin,reviewer){
 function request(input,email){
   const admin=email===owner, reviewer=!admin&&email===state.reviewer;
   if(!email||(!admin&&!reviewer&&email!==state.editor))fail(403,'没有本期权限。');
-  if(input.action!=='read')apply(input,admin,reviewer);
+  if(input.action!=='read')apply(input,admin,reviewer,email);
   const {versions,editor:assigned,reviewer:proof,...data}=state;
   const view={...data,admin,isReviewer:reviewer,slug,source:state.rows.map((_,i)=>rows[i]||extraSource())};
   if(admin)Object.assign(view,{editor:assigned,reviewer:proof,versions});
+  else view.history=data.history.map(({actor,assigned,...rest})=>rest);
   return view;
 }
 return {request,get state(){return state},published(){

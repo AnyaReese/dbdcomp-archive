@@ -1,10 +1,10 @@
 import publicKey from './extract-public.json' with { type: 'json' };
 
 const encode = new TextEncoder();
-const verifyKey = () => crypto.subtle.importKey('jwk', publicKey,
+const verifyKey = key => crypto.subtle.importKey('jwk', key,
   {name:'ECDSA', namedCurve:'P-256'}, false, ['verify']);
 
-export async function signedBody(request, path) {
+export async function signedBody(request, path, key=publicKey) {
   const fail = status => Response.json({error:'Invalid request'}, {status});
   if (request.method !== 'POST') return fail(405);
   if (request.headers.has('Origin')) return fail(403);
@@ -25,7 +25,7 @@ export async function signedBody(request, path) {
     body += decoder.decode(value,{stream:true});
   }
   body += decoder.decode();
-  const valid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, await verifyKey(),
+  const valid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, await verifyKey(key),
     Uint8Array.from(atob(signature), c => c.charCodeAt(0)),
     encode.encode('POST ' + path + '\n' + time + '\n' + body));
   if (!valid) return fail(401);
