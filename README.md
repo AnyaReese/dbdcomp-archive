@@ -72,6 +72,12 @@ node scripts/translation-draft.mjs run vol-20
 2. 将审核后的正文按 `slug` 写入 [english-drafts.json](src/data/english-drafts.json)，在 [english-editions.json](src/data/english-editions.json) 补齐标题、摘要和翻译状态。段落与原文节点一一对应，保留链接和强调格式。
 3. 构建后检查英文首页和文章页。签名私钥、未审核草稿和收件箱原始材料均留在本机或私有存储。
 
+## 社区与审稿
+
+定时同步时检查四个作者的公开视频动态和最近两期简报链接。自动收录近 30 天内符合赛名、队伍和赛制格式的完整录像，以及简报发布账号的大师课系列。保留原作者、来源、时长和封面。图文与其他视频继续人工筛选。B 站返回空列表或限流时保留已收录内容，查看 Actions 警告。补录可运行 `node scripts/sync-community.mjs BV号`，仍需通过同样的检查。撤下自动收录的稿件时也须在脚本 excluded 中登记。
+
+Vol.20 英文发布、撤回、回滚与备份见[审稿运维说明](scripts/review/README.md)。
+
 ## 检查与部署
 
 ```sh
@@ -111,7 +117,7 @@ npm run preview
 | 问答联网补查 | [Steam 官方公告](https://store.steampowered.com/news/app/381210/) · [Comp DBD Wiki](https://compdbd.fyi/) · [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg/) | 游戏更新读取近期公告。资料不足时可补查一次社区 Wiki。赛事目录在 Worker 内检索，游戏 Wiki 只接收站内词表中的公开名称。查询时间不代表资料更新时间。 |
 | 中文简报、图片与署名 | [奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260/dynamic) · [B 站文章合集](https://www.bilibili.com/read/readlist/rl1059902) | 定时检查新文章。已收录内容如有更正，需要重新导入。 |
 | 英文简报与译名 | 作者团队提供的 7 份英文 Match Brief、[站内术语表](src/data/knowledge/reference.json)及各期中文原文 | 英文稿用于核对术语和写法。新机器译稿单独存放，发布时注明翻译状态。 |
-| 社区专栏 | [深海藻球](https://space.bilibili.com/18794056) · [kakanon-o](https://space.bilibili.com/3493119649647095) · [冬不拉和狗](https://space.bilibili.com/8746295) | [人工选材](src/data/creator-picks.ts)，视频使用 B 站播放器，图文链接到原帖。 |
+| 社区专栏 | [深海藻球](https://space.bilibili.com/18794056) · [kakanon-o](https://space.bilibili.com/3493119649647095) · [冬不拉和狗](https://space.bilibili.com/8746295) · [奥奥猫与拖把狗](https://space.bilibili.com/3546631626558260) | [人工选材](src/data/creator-picks.ts)和[定时发现](scripts/sync-community.mjs)，视频使用 B 站播放器，图文链接到原帖。 |
 | 队伍、选手与赛程 | [DBD Comp 队伍目录](https://dbdcomp.com/teams) · [赛事目录快照](src/data/knowledge/directory.json) · [Comp DBD Wiki](https://compdbd.fyi/Organizations/DBDLeague) | 目录采集日期与比赛日期分开记录。历史阵容、外援、国家队出场不等同于现役归属。 |
 | 比赛结果与禁选 | [简报赛果索引](src/data/knowledge/matches.json) · [Challonge 赛表](https://challonge.com/zh_CN/Season11_IridescentPlayoffs) · [比赛录像示例](https://www.bilibili.com/video/BV1RPsc6dEmi/) | 对照简报原段落、赛表和录像说明。由禁选顺序推断的结果会注明依据。 |
 | 赛事规则与图标 | [Balanced by Daylight](https://balancedbydaylight.com/) · [本地规则版本与来源](public/balance-data/catalog.json) · [社区杯规则](https://cdn.battlefy.com/dead-by-daylight-community-cups/official-rules.pdf) | 配装检查按选中的本地规则版本运行。社区杯规则仅用于相关说明，具体比赛以主办方公告为准。 |
