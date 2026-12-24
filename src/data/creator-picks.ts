@@ -9,6 +9,7 @@ export const authors = [
 export const topics = [['教学','Guides'],['分析复盘','Analysis'],['比赛录像','Matches'],['选手与队伍','Players & teams'],['社区分享','Community']];
 // Curate competitive coverage. Exclude fictional player scenarios, fan edits and private-life posts.
 const entries: [number, number, string, string, string][] = [
+  [3,4,'BV1G9SNzLEdy','三分钟杂谈 · 可那些没有商业价值的故事呢','Three-minute talk · What about the stories that don’t sell?'],
   [3,0,'BV1EGJ96YEp6','DBDL 万圣赛季 · 赛程、规则与参赛队伍','DBDL All Hallows · Schedule, rules and teams'],
   [3,3,'BV1axud6PE5j','欧美选手怎么看 DBDCOMP 赛事小报 · 第 1 期','European and North American players react to the DBDCOMP brief · Part 1'],
   [3,4,'BV1imUhzHEuF','三分钟杂谈 · DBD 比赛像一集十分钟的动作剧情片','Three-minute talk · A DBD match as a ten-minute action drama'],
