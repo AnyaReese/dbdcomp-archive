@@ -7,7 +7,7 @@ export function wantsNews(question){
 }
 
 async function rssItems(){
-  const response=await fetch(feed,{redirect:'error',signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300}});
+  const response=await fetch(feed,{redirect:'manual',signal:AbortSignal.timeout(3500),cf:{cacheEverything:true,cacheTtl:300}});
   if(!response.ok)throw Error('Feed unavailable');
   const xml=await response.text();
   const items=[];
@@ -25,7 +25,7 @@ async function rssItems(){
 // rather than constructing a broken event URL from a news ID.
 async function apiItems(){
   const url='https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=381210&count=6&maxlength=4500&feeds=steam_community_announcements';
-  const response=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(3500)});
+  const response=await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(3500)});
   if(!response.ok)throw Error('News API unavailable');
   const {appnews}=await response.json();
   if(appnews?.appid!==381210)return [];

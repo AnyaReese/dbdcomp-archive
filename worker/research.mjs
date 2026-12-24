@@ -25,7 +25,7 @@ export async function rewrite(env,model,question,history){
 }
 
 async function read(url){
-  const r=await fetch(url,{signal:AbortSignal.timeout(3500),redirect:'error',cf:{cacheEverything:true,cacheTtl:300}});
+  const r=await fetch(url,{signal:AbortSignal.timeout(3500),redirect:'manual',cf:{cacheEverything:true,cacheTtl:300}});
   if(!r.ok)throw Error('Source unavailable');
   return r.json();
 }

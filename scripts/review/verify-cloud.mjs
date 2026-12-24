@@ -49,7 +49,7 @@ if(process.argv.includes('--initialize')){
   if(verifyDispatch){
     await new Promise(resolve=>setTimeout(resolve,4500));
     const check=await post('/ops/trial',{run,action:'deliveryStatus'});
-    console.log(check.result);
+    assert.equal(check.result.phase,'发布中',check.result.reason);
   }
   const target=rev;
   const live=await act('current');

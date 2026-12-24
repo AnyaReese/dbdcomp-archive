@@ -20,7 +20,7 @@
 
 ## 发布队列与恢复
 
-发布、回滚、撤回或重试会生成新的同步标识。公开接口仅导出已选稿件和同步标识。release-watch.yml 计划每十分钟检查一次，实际启动时间受 GitHub 排队影响。只在标识不一致且没有同次部署记录或在途构建时触发 deploy.yml，关闭 B 站抓取。后台检查网站 review-version.json 和英文页 HTTP 状态，显示失败步骤或超时。重试不增加稿件版本。主编能看到操作记录，新记录含操作者，旧记录只显示已有角色。
+发布、回滚、撤回或重试会生成新的同步标识。公开接口仅导出已选稿件和同步标识。审稿服务主动触发 deploy.yml，关闭 B 站抓取。后台检查网站 review-version.json 和英文页 HTTP 状态，显示失败步骤或超时。重试不增加稿件版本。主编能看到操作记录，新记录含操作者，旧记录只显示已有角色。
 
 本机用户任务 me.anyareese.dbdcomp-release 每天本机时间 10:15 及登录时检查备份，睡眠错过的任务在唤醒后补做，仅保存有变化的修订。任务使用 ~/Library/Application Support/DBDCOMP/release 下的 backup.mjs、engine.mjs 独立副本，升级时同步这两个文件。检查 launchctl print gui/$(id -u)/me.anyareese.dbdcomp-release 和同目录 errors.log。停用本机任务可运行 `launchctl bootout gui/$(id -u)/me.anyareese.dbdcomp-release` 并移走对应的用户 LaunchAgents 配置。
 

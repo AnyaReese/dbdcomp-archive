@@ -58,7 +58,8 @@ await assert.rejects(collect(bytes(sse({response:'This answer is in English.'})+
 
 // Stream only factual progress. Feed requests never carry the question.
 let feedURL;
-globalThis.fetch=async url=>{
+globalThis.fetch=async (url,init)=>{
+  assert.equal(init.redirect,'manual');
   feedURL=url;
   return new Response('<item><title>Update</title><link><![CDATA[https://store.steampowered.com/news/app/381210/view/123]]></link><pubDate>Thu, 10 Dec 2026 16:03:39 +0000</pubDate><description>Patch details</description></item>');
 };
@@ -69,7 +70,8 @@ assert.equal(news[0].stage,'steam');
 assert.equal(news[1].stage,'compare');
 assert.match(news.at(-1).final.sources[0].url,/view\/123$/);
 assert.ok(news.at(-1).final.checkedAt);
-globalThis.fetch=async url=>{
+globalThis.fetch=async (url,init)=>{
+  assert.equal(init.redirect,'manual');
   if(url===feedURL)return new Response('blocked',{status:403});
   assert.equal(new URL(url).hostname,'api.steampowered.com');
   assert.ok(!url.includes('USER-SECRET'));
@@ -101,7 +103,8 @@ assert.match((await (await chat('换成 Momo 呢?',history)).json()).answer,/美
 env.AI.run=async()=>{throw Error('unavailable')};
 assert.equal((await (await chat('他呢？',history)).json()).unverified,true);
 let requests=0;
-globalThis.fetch=async url=>{
+globalThis.fetch=async (url,init)=>{
+  assert.equal(init.redirect,'manual');
   assert.equal(url,'https://compdbd.fyi/static/contentIndex.json');
   requests++;
   return Response.json({'Teams/Praxis':{slug:'Teams/Praxis',title:'Team Praxis',content:'Team Praxis merged.'}});
