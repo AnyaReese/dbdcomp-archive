@@ -65,3 +65,9 @@ assert.equal(requests.length,3);
 await assert.rejects(trigger(app,job.id,async()=>reply({repository_selection:'all'})),/mismatch/);
 await assert.rejects(trigger(app,job.id,async()=>reply({},403)),/HTTP 403/);
 assert(!match({...lesson,bvid:'BV1tLSczREMr'},3,124));
+await trigger(app,job.id,async(url,request)=>{
+  if(url.endsWith('/installation'))return reply({account:{login:'AnyaReese'},repository_selection:'selected',permissions:{actions:'write'},id:9});
+  if(url.endsWith('/9/access_tokens'))return reply({token:'installation'});
+  assert.equal(JSON.parse(request.body).inputs.verify_only,'true');
+  return new Response(null,{status:204});
+},true);

@@ -112,9 +112,10 @@ export class ReviewStore extends DurableObject{
       const view=engine.request(input,email);
       view.delivery=selection(engine.state);
       if(input.action!=='read')this.ctx.storage.transactionSync(()=>this.save('state',engine.state));
-      if(!trial&&this.env.RELEASE_APP&&engine.state.delivery&&previous!==engine.state.delivery.id){
+      const verifyOnly=trial&&input.action==='publish'&&input.verifyDispatch===true;
+      if((!trial||verifyOnly)&&engine.state.delivery&&previous!==engine.state.delivery.id){
         const {id}=engine.state.delivery;
-        this.ctx.waitUntil(trigger(this.env.RELEASE_APP,id).catch(error=>{
+        this.ctx.waitUntil(trigger(this.env.RELEASE_APP,id,fetch,trial).catch(error=>{
           if(this.load('state').delivery?.id!==id)return;
           const detail=/^GitHub HTTP \d{3}$/.test(error.message)?error.message:'请检查发布授权或网络';
           this.ctx.storage.transactionSync(()=>this.save('dispatchFailure',{id,reason:'未能触发部署，'+detail+'。稿件已保存，可重试同步。'}));

@@ -1,6 +1,6 @@
 import {SignJWT,importPKCS8} from 'jose';
 const repo='/repos/AnyaReese/dbdcomp-archive';
-export async function trigger(secret,id,send=fetch){
+export async function trigger(secret,id,send=fetch,verifyOnly=false){
   if(!/^(?:live-\d+|[a-f0-9-]{36})$/.test(id))throw Error('Invalid release identifier');
   const app=JSON.parse(secret);
   const now=Math.floor(Date.now()/1000);
@@ -22,6 +22,6 @@ export async function trigger(secret,id,send=fetch){
     repository_ids:[1432550824],permissions:{actions:'write'}
   })).json();
   if(!token)throw Error('Missing token');
-  const result=await call(repo+'/actions/workflows/deploy.yml/dispatches',token,{ref:'main',inputs:{sync:'false',release:id}});
+  const result=await call(repo+'/actions/workflows/deploy.yml/dispatches',token,{ref:'main',inputs:{sync:'false',release:id,...(verifyOnly?{verify_only:'true'}:{})}});
   await result.body?.cancel();
 }

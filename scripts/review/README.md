@@ -28,4 +28,4 @@
 
 ### 发布触发器
 
-设置仓库机密 RELEASE_APP 后重新运行 review.yml 才会启用主动触发。值为包含 GitHub App 数字 id 和 PKCS#8 PEM 格式 key 的 JSON。应用只安装到本站仓库，权限为 Actions 读写和只读元数据。Worker 只在正式发布标识改变并写入成功后请求短期安装令牌，指定仓库 ID 和 Actions 权限，仅调用 main 的 deploy.yml。测试稿不会触发。先验证真实部署，再停掉 release-watch.yml。每日两次的正常站点同步也会读取已发布版本。编辑停止输入两秒后保存，发布中每 15 秒核对，完成或失败即停止。
+设置仓库机密 RELEASE_APP 后重新运行 review.yml 才会启用主动触发。值为包含 GitHub App 数字 id 和 PKCS#8 PEM 格式 key 的 JSON。应用只安装到本站仓库，权限为 Actions 读写和只读元数据。Worker 只在正式发布标识改变并写入成功后请求短期安装令牌，指定仓库 ID 和 Actions 权限，仅调用 main 的 deploy.yml。默认测试稿不会触发。使用签名测试命令 node scripts/review/verify-cloud.mjs --verify-dispatch 可从隔离稿件触发仅构建检查，始终强制 verify_only，不上传测试内容。每日两次的正常站点同步也会读取已发布版本。编辑停止输入两秒后保存，发布中每 15 秒核对，完成或失败即停止。

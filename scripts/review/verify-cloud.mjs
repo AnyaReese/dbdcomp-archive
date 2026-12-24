@@ -42,7 +42,10 @@ if(process.argv.includes('--initialize')){
   assert.equal((await act('current')).edition,null);
   await act('publish',{},403);
   await act('confirm',{index:0});await act('confirm',{index:1});
-  await act('submit');await act('publish');
+  await act('submit');
+  const verifyDispatch=process.argv.includes('--verify-dispatch');
+  const published=await act('publish',{verifyDispatch});
+  if(verifyDispatch)console.log('Check build only: review-'+published.delivery.id);
   const target=rev;
   const live=await act('current');
   assert.equal(live.edition.draft[0][0],marker);
