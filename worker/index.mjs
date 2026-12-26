@@ -2,7 +2,7 @@ import newsSnapshot from './news-snapshot.mjs';
 import {conversation,recall} from './conversation.mjs';
 import {research,rewrite} from './research.mjs';
 import {announcements,newsUrl,wantsNews} from './live.mjs';
-import {playerQuestion} from '../src/data/knowledge/player-teams.mjs';
+import {playerQuestion,currentRosterAnswer} from '../src/data/knowledge/player-teams.mjs';
 import {understand,classify,instructions} from './intent.mjs';
 import {streamResponse} from './stream.mjs';
 import {answerCache,pool,publicPrompt,gemini} from './pool.mjs';
@@ -109,6 +109,8 @@ export default {
     const english=!/\p{Script=Han}/u.test(question);
     const remembered=recall(question,history);
     if(remembered)return answerResponse(remembered);
+    const directRoster=currentRosterAnswer(question);
+    if(directRoster)return answerResponse(directRoster);
     const dialog=conversation(history,question);
     let checked=false;
     if(history.length){
@@ -117,6 +119,8 @@ export default {
       const standalone=await rewrite(env,model,question,history);
       if(!standalone)return answerResponse({answer:english?'Could you repeat the name or event? I couldn’t resolve the follow-up.':'没能确认追问指的是谁，请补充选手或赛事名称。',sources:[],unverified:true});
       question=standalone;
+      const resolvedRoster=currentRosterAnswer(question);
+      if(resolvedRoster)return answerResponse(resolvedRoster);
     }
     const search=(send,query)=>research({env,model,question,send,english,reply:answerResponse,query,dialog});
     const missing=async()=>{

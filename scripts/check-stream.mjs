@@ -175,3 +175,13 @@ env.AI.run=async(_,input)=>{
 await (await chat('How did he do?',contextTurns)).text();
 assert.ok(sawContext);
 console.log('Original follow-up and earlier turns reach the answer model');
+const recentTeams=await (await chat('ELysium, Praxis, INVICTUS的现在的队员',[{question:'V1现在在哪个队伍',answer:'Praxis'}])).json();
+assert.match(recentTeams.answer,/Elysium · Xeno.*2026-12-18.*Praxis · Obii.*Kekso.*Invictus · Pedro、Zaka/s);
+assert(recentTeams.unverified);
+assert(!recentTeams.answer.includes('V1'));
+assert.match(recentTeams.sources[0].url,/cv54446567/);
+const recentPlayer=await (await ask('V1现在在哪个队伍')).json();
+assert.match(recentPlayer.answer,/现役归属尚未核实.*V1 · Praxis.*2026-10-23/s);
+const teamsEN=await (await ask('Current rosters of ELY, PRX and INV')).json();
+assert.match(teamsEN.answer,/unverified.*Elysium.*Praxis.*Invictus/s);
+console.log('Dated multi-team and individual affiliation lookups passed');

@@ -76,7 +76,7 @@ const copy = english ? {
 <script>
   import { recall } from '../../worker/conversation.mjs';
   import { basicDbdAnswer } from '../data/knowledge/dbd-basics.mjs';
-  import { playerTeams } from '../data/knowledge/player-teams.mjs';
+  import { playerTeams, currentRosterAnswer } from '../data/knowledge/player-teams.mjs';
 
   type Source = { date?: string; title: string; section?: string; url: string };
   type Roster = {
@@ -182,7 +182,7 @@ const copy = english ? {
 
         try {
           const records = playerTeams(question);
-          const knownAnswer = history.length ? null : records?.length ? { rosters: records } : basicDbdAnswer(question);
+          const knownAnswer = currentRosterAnswer(question) ?? (history.length ? null : records?.length ? { rosters: records } : basicDbdAnswer(question));
           let instant = recall(question,history) ?? (localPreview ? knownAnswer : null);
           let query=question;
           if(localPreview && !instant){

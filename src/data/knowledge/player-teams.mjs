@@ -29,20 +29,24 @@ const contexts = [
   [/\bcotf\b/i, /COTF/],
 ];
 
+function rosterIntent(question,query){
+  const byPlayer = /哪(?:个|支|一支|些)?(?:战)?队(?!员)|什么(?:队|战队)|效力|所属(?:队伍|战队)|which teams?|what teams?|play(?:s|ed)? for|team (?:does|did|is|was)/i.test(question);
+  const byTeam = /阵容|名单|有哪些人|(?:哪些|哪几位|所有|全部|谁是|有几名|有几个)(?:队员|成员)|(?:队员|成员)(?:都有谁|有哪些|是谁|名单|都有哪|有谁)|(?:队员|成员)(?:呢|现在|目前)?$|\b(?:rosters?|current players|players now|line ?ups?|who (?:plays? for|played for|is on|was on|represented)|members)\b/i.test(query);
+  return {byPlayer,byTeam,rosterQuery:byTeam && (!byPlayer || /who play/i.test(query))};
+}
+
 export function playerTeams(question) {
   const query = normalize(question);
-  const byPlayer = /哪(?:个|支|一支|些)?(?:战)?队(?!员)|什么(?:队|战队)|效力|所属(?:队伍|战队)|which teams?|what teams?|play(?:s|ed)? for|team (?:does|did|is|was)/i.test(question);
-  const byTeam = /阵容|名单|有哪些人|(?:哪些|哪几位|所有|全部|谁是|有几名|有几个)(?:队员|成员)|(?:队员|成员)(?:都有谁|有哪些|是谁|名单|都有哪|有谁)|(?:队员|成员)$|\b(?:rosters?|line ?ups?|who (?:plays? for|played for|is on|was on|represented)|members)\b/i.test(query);
+  const {byPlayer,byTeam,rosterQuery}=rosterIntent(question,query);
   // Only short-circuit for roster requests, not play analysis or compound questions.
   if (/打了什么|打得|战绩|怎么评价|表现如何|比分|为什么|啥意思|都是啥|what did .* play\b(?! for)|how did .* perform|what does|what do .* mean/i.test(query)) return null;
   if (!byPlayer && !byTeam) return null;
   const context = contexts.find(([pattern]) => pattern.test(query))?.[1];
   const volume = query.match(/(?:vol(?:ume)? |第\s*)(\d+)/)?.[1];
   const year = query.match(/\b20\d{2}\b/)?.[0];
-  const team = knowledge.teams.find(t => [t.name, ...t.aliases].some(n => matches(query, normalize(n))));
+  const teams = knowledge.teams.filter(t => [t.name, ...t.aliases].some(n => matches(query, normalize(n))));
   const names = new Set(records.filter(r => [r.handle, ...(r.aliases ?? [])]
     .some(n => matches(query, normalize(n)))).map(r => normalize(r.handle)));
-  const rosterQuery = byTeam && (!byPlayer || /who play/i.test(query));
   const selected = records.filter(r => {
     if (year && !r.date.startsWith(year)) return false;
     if (/season x\b|s10\b|第十赛季/.test(query) && !r.event.includes('Season X')) return false;
@@ -50,17 +54,64 @@ export function playerTeams(question) {
     if (context && !context.test(r.event)) return false;
     if (rosterQuery) {
       if (!context && /(?:vs |对阵|against |决赛|finals?\b)/i.test(query)) return false;
-      return (team?.name === r.team || matches(query, normalize(r.team))) && !r.note?.includes('缺席');
+      return (teams.some(t=>t.name===r.team) || matches(query, normalize(r.team))) && !r.note?.includes('缺席');
     }
     return names.has(normalize(r.handle));
   });
   if (rosterQuery && !context && !volume && !year && !/season x|s10|历史|history/.test(query)) {
-    const snapshots = selected.filter(r => r.event.startsWith('DBD Comp roster snapshot'));
-    const fresh = snapshots.filter(r=>!stale(stamp(r)));
-    if (fresh.length) return fresh.map(toRecord);
-    if (snapshots.length && selected.every(r=>stale(stamp(r))) && prioritize(selected)[0].event.startsWith('DBD Comp roster snapshot')) return snapshots.map(toRecord);
+    // A snapshot for one club must not hide other clubs in the same question.
+    const chosen=[];
+    for(const name of new Set(selected.map(r=>r.team))){
+      const group=prioritize(selected.filter(r=>r.team===name));
+      const snapshots=group.filter(r=>r.event.startsWith('DBD Comp roster snapshot'));
+      const fresh=snapshots.filter(r=>!stale(stamp(r)));
+      chosen.push(...(fresh.length?fresh:snapshots.includes(group[0])?snapshots:group));
+    }
+    return prioritize(chosen).map(toRecord);
   }
   return prioritize(selected).map(toRecord);
+}
+
+// Recent appearances are evidence of participation, not contracts or full rosters.
+export function currentRosterAnswer(question){
+  const q=normalize(question);
+  if(!/现在|当前|目前|现役|如今|最新|\b(?:currently|current|now|today|latest)\b/.test(q)||
+    /历史|曾经|\b(?:history|former|20\d\d|vol)\b|第\s*\d+期/.test(q))return;
+  const rows=playerTeams(question)?.filter(r=>!r.absent&&!r.role);
+  if(!rows?.length)return;
+  const zh=/\p{Script=Han}/u.test(question);
+  const byPlayer=!rosterIntent(question,q).rosterQuery;
+  const key=byPlayer?'handle':'team',other=byPlayer?'team':'handle';
+  const labels=[...new Set(rows.map(r=>r[key]))];
+  if(!byPlayer){
+    for(const t of knowledge.teams){
+      if(!labels.includes(t.name)&&[t.name,...t.aliases].some(n=>matches(q,normalize(n))))labels.push(t.name);
+    }
+  }
+  const position=name=>{
+    const aliases=byPlayer?[]:knowledge.teams.find(t=>t.name===name)?.aliases??[];
+    return Math.min(...[name,...aliases].map(n=>(' '+q+' ').indexOf(' '+normalize(n)+' ')).filter(i=>i>=0));
+  };
+  labels.sort((a,b)=>position(a)-position(b));
+  const sources=[];
+  const lines=labels.map(label=>{
+    const group=rows.filter(r=>r[key]===label);
+    if(!group.length)return label+' · '+(zh?'暂无可核实的队员记录':'No verified player records');
+    const date=stamp(group[0]);
+    const recent=group.filter(r=>stamp(r)===date);
+    const names=[...new Set(recent.map(r=>r[other]))];
+    const refs=new Set();
+    for(const r of recent){
+      let index=sources.findIndex(s=>s.url===r.source.url&&s.date===date);
+      if(index<0)index=sources.push({...r.source,date})-1;
+      refs.add('['+(index+1)+']');
+    }
+    return label+' · '+names.join(zh?'、':', ')+' ('+date+') '+[...refs].join('');
+  });
+  const note=byPlayer
+    ?(zh?'现役归属尚未核实。以下是最近收录的队伍记录。':'Current affiliation is unverified. Latest recorded team information follows.')
+    :(zh?'以下是各队最近一次记录中提到的选手，无法确认完整现役名单。':'These players appear in the latest records for each team. Full current rosters are unverified.');
+  return {answer:[note,...lines].join('\n\n'),sources,kind:'archive',unverified:true};
 }
 
 function toRecord({ verifiedOn, handle, team, event, match, date, role, section, sourceUrl, sourceTitle, note }) {

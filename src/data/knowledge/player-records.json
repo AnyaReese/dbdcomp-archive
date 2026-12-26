@@ -648,5 +648,77 @@
     "date": "2025-11-27",
     "sourceTitle": "Comp DBD Wiki · Eternal",
     "sourceUrl": "https://compdbd.fyi/Teams/Eternal"
+  },
+  {
+    "handle": "Xeno",
+    "team": "Elysium",
+    "event": "AHL 2026 · Final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 13
+  },
+  {
+    "handle": "Obii",
+    "team": "Praxis",
+    "event": "AHL 2026 · Final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 14
+  },
+  {
+    "handle": "Silhey",
+    "team": "Praxis",
+    "event": "AHL 2026 · Final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 17
+  },
+  {
+    "handle": "Kekso",
+    "team": "Praxis",
+    "event": "AHL 2026 · Final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 17
+  },
+  {
+    "handle": "PedroHz",
+    "team": "Praxis",
+    "event": "AHL 2026 · Final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 17
+  },
+  {
+    "handle": "Aki",
+    "team": "Praxis",
+    "event": "DBDR Haunted Championship 2026 · Lower bracket final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 30
+  },
+  {
+    "handle": "Pedro",
+    "team": "Invictus",
+    "event": "DBDR Haunted Championship 2026 · Lower bracket final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 29
+  },
+  {
+    "handle": "Zaka",
+    "team": "Invictus",
+    "event": "DBDR Haunted Championship 2026 · Lower bracket final",
+    "date": "2026-12-18",
+    "sourceTitle": "DBDCOMP Vol. 20",
+    "sourceUrl": "https://www.bilibili.com/read/cv54446567/",
+    "block": 31
   }
 ]
