@@ -2,7 +2,9 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {authors,picks} from '../src/data/creator-picks.ts';
-const excluded=new Set(['BV1tLSczREMr','BV1h9aW6KEkb','BV1jLDJBrESt','1271634787217440790','1258964805555847177']);
+const excluded=new Set([
+  'BV1G9SNzLEdy','BV1imUhzHEuF','BV1PzUxzpEd1','BV1wyU5zJESk',
+  'BV1tLSczREMr','BV1h9aW6KEkb','BV1jLDJBrESt','1271634787217440790','1258964805555847177']);
 const get=url=>execFileSync('curl',['-fsS','--max-time','10',url],{maxBuffer:5000000});
 function api(path){
   const {code,data}=JSON.parse(get('https://api.bilibili.com/'+path));

@@ -57,7 +57,7 @@ await trigger(app,job.id,async(url,request)=>{
 assert.equal(requests.length,3);
 await assert.rejects(trigger(app,job.id,async()=>reply({repository_selection:'all'})),/权限范围/);
 await assert.rejects(trigger(app,job.id,async()=>reply({},403)),/HTTP 403/);
-assert(!match({...lesson,bvid:'BV1tLSczREMr'},3,124));
+for(const bvid of ['BV1G9SNzLEdy', 'BV1imUhzHEuF', 'BV1PzUxzpEd1', 'BV1wyU5zJESk', 'BV1tLSczREMr'])assert(!match({...lesson,bvid},3,124));
 await trigger(app,job.id,async(url,request)=>{
   if(url.endsWith('/installation'))return reply({account:{login:'AnyaReese'},repository_selection:'selected',permissions:{actions:'write'},id:9});
   if(url.endsWith('/9/access_tokens'))return reply({token:'installation'});

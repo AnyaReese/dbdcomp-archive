@@ -9,12 +9,8 @@ export const authors = [
 export const topics = [['教学','Guides'],['分析复盘','Analysis'],['比赛录像','Matches'],['选手与队伍','Players & teams'],['社区分享','Community']];
 // Curate competitive coverage. Exclude fictional player scenarios, fan edits and private-life posts.
 const entries: [number, number, string, string, string][] = [
-  [3,4,'BV1G9SNzLEdy','三分钟杂谈 · 可那些没有商业价值的故事呢','Three-minute talk · What about the stories that don’t sell?'],
   [3,0,'BV1EGJ96YEp6','DBDL 万圣赛季 · 赛程、规则与参赛队伍','DBDL All Hallows · Schedule, rules and teams'],
   [3,3,'BV1axud6PE5j','欧美选手怎么看 DBDCOMP 赛事小报 · 第 1 期','European and North American players react to the DBDCOMP brief · Part 1'],
-  [3,4,'BV1imUhzHEuF','三分钟杂谈 · DBD 比赛像一集十分钟的动作剧情片','Three-minute talk · A DBD match as a ten-minute action drama'],
-  [3,4,'BV1PzUxzpEd1','三分钟杂谈 · 如何免费拿到世界冠军的签名','Three-minute talk · How to get a world champion’s autograph for free'],
-  [3,4,'BV1wyU5zJESk','三分钟杂谈 · 草台班子，是对弱者的恩赐，对强者的肯定','Three-minute talk · How an improvised setup can benefit both sides'],
   [4,0,'BV1cj5467E6F','杀机联赛入坑指南大全','A beginner’s guide to competitive Dead by Daylight'],
   [0,0,'BV1Tg1LzQEM3','Zaka 屠夫教学 · 钉子头、鬼武士、凛妹迎战 Sinners','Zaka teaches Cenobite, Oni and Spirit against Sinners'],
   [1,1,'1274958005319761924','COTF 第 14 赛季季后赛数据分析','COTF Season 14 playoff statistics'],
