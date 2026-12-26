@@ -89,6 +89,14 @@ assert.deepEqual(friendly, playerTeams('Who played for X9 in the Treesea friendl
 assert.deepEqual(friendly.map(r => r.handle), ['Note', 'Wispy', 'Jah', 'Angelz']);
 assert.deepEqual(playerTeams('Serein 阵容'), playerTeams('What is the Serein roster?'));
 assert.equal(playerTeams('Serein 阵容').length, 6);
+const directory = (await import('../src/data/knowledge/directory.json', {with:{type:'json'}})).default;
+for (const team of directory.teams.filter(t=>t.verifiedOn)) {
+  for (const query of [team.team+' 阵容', team.team+' roster']) {
+    const entries = playerTeams(query).filter(r=>r.source.url===team.sourceUrl);
+    assert.deepEqual(entries.map(r=>r.handle),team.players.map(p=>p.handle),query);
+    assert(entries.every(r=>r.date===team.verifiedOn));
+  }
+}
 assert.equal(playerTeams('Noah 在 LAN 效力哪支队？')[0].role, 'guest');
 assert.equal(playerTeams('哪个队有 PotatoLegion？')[0].team, 'Invasion');
 console.log('跨期检索、目录快照、历史阵容通过');

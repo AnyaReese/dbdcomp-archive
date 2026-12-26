@@ -18,7 +18,7 @@ const records = [
   ...directory.teams.flatMap(({ team, sourceUrl, players, verifiedOn }) => players.map(({ handle, position }) => ({
     handle, team, sourceUrl, sourceTitle: 'DBD Comp · ' + team,
     event: ['DBD Comp roster snapshot', position].filter(Boolean).join(' · '),
-    date: directory.collectedOn, verifiedOn,
+    date: verifiedOn || directory.collectedOn, verifiedOn,
   }))),
 ].sort((a, b) => b.date.localeCompare(a.date));
 

@@ -2,6 +2,72 @@
   "collectedOn": "2026-12-16",
   "teams": [
     {
+      "team": "aE",
+      "sourceUrl": "https://dbdcomp.com/teams/ae",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Lane",
+          "position": "Captain"
+        },
+        {
+          "handle": "Frost",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Clownfish"
+        },
+        {
+          "handle": "Alio"
+        },
+        {
+          "handle": "Kyle"
+        },
+        {
+          "handle": "Ghoulscilla"
+        },
+        {
+          "handle": "iyniri"
+        }
+      ]
+    },
+    {
+      "team": "Andromeda",
+      "sourceUrl": "https://dbdcomp.com/teams/andromeda",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "solar",
+          "position": "Captain"
+        },
+        {
+          "handle": "startholomew",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "KaiDaBoiTTV"
+        },
+        {
+          "handle": "Bolt"
+        },
+        {
+          "handle": "VizionDBDTTV"
+        },
+        {
+          "handle": "Jazz"
+        },
+        {
+          "handle": "BZ"
+        },
+        {
+          "handle": "Dis"
+        },
+        {
+          "handle": "Alloy"
+        }
+      ]
+    },
+    {
       "team": "Apocalypxia",
       "sourceUrl": "https://dbdcomp.com/teams/apocalypxia",
       "players": [
@@ -59,6 +125,72 @@
         },
         {
           "handle": "Mira"
+        }
+      ]
+    },
+    {
+      "team": "Celestial",
+      "sourceUrl": "https://dbdcomp.com/teams/celestial",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "EldritchEnvy",
+          "position": "Captain"
+        },
+        {
+          "handle": "verihiiri",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "AngelBunnyEllie"
+        },
+        {
+          "handle": "Bee"
+        },
+        {
+          "handle": "Maisie"
+        },
+        {
+          "handle": "Shootin"
+        },
+        {
+          "handle": "CookiePanda"
+        },
+        {
+          "handle": "ReyUchiha"
+        },
+        {
+          "handle": "Dis"
+        }
+      ]
+    },
+    {
+      "team": "ENGEL",
+      "sourceUrl": "https://dbdcomp.com/teams/engel",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Wilko",
+          "position": "Captain"
+        },
+        {
+          "handle": "Sealz",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Fazer"
+        },
+        {
+          "handle": "Ranchuu"
+        },
+        {
+          "handle": "Diego"
+        },
+        {
+          "handle": "Franharam"
+        },
+        {
+          "handle": "Matulin"
         }
       ]
     },
@@ -225,6 +357,46 @@
       ]
     },
     {
+      "team": "Inure",
+      "sourceUrl": "https://dbdcomp.com/teams/inure",
+      "verifiedOn": "2026-12-25",
+      "note": "Directory lists 8 players. Team page lists 10. Snapshot follows the team page.",
+      "players": [
+        {
+          "handle": "Veyro",
+          "position": "Captain"
+        },
+        {
+          "handle": "Bubba",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Salty"
+        },
+        {
+          "handle": "Cereza"
+        },
+        {
+          "handle": "Dula"
+        },
+        {
+          "handle": "Draco"
+        },
+        {
+          "handle": "Fizzics"
+        },
+        {
+          "handle": "Walker"
+        },
+        {
+          "handle": "Saintz"
+        },
+        {
+          "handle": "Ellie"
+        }
+      ]
+    },
+    {
       "team": "Invasion",
       "sourceUrl": "https://dbdcomp.com/teams/invasion",
       "players": [
@@ -258,6 +430,45 @@
         },
         {
           "handle": "hex_lover"
+        }
+      ]
+    },
+    {
+      "team": "Istari",
+      "sourceUrl": "https://dbdcomp.com/teams/istari",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "StanleyWav",
+          "position": "Captain"
+        },
+        {
+          "handle": "That1GuyD",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Intimi"
+        },
+        {
+          "handle": "TinkerJell"
+        },
+        {
+          "handle": "SalDarlin"
+        },
+        {
+          "handle": "Jessiepuff"
+        },
+        {
+          "handle": "TRCHector"
+        },
+        {
+          "handle": "Hext"
+        },
+        {
+          "handle": "Rootsiee"
+        },
+        {
+          "handle": "SpookyLoopz"
         }
       ]
     },
@@ -424,6 +635,42 @@
       ]
     },
     {
+      "team": "Requiem",
+      "sourceUrl": "https://dbdcomp.com/teams/requiem",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Shureily",
+          "position": "Captain"
+        },
+        {
+          "handle": "Gabu",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Shiaru"
+        },
+        {
+          "handle": "DEN"
+        },
+        {
+          "handle": "Soramin"
+        },
+        {
+          "handle": "Waz"
+        },
+        {
+          "handle": "Taisa"
+        },
+        {
+          "handle": "R1zel"
+        },
+        {
+          "handle": "Clover"
+        }
+      ]
+    },
+    {
       "team": "Scarlett",
       "sourceUrl": "https://dbdcomp.com/teams/scarlett",
       "players": [
@@ -545,6 +792,38 @@
       ]
     },
     {
+      "team": "Sparrow",
+      "sourceUrl": "https://dbdcomp.com/teams/sparrow",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Wrynn",
+          "position": "Captain"
+        },
+        {
+          "handle": "Holmes"
+        },
+        {
+          "handle": "Loathe"
+        },
+        {
+          "handle": "Ghostie"
+        },
+        {
+          "handle": "NeonNaga"
+        },
+        {
+          "handle": "Grfn"
+        },
+        {
+          "handle": "Gwapo"
+        },
+        {
+          "handle": "Awakened"
+        }
+      ]
+    },
+    {
       "team": "SPARTIATE",
       "sourceUrl": "https://dbdcomp.com/teams/spartiate",
       "players": [
@@ -564,6 +843,36 @@
         },
         {
           "handle": "PATKO"
+        }
+      ]
+    },
+    {
+      "team": "Team Metro",
+      "sourceUrl": "https://dbdcomp.com/teams/team-metro",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Pingu",
+          "position": "Captain"
+        },
+        {
+          "handle": "Syncos",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Vondel"
+        },
+        {
+          "handle": "Den"
+        },
+        {
+          "handle": "Robi"
+        },
+        {
+          "handle": "Peta"
+        },
+        {
+          "handle": "Luvvdan"
         }
       ]
     },
@@ -593,6 +902,54 @@
         },
         {
           "handle": "Soda"
+        }
+      ]
+    },
+    {
+      "team": "Vespers",
+      "sourceUrl": "https://dbdcomp.com/teams/vespers",
+      "verifiedOn": "2026-12-25",
+      "players": [
+        {
+          "handle": "Ellie",
+          "position": "Captain"
+        },
+        {
+          "handle": "Run&Gun",
+          "position": "Co-captain"
+        },
+        {
+          "handle": "Mizuki"
+        },
+        {
+          "handle": "Tjohns"
+        },
+        {
+          "handle": "Faint"
+        },
+        {
+          "handle": "Fuse"
+        },
+        {
+          "handle": "Reyuchiha"
+        },
+        {
+          "handle": "Yuusen"
+        },
+        {
+          "handle": "Lilcuts"
+        },
+        {
+          "handle": "Oome"
+        },
+        {
+          "handle": "Slash Quasar"
+        },
+        {
+          "handle": "xxliz062493xx"
+        },
+        {
+          "handle": "Cryout Greed"
         }
       ]
     },
