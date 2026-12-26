@@ -8,6 +8,7 @@
 
 | 日期 | 进展 | 验证与边界 |
 | --- | --- | --- |
+| 2026-12-25 | [补录 DBD Comp 战队目录](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51899379599) | 新增 10 队 89 条，目录共 31 队 242 条。构建、Worker、Pages 成功，线上中英文核对全部新增选手和来源链接。Inure 目录 8 人、详情 10 人，按详情保存，未认定为现役。 |
 | 2026-12-25 | [三队 Discord 名单](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51897054495) | 手动核对 Elysium、Praxis、Invictus 共 23 人。构建、Worker、Pages 成功，线上中英文三队查询、V1 连续追问和专栏回归通过。名单独立于赛事记录，超过 30 天标待复核，未自动同步 Discord。 |
 | 2026-12-25 | [社区专栏调整](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51896288041) | 四条杂谈和封面已撤下并排除自动收录。中英文均 24 条，两场 DBDR 录像保留，旧封面均返回 404。 |
 | 2026-12-25 | [多队阵容和现役归属查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51890394913) | 已补 Vol.20 的 8 条参赛记录。正式中文页先问两次 V1 再问三队，英文手机页使用缩写，均按队显示最近记录、日期与出处。现役及完整注册名单仍未核实。 |
