@@ -1,0 +1,26 @@
+[
+  {
+    "team": "Elysium",
+    "verifiedOn": "2026-12-25",
+    "editedOn": "2026-11-19",
+    "url": "https://discord.com/channels/994577925003296861/994578319402074122",
+    "players": ["Doc", "Ivan", "Kayy", "lexxzy", "Noah", "Tec", "Xeno"],
+    "aliases": {"lexxzy": ["lexzzy"]}
+  },
+  {
+    "team": "Praxis",
+    "verifiedOn": "2026-12-25",
+    "editedOn": "2026-11-22",
+    "url": "https://discord.com/channels/1345052679700877385/1351331402213232660",
+    "players": ["1lmarco", "Aki", "Boletar", "Kekso", "Obii", "Overdose", "PedroHz", "SilHey", "V1", "Zynox"],
+    "captain": "V1",
+    "substitute": "Aki"
+  },
+  {
+    "team": "Invictus",
+    "verifiedOn": "2026-12-25",
+    "editedOn": "2026-09-27",
+    "url": "https://discord.com/channels/1343908420209868843/1343910708437319713",
+    "players": ["Dan", "KnightLight", "Pedro", "Rocket", "Spitzz", "Zaka"]
+  }
+]

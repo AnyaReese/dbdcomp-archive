@@ -9,3 +9,4 @@
 - `player-records.json` 的 date 是来源日期。announcedOn 是公告日期。block 从 0 开始。role 可为 guest 或 national。出席、报名、替补、曾效力的记录要结合 event、match 和出处阅读。社区 Wiki 记录仅限标注的历史赛事。
 - `matches.json` 记录核对过的赛果和原文位置。两篇 Vol. 15 使用不同 slug。原文见上一级 issues.json，术语和别名见 vol-18.json、reference.json。
 - 运行 `node scripts/check-vol-18-retrieval.mjs` 重建全站问答索引并验证跨期查询。工作流在发布时执行同一命令。
+- `team-rosters.json` 只收队伍自行公开的选手 ID、队内身份和频道出处。editedOn 是队伍名单编辑日，verifiedOn 是人工复核日。复核时一并检查后续公告和跨队重名，超过 30 天按历史快照显示。赛季报名、单场阵容与临时参赛记录单独保存。
