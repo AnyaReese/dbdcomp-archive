@@ -8,6 +8,7 @@
 
 | 日期 | 进展 | 验证与边界 |
 | --- | --- | --- |
+| 2026-12-25 | [多队阵容和现役归属查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51890394913) | 已补 Vol.20 的 8 条参赛记录。正式中文页先问两次 V1 再问三队，英文手机页使用缩写，均按队显示最近记录、日期与出处。现役及完整注册名单仍未核实。 |
 | 2026-12-24 | [停用高频轮询和修复联网查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531067894) · [补查指令处理](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51532405034) | 已移除本机 30 秒与 Actions 10 分钟轮询，保留每日两次同步。正式站补丁问答 11.2 秒返回 Steam 实时公告、时间和链接。增加流式分段及正文后附检索指令测试。正式站 Praxis 队史查询约 3.1 秒返回两条社区来源，未显示检索指令。 |
 | 2026-12-24 | [中英文专栏更新](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51529742968) · [审稿服务](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530927007) · [正式版本部署](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530216741) · [云端测试稿触发构建](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531016863) | 作者筛选可见 8 条（含合作），撤下的私人杂谈已加入排除名单，原封面返回 404。应用限定单仓库，测试稿仅触发构建，未发布。Mac 改为每天 10:15 和登录时检查备份，首次执行成功。Google 监控已改每日，旧触发器最后运行正常，新周期待观察。私有脚本安装函数和一次性欢迎邮件未同步模板。 |
 | 2026-12-24 | [审稿服务](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527082043) · [队列触发部署](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527265260) · [专栏更新](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51527533560) | Vol.20 英文正式上线，版本标识 live-125，独立副本读回与公开稿一致。隔离云端测试通过，失败和重试为模拟验证。首页三档宽度中英文封面一致，导读保留链接，正文三处回放。专栏增加三场比赛和一条大师课。B 站动态可能为空或返回 -352，仍会漏稿。 |
