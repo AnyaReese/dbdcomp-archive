@@ -8,6 +8,7 @@
 
 | 日期 | 进展 | 验证与边界 |
 | --- | --- | --- |
+| 2026-12-25 | [社区专栏调整](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51896288041) | 四条杂谈和封面已撤下并排除自动收录。中英文均 24 条，两场 DBDR 录像保留，旧封面均返回 404。 |
 | 2026-12-25 | [多队阵容和现役归属查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51890394913) | 已补 Vol.20 的 8 条参赛记录。正式中文页先问两次 V1 再问三队，英文手机页使用缩写，均按队显示最近记录、日期与出处。现役及完整注册名单仍未核实。 |
 | 2026-12-24 | [停用高频轮询和修复联网查询](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531067894) · [补查指令处理](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51532405034) | 已移除本机 30 秒与 Actions 10 分钟轮询，保留每日两次同步。正式站补丁问答 11.2 秒返回 Steam 实时公告、时间和链接。增加流式分段及正文后附检索指令测试。正式站 Praxis 队史查询约 3.1 秒返回两条社区来源，未显示检索指令。 |
 | 2026-12-24 | [中英文专栏更新](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51529742968) · [审稿服务](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530927007) · [正式版本部署](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51530216741) · [云端测试稿触发构建](https://github.com/AnyaReese/dbdcomp-archive/actions/runs/51531016863) | 作者筛选可见 8 条（含合作），撤下的私人杂谈已加入排除名单，原封面返回 404。应用限定单仓库，测试稿仅触发构建，未发布。Mac 改为每天 10:15 和登录时检查备份，首次执行成功。Google 监控已改每日，旧触发器最后运行正常，新周期待观察。私有脚本安装函数和一次性欢迎邮件未同步模板。 |
@@ -28,7 +29,7 @@
 - 中文 22 篇，英文 14 篇。两篇 Vol. 15 分开计数，另有一篇特别报道。Vol. 19 已双语上线。Vol. 20 [英文版](https://anyareese.me/dbdcomp-archive/en/issues/vol-20/)已上线。[审稿后台](https://dbdcomp-review.anyalin.workers.dev/)提交发布、撤回或回滚后由审稿服务直接触发构建，重试不会新增稿件版本，详见[运维说明](scripts/review/README.md)。
 - GitHub Actions 每天 02:23、14:23 UTC 计划检查 B 站合集。普通代码推送触发部署，不触发抓取。
 - Cloudflare 每两小时的第 17 分钟检查已部署的翻译队列。2026-12-04 起缺英文稿的简报进入队列。译稿保存在私有存储，**不会自动公开**。Vol. 19 已手动触发线上模型验证，下一期的无人值守流程仍待验证。
-- 社区专栏现有 28 条，已排除 5 条。线上问答保留最近三轮，支持查阅限定的公开来源，结合选手档案、双语简报检索和模型回答。单名选手的模糊提问会尝试识别意图。翻译按段匹配术语。公开简报已接入 Gemini 免费备用，尚未接入向量检索。
+- 社区专栏现有 24 条，已排除 9 条。线上问答保留最近三轮，支持查阅限定的公开来源，结合选手档案、双语简报检索和模型回答。单名选手的模糊提问会尝试识别意图。翻译按段匹配术语。公开简报已接入 Gemini 免费备用，尚未接入向量检索。
 
 ## P0 · 下次同步或推广前
 
